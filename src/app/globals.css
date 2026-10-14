@@ -2,16 +2,21 @@
 
 @theme {
   /* Brand palette */
-  --color-gold: #e0a242;
-  --color-gold-dark: #c8912e;
-  --color-gold-text: #a1700a;
-  --color-dark: #1a1a1a;
-  --color-gray: #4a4a4a;
-  --color-light: #f5f5f5;
+  --color-gold: #d5ac64;
+  --color-gold-dark: #876020;
+  --color-gold-text: #765016;
+  --color-dark: #1a2421;
+  --color-gray: #52605a;
+  --color-light: #f1f3ec;
+  --color-primary: #183d35;
+  --color-primary-hover: #102f28;
+  --color-surface: #faf8f3;
+  --color-muted: #52605a;
+  --color-border: #dbe1d8;
 
   /* Secondary accent — deeper navy used in hero overlays + select sections */
-  --color-deep: #0a1628;
-  --color-deep-soft: #14243d;
+  --color-deep: #16362f;
+  --color-deep-soft: #234b41;
 
   /* Type */
   --font-heading: "Poppins", sans-serif;
@@ -27,9 +32,9 @@
   --radius-md: 1rem;
 
   /* Section padding scale — replaces ad-hoc py-24 everywhere */
-  --section-py-hero: 8rem;       /* 128px */
-  --section-py-primary: 6rem;    /* 96px */
-  --section-py-secondary: 4rem;  /* 64px */
+  --section-py-hero: 5rem;
+  --section-py-primary: 4.5rem;
+  --section-py-secondary: 3.5rem;
   --section-py-tight: 2.5rem;    /* 40px */
 }
 
@@ -45,12 +50,29 @@ html {
 }
 
 /*
- * Body horizontal-overflow guard — rotated hero photos and parallax
- * containers can occasionally push past the viewport on mobile, causing
- * a horizontal scroll. Belt-and-braces.
+ * Clip decorative effects without creating a second horizontal scroll area.
  */
 body {
-  overflow-x: hidden;
+  overflow-x: clip;
+  overflow-wrap: anywhere;
+}
+
+/* Allow grid tracks to reflow at large text sizes instead of forcing a
+   Norwegian compound word or a button beyond the phone's viewport. */
+:where(.grid) > * {
+  min-width: 0;
+}
+
+/* FAQ rows remain easy to tap even when the question fits on one line. */
+summary {
+  min-height: 44px;
+  touch-action: manipulation;
+}
+
+/* Flex labels must wrap within their available width at large text sizes. */
+summary > span:first-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 /*
@@ -85,7 +107,7 @@ h1, h2, h3 {
  * normal typography for regular text.
  */
 p, blockquote, figcaption, li, td, th, dd, dt {
-  overflow-wrap: break-word;
+  overflow-wrap: anywhere;
 }
 
 /*
@@ -119,6 +141,7 @@ textarea {
 body {
   font-family: var(--font-body);
   color: var(--color-dark);
+  background: var(--color-surface);
 }
 
 h1, h2, h3, h4, h5, h6 {
@@ -131,7 +154,7 @@ h1, h2, h3, h4, h5, h6 {
    * targets p/li/td — headings need their own. Breaks only as a last resort,
    * so normal headings are untouched.
    */
-  overflow-wrap: break-word;
+  overflow-wrap: anywhere;
 }
 
 /*
@@ -255,7 +278,81 @@ select {
 
 /* Mobile section padding: reduce by ~25% so content breathes on small screens */
 @media (max-width: 768px) {
-  .section-py-hero { padding-top: 5rem; padding-bottom: 5rem; }
-  .section-py { padding-top: 4rem; padding-bottom: 4rem; }
+  .section-py-hero { padding-top: 3rem; padding-bottom: 3rem; }
+  .section-py { padding-top: 3rem; padding-bottom: 3rem; }
   .section-py-sm { padding-top: 3rem; padding-bottom: 3rem; }
+}
+
+.site-container { width: min(100% - 3rem, 1248px); margin-inline: auto; }
+.eyebrow { color: var(--color-gold-text); font-size: .75rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
+.page-intro { background: var(--color-surface); border-bottom: 1px solid var(--color-border); padding-block: clamp(2.5rem, 5vw, 4.5rem); }
+.intro-description { color: var(--color-gray); }
+.page-intro-dark { background: var(--color-primary); color: white; }
+.page-intro-dark .eyebrow { color: #e4c794; }
+.page-intro-dark .intro-description { color: #e0e9e3; }
+.display-heading { font-family: var(--font-display), Georgia, serif; font-weight: 500; letter-spacing: -.045em; }
+.text-link { display: inline-flex; max-width: 100%; overflow-wrap: anywhere; align-items: center; gap: .5rem; color: var(--color-primary); font-weight: 600; text-underline-offset: .25em; }
+.text-link:hover { text-decoration: underline; }
+.quiet-panel { background: white; border: 1px solid var(--color-border); border-radius: .75rem; }
+.nav-link { display: flex; align-items: center; gap: .35rem; min-height: 44px; padding: .5rem .7rem; border-radius: .4rem; color: var(--color-gray); font-weight: 600; font-size: .9375rem; }
+.nav-link:hover, .nav-link[aria-current="page"], .nav-link[data-active="true"] { background: var(--color-light); color: var(--color-primary); }
+.footer-link { display: inline-flex; max-width: 100%; overflow-wrap: anywhere; min-height: 44px; align-items: center; color: #e0e9e3; text-underline-offset: 4px; }
+.footer-link:hover { color: white; text-decoration: underline; }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .media-hover { transition: transform 220ms var(--ease-out-strong); }
+  .group:hover .media-hover { transform: scale(1.025); }
+  .video-preview-image { transition: transform 220ms var(--ease-out-strong); }
+  .video-preview-play { transition: transform 180ms var(--ease-out-strong), background-color 180ms ease, color 180ms ease; }
+  .video-preview:hover:not(:focus-visible) .video-preview-image { transform: scale(1.025); }
+  .video-preview:hover:not(:focus-visible) .video-preview-play { transform: translateY(-2px) scale(1.06); }
+}
+@media (hover: hover) and (pointer: fine) {
+  .video-preview:hover .video-preview-play { background-color: var(--color-primary); color: white; }
+}
+.video-preview:focus-visible .video-preview-play { background-color: var(--color-primary); color: white; transition: none; }
+.video-preview:focus-visible .video-preview-image { transition: none; }
+.video-preview:focus-visible:active { transform: none; }
+/* Only the image and play badge move; the aligned card frame stays still. */
+@media (prefers-reduced-motion: reduce) {
+  .video-preview-image, .video-preview-play { transition: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .video-dialog[open][data-motion="true"] { opacity: 1; transform: translateY(0); transition: opacity 180ms ease-out, transform 180ms var(--ease-out-strong); }
+  @starting-style {
+    .video-dialog[open][data-motion="true"] { opacity: 0; transform: translateY(8px); }
+  }
+}
+@media (max-width: 640px) { .site-container { width: calc(100% - 2rem); } }
+
+/* Keep the hero frame and controls still while the photograph responds. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-photo-image { transition: transform 280ms var(--ease-out-strong); }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .hero-photo-frame:hover:not(:has(.hero-photo-controls:hover)) .hero-photo-image { transform: scale(1.025); }
+}
+@media (hover: none) and (pointer: coarse) and (prefers-reduced-motion: no-preference) {
+  .hero-photo-frame[data-photo-pressed="true"] .hero-photo-image { transform: scale(1.025); }
+}
+.hero-photo-frame:has(.hero-photo-controls :focus-visible) .hero-photo-image { transform: none; transition: none; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-photo-image { transform: none; transition: none; }
+}
+
+/* Shared photographic feedback: transform the image, never its frame or caption. */
+.photo-frame:active { transform: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .photo-image { transition: transform 280ms var(--ease-out-strong); }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .photo-frame:hover .photo-image,
+  .photo-action:hover .photo-image { transform: scale(1.025); }
+}
+@media (hover: none) and (pointer: coarse) and (prefers-reduced-motion: no-preference) {
+  .photo-action:active .photo-image,
+  .photo-frame[data-photo-pressed="true"] .photo-image { transform: scale(1.025); }
+}
+.photo-action:focus-visible .photo-image { transform: none; transition: none; }
+@media (prefers-reduced-motion: reduce) {
+  .photo-image { transform: none; transition: none; }
 }

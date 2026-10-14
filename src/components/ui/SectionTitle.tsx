@@ -33,7 +33,7 @@ export default function SectionTitle({
   align = "center",
   contained = true,
   as = "h2",
-  className = "mb-12 md:mb-16",
+  className = "mb-8 md:mb-10",
 }: SectionTitleProps) {
   const Heading = as;
   const alignment = align === "center" ? "text-center" : "text-left";

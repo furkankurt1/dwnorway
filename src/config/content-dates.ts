@@ -1,0 +1,28 @@
+// Update only when a route's content materially changes. These dates are shared
+// by visible article bylines, Article JSON-LD and the sitemap.
+export const CONTENT_LAST_UPDATED: Readonly<Record<string, string>> = {
+  "/": "2026-09-29",
+  "/about-us": "2026-09-29T19:32:48Z",
+  "/about-us/our-mission": "2026-09-29T19:32:48Z",
+  "/about-us/our-vision": "2026-04-24",
+  "/about-us/our-team": "2026-09-29",
+  "/contact-us": "2026-09-29T19:32:48Z",
+  "/donate": "2026-09-29T19:32:48Z",
+  "/free-quran": "2026-09-29T19:32:48Z",
+  "/gallery": "2026-09-29",
+  "/new-muslims": "2026-09-29T19:32:48Z",
+  "/privacy-policy": "2026-09-29T19:32:48Z",
+  "/support-dawah": "2026-09-29T19:32:48Z",
+  "/terms": "2026-09-29T19:32:48Z",
+  "/donation-agreement": "2026-04-25",
+  "/who-is-muhammad": "2026-05-02",
+  "/why-islam": "2026-05-02",
+  "/what-is-islam": "2026-06-24",
+  "/five-pillars": "2026-06-24",
+  "/oslo": "2026-09-29",
+  "/bergen": "2026-06-24",
+  "/trondheim": "2026-09-29",
+  "/stavanger": "2026-09-29",
+  "/kristiansand": "2026-06-24",
+  "/tromso": "2026-09-29",
+};

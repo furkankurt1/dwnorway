@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import Stripe from "stripe";
+import { isValidDonationAmount } from "@/lib/donation-amount";
 
 export async function POST(req: NextRequest) {
   try {
@@ -9,7 +10,7 @@ export async function POST(req: NextRequest) {
       frequency?: "once" | "monthly";
     };
 
-    if (!amount || typeof amount !== "number" || amount < 10 || amount > 100000) {
+    if (!isValidDonationAmount(amount)) {
       return NextResponse.json({ error: "Invalid amount" }, { status: 400 });
     }
     if (frequency !== "once" && frequency !== "monthly") {

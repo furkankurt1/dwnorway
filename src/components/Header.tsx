@@ -1,352 +1,119 @@
 "use client";
-
-import { useState, useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { usePathname as useRawPathname } from "next/navigation";
-import { AnimatePresence, motion, useScroll, useMotionValueEvent } from "framer-motion";
-import { useTranslations, useLocale } from "next-intl";
+import { usePathname } from "next/navigation";
+import { useLocale, useTranslations } from "next-intl";
+import { HiChevronDown, HiMenu, HiX } from "react-icons/hi";
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
-import { siteConfig } from "@/config/site";
-import {
-  FaFacebookF,
-  FaInstagram,
-  FaYoutube,
-  FaTiktok,
-} from "react-icons/fa";
-import { HiMenu, HiX } from "react-icons/hi";
 
-const STRONG_OUT = [0.23, 1, 0.32, 1] as const;
-
-const socialIcons = [
-  { icon: FaFacebookF, href: siteConfig.social.facebook, label: "Facebook" },
-  { icon: FaInstagram, href: siteConfig.social.instagram, label: "Instagram" },
-  { icon: FaYoutube, href: siteConfig.social.youtube, label: "YouTube" },
-  { icon: FaTiktok, href: siteConfig.social.tiktok, label: "TikTok" },
-].filter((s) => s.href);
-
-// Strip a leading `/<locale>` segment from a pathname. Done manually
-// against the routing config rather than via next-intl's `usePathname`
-// because the latter occasionally returns the still-prefixed path on
-// re-renders, producing `/<oldLocale>/<newLocale>` URLs when used as the
-// input to `router.replace(path, { locale })`. Manual stripping is
-// idempotent and survives that edge case.
-function stripLocale(pathname: string): string {
-  for (const loc of routing.locales) {
-    if (pathname === `/${loc}`) return "/";
-    if (pathname.startsWith(`/${loc}/`)) return pathname.slice(loc.length + 1);
+function stripLocale(path: string) {
+  for (const locale of routing.locales) {
+    if (path === `/${locale}`) return "/";
+    if (path.startsWith(`/${locale}/`)) return path.slice(locale.length + 1);
   }
-  return pathname || "/";
+  return path || "/";
+}
+
+function navigateToLocale(next: (typeof routing.locales)[number]) {
+  const currentPath = stripLocale(window.location.pathname);
+  document.cookie = `NEXT_LOCALE=${next}; path=/; max-age=31536000; SameSite=Lax`;
+  window.location.assign(`/${next}${currentPath === "/" ? "" : currentPath}${window.location.search}${window.location.hash}`);
 }
 
 export default function Header() {
-  const t = useTranslations("nav");
+  const t = useTranslations("nav"), r = useTranslations("refresh");
   const locale = useLocale();
-  const rawPathname = useRawPathname();
-  const pathname = stripLocale(rawPathname || "/");
+  const pathname = stripLocale(usePathname() || "/");
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [openMenu, setOpenMenu] = useState<string | null>(null);
-  const [scrolled, setScrolled] = useState(false);
-
-  // Sticky shrink: as soon as the user scrolls past the hero seam (~80px),
-  // tighten the header height. Subtle but communicates motion → reading.
-  const { scrollY } = useScroll();
-  useMotionValueEvent(scrollY, "change", (y) => {
-    setScrolled(y > 24);
-  });
-
-  const switchLocale = (newLocale: "en" | "no") => {
-    if (typeof window === "undefined") return;
-    // Persist preference for future / → /<locale> redirects.
-    document.cookie = `NEXT_LOCALE=${newLocale}; path=/; max-age=31536000; SameSite=Lax`;
-    // Hard navigation — bypasses the next-intl client router so we always
-    // land on a clean `/${newLocale}${pathname}` regardless of any stale
-    // client-side state.
-    const target = pathname === "/" ? `/${newLocale}` : `/${newLocale}${pathname}`;
-    window.location.assign(target);
-  };
-
-  const navLinks: Array<{
-    href?: string;
-    label: string;
-    children?: Array<{ href: string; label: string }>;
-  }> = [
-    { href: "/", label: t("home") },
-    { href: "/free-quran", label: t("freeQuran") },
-    {
-      label: t("learnIslam"),
-      children: [
-        { href: "/why-islam", label: t("whyIslam") },
-        { href: "/who-is-muhammad", label: t("whoIsMuhammad") },
-      ],
-    },
-    { href: "/support-dawah", label: t("supportDawah") },
-    { href: "/new-muslims", label: t("newMuslims") },
-    {
-      label: t("dawahNorway"),
-      children: [
-        { href: "/about-us", label: t("aboutUs") },
-        { href: "/about-us/our-team", label: t("ourTeam") },
-        { href: "/gallery", label: t("gallery") },
-        { href: "/contact-us", label: t("contactUs") },
-      ],
-    },
+  const [dropdown, setDropdown] = useState<string | null>(null);
+  const [headerHeight, setHeaderHeight] = useState(80);
+  const header = useRef<HTMLElement>(null), toggle = useRef<HTMLButtonElement>(null);
+  const groups = [
+    { key: "learn", label: t("learnIslam"), links: [
+      { href: "/what-is-islam", label: t("whatIsIslam") }, { href: "/why-islam", label: t("whyIslam") },
+      { href: "/who-is-muhammad", label: t("whoIsMuhammad") }, { href: "/five-pillars", label: t("fivePillars") },
+    ] },
+    { key: "about", label: t("aboutUs"), links: [
+      { href: "/about-us", label: t("aboutUs") }, { href: "/about-us/our-team", label: t("ourTeam") },
+      { href: "/gallery", label: t("gallery") }, { href: "/contact-us", label: t("contactUs") },
+    ] },
   ];
-
-  // Auto-close mobile drawer on route change. Sync UI state with router
-  // location — this is a legitimate effect even though it's just a setState.
+  const direct = [
+    { href: "/free-quran", label: t("freeQuran") }, { href: "/new-muslims", label: t("newMuslims") },
+    { href: "/support-dawah", label: t("supportDawah") },
+  ];
+  const close = () => { setMobileOpen(false); setDropdown(null); };
+  const switchLocale = (next: (typeof routing.locales)[number]) => {
+    if (next === locale) return;
+    navigateToLocale(next);
+  };
   useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setMobileOpen(false);
-  }, [pathname]);
-
-  return (
-    <header
-      // transform: translateZ(0) creates a compositing layer on iOS Safari.
-      // Without it, the sticky header flickers when the URL bar collapses
-      // on scroll. backdrop-filter alone is enough to cause repaint storms.
-      style={{ transform: "translateZ(0)" }}
-      className={`sticky top-0 z-50 bg-white/95 backdrop-blur-md transition-shadow duration-200 ${
-        scrolled ? "shadow-md" : "shadow-sm"
-      }`}
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div
-          className={`flex items-center justify-between transition-[height] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] ${
-            scrolled ? "h-14 md:h-16" : "h-16 md:h-20"
-          }`}
-        >
-          {/* Logo */}
-          <Link href="/" className="flex items-center" data-press>
-            <Image
-              src="/images/logo.png"
-              alt={locale === "no" ? "Dawah Norge" : "Dawah Norway"}
-              width={160}
-              height={64}
-              className={`w-auto transition-[height] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] ${
-                scrolled ? "h-10 md:h-12" : "h-12 md:h-16"
-              }`}
-              priority
-            />
-          </Link>
-
-          {/* Desktop Nav */}
-          <nav className="hidden lg:flex items-center gap-8">
-            {navLinks.map((link) =>
-              link.children ? (
-                <div
-                  key={link.label}
-                  className="relative"
-                  onMouseEnter={() => setOpenMenu(link.label)}
-                  onMouseLeave={() => setOpenMenu(null)}
-                >
-                  <button
-                    type="button"
-                    aria-haspopup="menu"
-                    aria-expanded={openMenu === link.label}
-                    onClick={() =>
-                      setOpenMenu((o) => (o === link.label ? null : link.label))
-                    }
-                    className="link-animated text-[var(--color-dark)] hover:text-[var(--color-gold-text)] font-medium py-2"
-                  >
-                    {link.label}
-                  </button>
-                  <AnimatePresence>
-                    {openMenu === link.label && (
-                      <motion.div
-                        role="menu"
-                        // origin-aware: scales out from the trigger (top), not from
-                        // the center. Emil's principle: popovers should look anchored.
-                        initial={{ opacity: 0, scale: 0.97, y: -4 }}
-                        animate={{ opacity: 1, scale: 1, y: 0 }}
-                        exit={{ opacity: 0, scale: 0.97, y: -4 }}
-                        transition={{ duration: 0.16, ease: STRONG_OUT }}
-                        style={{ transformOrigin: "top left" }}
-                        className="absolute top-full left-0 bg-white shadow-lg rounded-lg py-2 min-w-[220px] border-t-2 border-[var(--color-gold)] mt-1"
-                      >
-                        {link.children.map((child) => (
-                          <Link
-                            key={child.href}
-                            href={child.href}
-                            className="block px-4 py-2 text-sm text-[var(--color-gray)] hover:text-[var(--color-gold-text)] hover:bg-[var(--color-light)] transition-colors duration-150"
-                          >
-                            {child.label}
-                          </Link>
-                        ))}
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </div>
-              ) : (
-                <Link
-                  key={link.href}
-                  href={link.href!}
-                  className="link-animated text-[var(--color-dark)] hover:text-[var(--color-gold-text)] font-medium py-2"
-                >
-                  {link.label}
-                </Link>
-              )
-            )}
-          </nav>
-
-          {/* Right side */}
-          <div className="hidden lg:flex items-center gap-4">
-            <div className="flex items-center gap-3 text-[var(--color-gray)]">
-              {socialIcons.map(({ icon: Icon, href, label }) => (
-                <a
-                  key={label}
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-[var(--color-gold-text)] transition-colors duration-150"
-                  aria-label={label}
-                  data-press
-                >
-                  <Icon size={14} aria-hidden="true" />
-                </a>
-              ))}
-            </div>
-
-            {/* Language switcher */}
-            <button
-              type="button"
-              onClick={() => switchLocale(locale === "en" ? "no" : "en")}
-              data-press
-              className="px-3 py-1 text-sm border border-[var(--color-gold-dark)] text-[var(--color-gold-text)] rounded-full hover:bg-[var(--color-gold)] hover:text-white transition-[background-color,color] duration-[280ms] ease-out"
-            >
-              {locale === "en" ? "Norsk" : "English"}
-            </button>
-
-            {/* Donate button */}
-            <Link
-              href="/donate"
-              data-press
-              className="px-5 py-2 bg-[var(--color-gold)] text-[var(--color-dark)] rounded-full font-semibold hover:bg-[var(--color-gold-dark)] hover:shadow-md transition-[background-color,box-shadow] duration-[280ms] ease-out"
-            >
-              {t("donate")}
-            </Link>
-          </div>
-
-          {/* Mobile right-side group: locale switch + persistent donate pill + menu toggle.
-             Donate and locale stay visible at all times so users never need
-             to dig through a menu to find them. */}
-          <div className="lg:hidden flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() => switchLocale(locale === "en" ? "no" : "en")}
-              data-press
-              aria-label={locale === "en" ? "Bytt til norsk" : "Switch to English"}
-              className="px-3 py-1.5 text-xs font-semibold border border-[var(--color-gold-dark)] text-[var(--color-gold-text)] rounded-full hover:bg-[var(--color-gold)] hover:text-white transition-[background-color,color] duration-[280ms] ease-out"
-            >
-              {locale === "en" ? "NO" : "EN"}
-            </button>
-
-            <Link
-              href="/donate"
-              data-press
-              className="px-4 py-2 bg-[var(--color-gold)] text-[var(--color-dark)] rounded-full font-semibold text-sm shadow-sm hover:bg-[var(--color-gold-dark)] hover:shadow-md transition-[background-color,box-shadow] duration-[280ms] ease-out"
-              aria-label={t("donate")}
-            >
-              {t("donate")}
-            </Link>
-
-            {/* Menu toggle — 44x44 touch target (Apple HIG minimum) */}
-            <button
-              type="button"
-              className="-mr-2 w-11 h-11 flex items-center justify-center rounded-full hover:bg-[var(--color-light)] transition-colors duration-150"
-              aria-label={mobileOpen ? "Close menu" : "Open menu"}
-              aria-expanded={mobileOpen}
-              aria-controls="mobile-nav"
-              onClick={() => setMobileOpen(!mobileOpen)}
-            >
-            <AnimatePresence mode="wait" initial={false}>
-              {mobileOpen ? (
-                <motion.span
-                  key="close"
-                  initial={{ rotate: -45, opacity: 0 }}
-                  animate={{ rotate: 0, opacity: 1 }}
-                  exit={{ rotate: 45, opacity: 0 }}
-                  transition={{ duration: 0.18, ease: STRONG_OUT }}
-                  className="block"
-                >
-                  <HiX size={24} aria-hidden="true" />
-                </motion.span>
-              ) : (
-                <motion.span
-                  key="menu"
-                  initial={{ rotate: 45, opacity: 0 }}
-                  animate={{ rotate: 0, opacity: 1 }}
-                  exit={{ rotate: -45, opacity: 0 }}
-                  transition={{ duration: 0.18, ease: STRONG_OUT }}
-                  className="block"
-                >
-                  <HiMenu size={24} aria-hidden="true" />
-                </motion.span>
-              )}
-            </AnimatePresence>
-            </button>
-          </div>
-        </div>
-
-        {/* Mobile drawer */}
-        <AnimatePresence>
-          {mobileOpen && (
-            <motion.div
-              id="mobile-nav"
-              // Use clip-path instead of height-auto for a GPU-accelerated reveal.
-              // Height-based animations cause layout reflow.
-              initial={{ opacity: 0, clipPath: "inset(0 0 100% 0)" }}
-              animate={{ opacity: 1, clipPath: "inset(0 0 0% 0)" }}
-              exit={{ opacity: 0, clipPath: "inset(0 0 100% 0)" }}
-              transition={{ duration: 0.25, ease: STRONG_OUT }}
-              className="lg:hidden pb-4 border-t border-gray-100 overflow-hidden"
-            >
-              <nav className="flex flex-col gap-1 pt-4">
-                {navLinks.map((link) =>
-                  link.children ? (
-                    <div key={link.label} className="flex flex-col">
-                      {link.children.map((child) => (
-                        <Link
-                          key={child.href}
-                          href={child.href}
-                          className="px-4 py-2.5 text-[var(--color-dark)] hover:bg-[var(--color-light)] hover:text-[var(--color-gold-text)] transition-colors duration-150 rounded-md"
-                        >
-                          {child.label}
-                        </Link>
-                      ))}
-                    </div>
-                  ) : (
-                    <Link
-                      key={link.href}
-                      href={link.href!}
-                      className="px-4 py-2.5 text-[var(--color-dark)] hover:bg-[var(--color-light)] hover:text-[var(--color-gold-text)] transition-colors duration-150 rounded-md"
-                    >
-                      {link.label}
-                    </Link>
-                  )
-                )}
-              </nav>
-              <div className="flex items-center gap-3 mt-4 px-4">
-                <button
-                  type="button"
-                  onClick={() => switchLocale(locale === "en" ? "no" : "en")}
-                  data-press
-                  className="px-3 py-1 text-sm border border-[var(--color-gold-dark)] text-[var(--color-gold-text)] rounded-full"
-                >
-                  {locale === "en" ? "Norsk" : "English"}
-                </button>
-                <Link
-                  href="/donate"
-                  data-press
-                  className="px-5 py-2 bg-[var(--color-gold)] text-[var(--color-dark)] rounded-full font-semibold text-sm"
-                >
-                  {t("donate")}
-                </Link>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
+    const onPointer = (event: PointerEvent) => { if (!header.current?.contains(event.target as Node)) setDropdown(null); };
+    document.addEventListener("pointerdown", onPointer);
+    return () => document.removeEventListener("pointerdown", onPointer);
+  }, []);
+  useEffect(() => {
+    const element = header.current;
+    if (!element) return;
+    const observer = new ResizeObserver(() => setHeaderHeight(Math.ceil(element.getBoundingClientRect().height)));
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const background = Array.from(document.querySelectorAll<HTMLElement>("main, footer")).map(element => ({ element, inert: element.inert }));
+    background.forEach(({ element }) => { element.inert = true; });
+    const focusable = () => Array.from(header.current?.querySelectorAll<HTMLElement>('a[href], button:not([disabled])') || []).filter(element => element.getClientRects().length && getComputedStyle(element).visibility !== "hidden");
+    const focusFirstLink = () => (header.current?.querySelector<HTMLElement>("#mobile-nav a") || focusable()[0])?.focus({ preventScroll: true });
+    focusFirstLink();
+    const desktop = window.matchMedia("(min-width: 1280px)");
+    const resize = () => { if (desktop.matches) setMobileOpen(false); };
+    desktop.addEventListener("change", resize);
+    const keydown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") { event.preventDefault(); setMobileOpen(false); toggle.current?.focus({ preventScroll: true }); return; }
+      if (event.key !== "Tab") return;
+      // Safari's default Tab order can skip links. Own the complete cycle so
+      // it cannot jump from the menu toggle into controls behind the menu.
+      event.preventDefault();
+      const nodes = focusable();
+      const current = nodes.indexOf(document.activeElement as HTMLElement);
+      const next = current < 0 ? 0 : (current + (event.shiftKey ? -1 : 1) + nodes.length) % nodes.length;
+      nodes[next]?.focus();
+    };
+    const focusin = (event: FocusEvent) => { if (!header.current?.contains(event.target as Node)) focusFirstLink(); };
+    document.addEventListener("keydown", keydown);
+    document.addEventListener("focusin", focusin);
+    return () => { document.body.style.overflow = previousOverflow; background.forEach(({ element, inert }) => { element.inert = inert; }); desktop.removeEventListener("change", resize); document.removeEventListener("keydown", keydown); document.removeEventListener("focusin", focusin); };
+  }, [mobileOpen]);
+  return <header ref={header} className="sticky top-0 z-[70] border-b border-[var(--color-border)] bg-[var(--color-surface)]" onKeyDown={event => {
+    if (event.key === "Escape" && dropdown) { const button = header.current?.querySelector<HTMLButtonElement>(`[aria-controls="nav-${dropdown}"]`); setDropdown(null); button?.focus(); }
+  }}>
+    <div className="site-container grid min-h-[80px] grid-cols-[auto_minmax(0,1fr)] items-center gap-x-3 gap-y-2 py-[12px] sm:flex sm:flex-wrap sm:justify-between">
+      <Link href="/" onClick={close} aria-label={r("homeLabel")} className="shrink-0"><Image src="/images/logo.png" width={100} height={64} priority alt={r("brand")} className="h-[56px] w-auto" /></Link>
+      <nav className="hidden max-w-full flex-wrap items-center gap-1 xl:flex" aria-label={r("mainNavigation")}>
+        <Link href="/" onClick={close} className="nav-link" aria-current={pathname === "/" ? "page" : undefined}>{t("home")}</Link>
+        {direct.map(link => <Link key={link.href} href={link.href} onClick={close} className="nav-link" aria-current={pathname === link.href ? "page" : undefined}>{link.label}</Link>)}
+        {groups.map(group => <div className="relative" key={group.key}>
+          <button type="button" className="nav-link" data-active={group.links.some(link => link.href === pathname)} aria-expanded={dropdown === group.key} aria-controls={`nav-${group.key}`} onClick={() => setDropdown(dropdown === group.key ? null : group.key)}>{group.label}<HiChevronDown aria-hidden="true" className={dropdown === group.key ? "rotate-180" : ""} /></button>
+          {dropdown === group.key && <div id={`nav-${group.key}`} className="absolute right-0 top-full mt-2 min-w-64 rounded-lg border border-[var(--color-border)] bg-white p-2 shadow-lg">{group.links.map(link => <Link key={link.href} href={link.href} className="nav-link" aria-current={pathname === link.href ? "page" : undefined} onClick={close}>{link.label}</Link>)}</div>}
+        </div>)}
+      </nav>
+      <div role="group" aria-label={r("languageGroup")} className="col-span-2 col-start-1 row-start-2 flex w-full min-w-0 flex-wrap gap-[2px] rounded-lg border border-[var(--color-border)] bg-white p-[3px] sm:ml-auto sm:w-auto sm:shrink-0 xl:ml-0">
+        {routing.locales.map(language => <button key={language} type="button" lang="en" aria-pressed={locale === language} onClick={() => switchLocale(language)} className={`min-h-[44px] min-w-max flex-1 whitespace-nowrap rounded-md px-[6px] text-sm font-semibold ${locale === language ? "bg-[var(--color-primary)] text-white shadow-sm" : "text-[var(--color-primary)] hover:bg-[var(--color-light)]"}`}>{r(language === "en" ? "languageEnglish" : "languageNorwegian")}</button>)}
       </div>
-    </header>
-  );
+      <div className="col-start-2 row-start-1 flex min-w-0 max-w-full flex-wrap items-center justify-end gap-[8px] sm:shrink-0 sm:flex-nowrap sm:gap-3">
+        <Link href="/donate" onClick={close} className="inline-flex min-h-[44px] items-center rounded-md bg-[var(--color-primary)] px-[12px] font-semibold text-white hover:bg-[var(--color-primary-hover)]">{t("donate")}</Link>
+        <button ref={toggle} type="button" className="flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-md hover:bg-[var(--color-light)] xl:hidden" aria-expanded={mobileOpen} aria-controls="mobile-nav" aria-label={mobileOpen ? r("closeMenu") : r("openMenu")} onClick={() => setMobileOpen(!mobileOpen)}>{mobileOpen ? <HiX size={25} aria-hidden="true" /> : <HiMenu size={25} aria-hidden="true" />}</button>
+      </div>
+    </div>
+    {mobileOpen && <nav id="mobile-nav" aria-label={r("mainNavigation")} style={{ top: headerHeight }} className="fixed inset-x-0 bottom-0 overflow-y-auto overscroll-contain bg-[var(--color-surface)] px-5 pb-[max(2rem,env(safe-area-inset-bottom))] pt-4 xl:hidden">
+      <div className="mx-auto max-w-2xl">
+        {[{href: "/", label:t("home")}, ...direct].map(link => <Link key={link.href} href={link.href} className="nav-link py-3" aria-current={pathname === link.href ? "page" : undefined} onClick={close}>{link.label}</Link>)}
+        {groups.map(group => <div key={group.key} className="mt-4 border-t border-[var(--color-border)] pt-5"><p className="eyebrow mb-2 px-3">{group.label}</p>{group.links.map(link => <Link key={link.href} href={link.href} className="nav-link py-3" aria-current={pathname === link.href ? "page" : undefined} onClick={close}>{link.label}</Link>)}</div>)}
+      </div>
+    </nav>}
+  </header>;
 }

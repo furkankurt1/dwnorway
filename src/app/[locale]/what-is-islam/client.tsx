@@ -6,6 +6,8 @@ import FadeIn from "@/components/animations/FadeIn";
 import SectionTitle from "@/components/ui/SectionTitle";
 import Breadcrumb from "@/components/Breadcrumb";
 import ArticleMeta from "@/components/ArticleMeta";
+import { CONTENT_LAST_UPDATED } from "@/config/content-dates";
+import PageIntro from "@/components/ui/PageIntro";
 
 export default function WhatIsIslamPage() {
   const t = useTranslations("whatIsIslam");
@@ -49,20 +51,9 @@ export default function WhatIsIslamPage() {
     <>
       <Breadcrumb items={[{ label: nav("whatIsIslam") }]} />
 
-      {/* Hero */}
-      <section className="bg-[var(--color-dark)] py-20 px-4 text-center text-white">
-        <div className="max-w-3xl mx-auto">
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-[family-name:var(--font-heading)] font-bold mb-3 tracking-tight">
-            {t("title")}
-          </h1>
-          <div className="text-gray-300 flex justify-center">
-            <ArticleMeta updated="2026-06-24" />
-          </div>
-          <p className="speakable-intro text-base md:text-lg text-gray-200 max-w-3xl mx-auto leading-relaxed mt-4">
-            {t("intro")}
-          </p>
-        </div>
-      </section>
+      <PageIntro eyebrow={nav("learnIslam")} title={t("title")} description={t("intro")}>
+        <ArticleMeta updated={CONTENT_LAST_UPDATED["/what-is-islam"]} tone="light" />
+      </PageIntro>
 
       {/* Body */}
       <section className="section-py">
@@ -100,12 +91,12 @@ export default function WhatIsIslamPage() {
               <details
                 key={i}
                 open={i === 0}
-                className="bg-white rounded-2xl p-5 sm:p-6 shadow-sm"
+                className="bg-white rounded-2xl p-5 sm:p-6 border border-[var(--color-primary)]/10 group"
               >
                 <summary className="flex items-center justify-between gap-4 cursor-pointer list-none font-[family-name:var(--font-heading)] font-semibold text-[var(--color-dark)]">
                   {f.q}
                   <span
-                    className="text-[var(--color-gold-text)] text-xl leading-none shrink-0"
+                    className="text-[var(--color-gold-text)] text-xl leading-none shrink-0 group-open:rotate-45"
                     aria-hidden="true"
                   >
                     +
@@ -129,7 +120,7 @@ export default function WhatIsIslamPage() {
             </p>
             <Link
               href="/contact-us"
-              className="inline-block px-8 py-3 bg-[var(--color-gold)] text-[var(--color-dark)] font-semibold rounded-full hover:bg-[var(--color-gold-dark)] transition-colors duration-200"
+              className="inline-block px-8 py-3 bg-[var(--color-primary)] text-white font-semibold rounded-xl hover:bg-[var(--color-dark)] transition-colors duration-200"
             >
               {t("ctaBtn")}
             </Link>

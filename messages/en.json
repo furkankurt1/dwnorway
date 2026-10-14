@@ -17,7 +17,8 @@
     "supportDawah": "Support Dawah",
     "dawahNorway": "Dawah Norway",
     "whatIsIslam": "What is Islam?",
-    "fivePillars": "Five Pillars"
+    "fivePillars": "Five Pillars",
+    "norwayResources": "Resources in Norway"
   },
   "contact_security": {
     "turnstileFailed": "Verification failed. Please reload the page and try again.",
@@ -126,7 +127,7 @@
     "shahadaCtaText": "Want to take this step with someone walking beside you? We are here.",
     "shahadaCtaBtn": "Talk to a Mentor",
     "norwayTitle": "Your First Steps as a Muslim in Norway",
-    "norwayIntro": "Dawah Norway has teams in six cities — Oslo, Trondheim, Stavanger, Kristiansand, Tromsø and Østfold — ready to support you with mosque connections, free Qurans and one-to-one mentorship in Norwegian or English.",
+    "norwayIntro": "Wherever you live in Norway, you can ask Dawah Norway about a free Quran, help finding a mosque, or guidance as you learn. Tell us where you live and which language you prefer so we can discuss the support available to you.",
     "norwayStep1": "Take a ritual bath (ghusl) and learn how to perform wudu before prayer.",
     "norwayStep2": "Find your nearest mosque for Friday prayer and ask us if you need help locating one.",
     "norwayStep3": "Order a free Quran in English or Norwegian via our contact form — we ship anywhere in Norway.",
@@ -154,7 +155,7 @@
     "bismillah": "In the name of Allah, the Most Gracious, the Most Merciful",
     "intro": "Dawah Norway is a non-profit organization founded in 2021 in Norway, dedicated to educating both Muslim and non-Muslim communities about Islam through information tables, dawah stands, and organized classes.",
     "historyTitle": "Our History",
-    "historyText": "Founded in 2021, Dawah Norway has grown into an active community inviting people to Islam with wisdom and compassion. We adhere to the Qur'an and authentic Sunnah, following the 'Aqidah of Ahlus-Sunnah wal-Jama'ah. With six local teams across Norway — in Oslo, Østfold, Kristiansand, Stavanger, Trondheim, and Tromsø — we actively work to share the message of Islam.",
+    "historyText": "Founded in 2021, Dawah Norway has grown into an active community inviting people to Islam with wisdom and compassion. We adhere to the Qur'an and authentic Sunnah, following the 'Aqidah of Ahlus-Sunnah wal-Jama'ah. Through local teams and outreach across Norway, we share knowledge about Islam and welcome people’s questions.",
     "foundersTitle": "Our Team",
     "quranVerse": "Let there be a group among you who call others to goodness, encourage what is good, and forbid what is evil — it is they who will be successful.",
     "quranRef": "Qur'an 3:104"
@@ -165,7 +166,7 @@
     "educationTitle": "New Muslim Workshop",
     "educationText": "A welcoming platform for individuals embracing Islam, providing comprehensive guidance and community support",
     "outreachTitle": "Community Outreach",
-    "outreachText": "Creating connections and fostering understanding through dawah stands, information tables, and organized classes across six cities",
+    "outreachText": "Sharing knowledge through information stands, conversations and local outreach across Norway.",
     "counselingTitle": "Youth Empowerment",
     "counselingText": "Inspiring and nurturing the next generation of Muslims in Norway through mentorship and educational programs"
   },
@@ -195,7 +196,7 @@
     "phone": "Phone (optional)",
     "send": "Send Message",
     "sending": "Sending...",
-    "sent": "Message sent successfully. We will get back to you soon.",
+    "sent": "Your message has been sent to our team.",
     "error": "Something went wrong. Please try again or email us directly.",
     "errorTooLong": "One of the fields is too long. Max: name 80, email 100, country 50, phone 15, message 1500 characters.",
     "errorInvalidEmail": "That email address doesn't look valid. Please check and try again.",
@@ -209,7 +210,7 @@
     "copied": "Copied!",
     "faqTitle": "Frequently asked questions",
     "faqQ1": "Which Norwegian cities are you active in?",
-    "faqA1": "Dawah Norway has local teams in six cities: Oslo, Trondheim, Stavanger, Kristiansand, Tromsø, and Østfold. We also travel to other locations on request.",
+    "faqA1": "Our outreach takes place in several cities and regions in Norway. See the local information and regional teams on our site, or tell us where you live so we can help you find the right contact.",
     "faqQ2": "How fast will you reply?",
     "faqA2": "We aim to respond within 1–3 business days. For urgent questions about Shahada or mentor requests, call +47 489 20 006.",
     "faqQ3": "Can I request a free Quran in Norwegian?",
@@ -224,7 +225,8 @@
     "subtitle": "Make a Difference with Your Contribution",
     "intro": "Your generous donations help us continue our mission of educating communities, distributing free Qurans, and supporting new Muslims across Norway. Every contribution makes a difference.",
     "vipps": "Donate with Vipps",
-    "vippsDesc": "Pay instantly with Vipps. One-time or monthly.",
+    "vippsDesc": "Give once or set up a monthly donation with Vipps. Choose your amount, then approve in the Vipps app.",
+    "vippsPaymentDescription": "Donation to Dawah Norway",
     "vippsUnavailable": "Vipps is not yet configured.",
     "paypal": "Donate with PayPal",
     "paypalDesc": "Pay with your PayPal balance or linked card.",
@@ -242,7 +244,7 @@
     "frequencyMonthly": "Monthly",
     "perMonth": "/month",
     "customAmount": "Enter custom amount",
-    "amountError": "Please enter a valid amount (min 10 NOK).",
+    "amountError": "Enter a whole amount from 10 to 100,000 NOK.",
     "vippsError": "Vipps payment could not be started. Please try again.",
     "paymentFailed": "Your payment was not completed. Please try again.",
     "successTitle": "Thank you for your donation!",
@@ -258,7 +260,7 @@
     "noSavedData": "We never store your card details.",
     "agreementNotice": "Recurring donations are governed by our",
     "agreementLink": "Donation Agreement Terms",
-    "completeTitle": "Donation Complete",
+    "completeTitle": "Donation status",
     "completeCheckingText": "Checking your payment…",
     "completeFailedTitle": "Payment not completed",
     "completeFailedText": "We couldn't confirm your donation. If you were charged, please contact us at info@dawahnorway.com.",
@@ -272,7 +274,7 @@
     "whyUse3Title": "Support for new Muslims",
     "whyUse3Text": "One-to-one mentorship, prayer-mat distribution and follow-up for over 2,000 people who have embraced Islam through our work since 2021.",
     "transparencyTitle": "Secure and transparent",
-    "transparencyText": "Donations are processed by Vipps MobilePay AS, Stripe Payments Europe (PCI-DSS certified) and PayPal. We never store your card details. Accounting records are retained for 5 years per Norwegian Bookkeeping Act § 13. You can request a breakdown of how your donation was used at any time by emailing info@dawahnorway.com."
+    "transparencyText": "Donations are processed by the payment provider shown for your selected method. Unavailable methods are marked in the payment selector. We never store your card details. Accounting records are retained for 5 years per Norwegian Bookkeeping Act § 13. You can request a breakdown of how your donation was used at any time by emailing info@dawahnorway.com."
   },
   "footer": {
     "connectTitle": "Connect with Dawah Norway",
@@ -300,11 +302,12 @@
     "exploreContact": "Contact us"
   },
   "cookies": {
-    "title": "We value your privacy",
-    "text": "We use essential cookies to keep this site working. We would also like to use optional analytics cookies to understand how visitors use the site. You can accept or decline at any time.",
+    "title": "Your privacy",
+    "text": "We store your language choice and use services needed for forms and payments. We do not use optional analytics cookies. TikTok videos load only when you choose to play them.",
     "accept": "Accept all",
     "decline": "Decline",
-    "learnMore": "Learn more"
+    "learnMore": "Learn more",
+    "acknowledge": "Understood"
   },
   "whyIslam": {
     "title": "Why Islam?",
@@ -419,16 +422,16 @@
   },
   "privacy": {
     "title": "Privacy Policy",
-    "updated": "Last updated: 2 May 2026",
+    "updated": "Last updated: 29 September 2026",
     "intro": "Dawah Norway is committed to protecting your privacy. This policy explains what information we collect, how we use it, and the rights you have.",
     "collectTitle": "Information we collect",
-    "collectText": "We collect information you voluntarily share with us through our contact form (name, email, country, message, and optional phone number) and basic technical data (IP address, browser type) for security purposes.",
+    "collectText": "When you contact us, we receive your name, email, enquiry topic and message, plus any optional country, town and phone details you provide. For a Quran request, we also ask for your preferred language and delivery address in Norway. Technical information is processed to protect the form against misuse. Please share only the information needed for your enquiry.",
     "useTitle": "How we use your information",
-    "useText": "We use your information only to respond to your inquiries, support your journey with Islamic resources, and improve the quality of our outreach. We never sell or share your data with third parties for marketing.",
+    "useText": "We use the information to answer your enquiry and arrange the resources or support you request. Contact messages are sent to Dawah Norway by email through Resend. Cloudflare Turnstile protects the contact form against automated misuse. We do not sell your information or share it for third-party marketing.",
     "donationsTitle": "Donations and payment data",
-    "donationsText": "When you donate via Vipps, Stripe, or PayPal, we receive limited transaction information from the provider — your name, the donated amount, and a reference ID. We do not receive or store card numbers or full payment details. For recurring donations via Vipps, we additionally receive an agreement ID required to manage the subscription. Donation records are retained for 5 years after the end of the financial year, as required by the Norwegian Bookkeeping Act (§ 13). Vipps MobilePay AS, Stripe, Inc., and PayPal each act as independent data controllers for the payment data they process — see their respective privacy policies for details.",
+    "donationsText": "When you donate using an available payment method, we receive limited transaction information from the provider — your name, the donated amount, and a reference ID. We do not receive or store card numbers or full payment details. For recurring donations via Vipps, we additionally receive an agreement ID required to manage the subscription. Donation records are retained for 5 years after the end of the financial year, as required by the Norwegian Bookkeeping Act (§ 13). The payment provider’s privacy policy explains how it processes your payment data.",
     "cookiesTitle": "Cookies",
-    "cookiesText": "We use essential cookies required for the site to function and optional analytics cookies that help us understand how the site is used. You can control cookie preferences at any time.",
+    "cookiesText": "The site stores your language choice and acknowledgement of the privacy notice in your browser. We do not use optional analytics cookies. Security services on the contact form and payment services you choose may use necessary browser storage. TikTok videos connect to TikTok only when you choose to play them; TikTok then presents its own privacy choices. You can clear stored site data through your browser settings.",
     "rightsTitle": "Your rights",
     "rightsText": "You have the right to access, correct, or delete the personal information we hold about you. To exercise these rights, contact us at info@dawahnorway.com. If you believe we are processing your personal data unlawfully, you may complain to the Norwegian Data Protection Authority (Datatilsynet — postkasse@datatilsynet.no, www.datatilsynet.no).",
     "contactTitle": "Contact",
@@ -441,7 +444,7 @@
     "useTitle": "Use of the site",
     "useText": "This website is provided for educational and informational purposes about Islam. You agree to use it lawfully and respectfully.",
     "donationsTitle": "Donations",
-    "donationsText": "All donations are voluntary and non-refundable unless required by applicable law. Donations are processed through third-party providers (Vipps, PayPal, Stripe) and subject to their respective terms.",
+    "donationsText": "All donations are voluntary and non-refundable unless required by applicable law. Donations are processed through the available third-party payment providers shown at checkout and are subject to the selected provider’s terms.",
     "contentTitle": "Content",
     "contentText": "The content on this site is provided in good faith. We do our best to ensure accuracy but make no warranty of completeness or suitability for any specific purpose.",
     "linksTitle": "External links",
@@ -453,7 +456,7 @@
   },
   "freeQuran": {
     "title": "Free Quran — Order Your Free Copy",
-    "intro": "The Quran is the word of God, a guidance for all mankind. We distribute free Quran copies across Norway.",
+    "intro": "You can order a free Quran at gratiskoran.no, or pick up a copy from one of our dawah stands.",
     "heroTitle": "The Quran — Guidance for All Mankind",
     "heroText": "The Holy Quran is the final revelation of God to humanity, revealed to Prophet Muhammad ﷺ over 23 years. It is a complete guide for life — addressing faith, morality, worship, and the purpose of existence.",
     "quoteArabic": "ذَٰلِكَ الْكِتَابُ لَا رَيْبَ ۛ فِيهِ ۛ هُدًى لِّلْمُتَّقِينَ",
@@ -478,7 +481,7 @@
     "gratiskoranBtn": "Visit gratiskoran.no",
     "faqTitle": "Frequently Asked Questions",
     "faqQ1": "Is the Quran available in Norwegian?",
-    "faqA1": "Yes. We have Norwegian-language Qurans available. Order through our contact form or visit gratiskoran.no.",
+    "faqA1": "Yes. Order a free Quran in Norwegian at gratiskoran.no, or pick up a copy from one of our dawah stands. Contact us for times and locations.",
     "faqQ2": "Is the Quran really free?",
     "faqA2": "Yes — completely free. We cover printing and shipping costs through donations. There is no obligation whatsoever.",
     "faqQ3": "How long does delivery take?",
@@ -494,7 +497,7 @@
     "stat1Label": "People Accepted Islam",
     "stat2Label": "Free Qurans Distributed",
     "stat3Label": "Islamic Literature Distributed",
-    "stat4Label": "Regions Active In",
+    "stat4Label": "Cities visited",
     "whySupportTitle": "Why Support Dawah Norway?",
     "whySupportIntro": "Your support has a direct, lasting impact. Here is how:",
     "why1Title": "Every Quran Could Change a Life",
@@ -671,7 +674,7 @@
   "cityPages": {
     "oslo": {
       "metaTitle": "Islam in Oslo — Free Quran & Support",
-      "metaDescription": "Learn about Islam in Oslo. Get a free Quran, ask questions, or find mentorship to become a Muslim. Dawah Norway is based in Oslo and active across the",
+      "metaDescription": "Learn about Islam in Oslo. Get a free Quran, ask questions, or find mentorship to become a Muslim. Dawah Norway is based in Oslo and active across the city.",
       "keywords": [
         "Islam Oslo",
         "free Quran Oslo",
@@ -696,7 +699,7 @@
     },
     "bergen": {
       "metaTitle": "Islam in Bergen — Free Quran & Support",
-      "metaDescription": "Learn about Islam in Bergen, Vestland. Request a free Quran, ask questions, or find mentorship to become a Muslim. Dawah Norway serves people across the",
+      "metaDescription": "Learn about Islam in Bergen, Vestland. Request a free Quran, ask questions, or find mentorship to become a Muslim with Dawah Norway.",
       "keywords": [
         "islam Bergen",
         "free Quran Bergen",
@@ -813,6 +816,371 @@
       "faqA1": "Dawah Norway gives away free Qurans in Norwegian, English, and Arabic to anyone in Tromsø and the Troms region. Just contact us through our website, tell us which language you would like, and we will arrange to send a copy to you at no cost or obligation.",
       "faqQ2": "How do I become a Muslim in Tromsø?",
       "faqA2": "Becoming a Muslim is simple: you sincerely declare that there is no god but God and that Muhammad is His messenger. There is no fee or formality. Dawah Norway offers free one-to-one mentorship in the Tromsø area to answer your questions and support you through the process."
+    }
+  },
+  "refresh": {
+    "brand": "Dawah Norway",
+    "homeLabel": "Dawah Norway home",
+    "mainNavigation": "Main navigation",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "switchLanguage": "Bytt til norsk",
+    "skipContent": "Skip to main content",
+    "scrollTop": "Back to top",
+    "footerSupport": "Find support",
+    "footerIntro": "Conversations about Islam. A community here in Norway.",
+    "address": "Østre Aker vei 101, 0596 Oslo, Norway",
+    "copyright": "© {year} Dawah Norway. All rights reserved.",
+    "heroEyebrow": "Dawah Norway · Since 2021",
+    "heroTitle": "Discover Islam.\nFind your community.",
+    "heroIntro": "A question, a conversation, a place to begin. We share knowledge about Islam and support new Muslims across Norway.",
+    "heroPrimary": "Explore Islam",
+    "heroSecondary": "Get a free Quran",
+    "heroNote": "Curious about Islam or taking your first steps? You are welcome here.",
+    "startEyebrow": "Your next step",
+    "startTitle": "There is a place for your questions.",
+    "learnTitle": "Understand Islam",
+    "learnText": "Explore the beliefs, the five pillars, and the life of the Prophet Muhammad ﷺ.",
+    "newTitle": "New to Islam?",
+    "newText": "Find a clear starting point, practical guidance and someone to talk to.",
+    "quranTitle": "A Quran for you",
+    "quranText": "Request a free copy in Norwegian, English or Arabic, delivered across Norway.",
+    "communityEyebrow": "People behind the conversations",
+    "communityTitle": "Small moments.\nA shared community.",
+    "communityIntro": "At information stands, in everyday conversations and at community gatherings, our work starts by meeting people.",
+    "storyTitle": "A local presence.\nAn open conversation.",
+    "storyText": "Founded in 2021, Dawah Norway is a volunteer organisation sharing knowledge about Islam through conversations, free literature and community support.",
+    "storyLink": "Meet the people behind our work",
+    "placesTitle": "Around Norway",
+    "placesText": "Find local information, see our activities and get in touch.",
+    "placesLink": "Explore our local work",
+    "supportEyebrow": "Make a lasting contribution",
+    "supportTitle": "Help the next conversation happen.",
+    "supportText": "Your support helps provide free Qurans, information stands and guidance for new Muslims in Norway.",
+    "supportPrimary": "Support our work",
+    "supportSecondary": "Become a volunteer",
+    "videosSummary": "Watch moments from our work",
+    "videosNote": "Choose a clip to load the TikTok player. You can also watch directly on TikTok.",
+    "videoLabel": "Dawah Norway · Clip {number}",
+    "videoExternal": "Watch on TikTok",
+    "videoClose": "Close video",
+    "quoteTitle": "An invitation with wisdom",
+    "languageLabel": "Norsk",
+    "languageShort": "NO",
+    "languageGroup": "Site language",
+    "languageEnglish": "English",
+    "languageNorwegian": "Norwegian"
+  },
+  "refreshMedia": {
+    "galleryEyebrow": "People, places and conversations",
+    "galleryIntro": "A look at Dawah Norway's community gatherings and local information stands. Explore the photographs by city, or browse moments from across our work.",
+    "galleryNavigation": "Browse photographs by location",
+    "groups": {
+      "general": "Community moments",
+      "oslo": "Oslo",
+      "fredrikstad": "Fredrikstad · Østfold",
+      "stavanger": "Stavanger",
+      "tromso": "Tromsø",
+      "trondheim": "Trondheim"
+    },
+    "photoCount": "{count, plural, one {# photograph} other {# photographs}}",
+    "photoPosition": "{current} of {total}",
+    "openPhoto": "Open photograph: {caption}",
+    "previous": "Previous photograph",
+    "next": "Next photograph",
+    "teamEyebrow": "Local conversations, shared purpose",
+    "regionalTitle": "Meet our work around Norway",
+    "regionalLabel": "Local outreach",
+    "localInformation": "Explore this city",
+    "coreIntro": "The people supporting Dawah Norway's outreach, teaching and day-to-day work.",
+    "portrait": "Portrait of {name}",
+    "cityEyebrow": "Dawah Norway · {city}",
+    "cityFaq": "Questions about our work in {city}",
+    "morePhotosTitle": "Everyday conversations in {city}",
+    "morePhotosText": "Our photo gallery brings together local information stands and community moments from around Norway.",
+    "regionDescriptions": {
+      "oslo": "Visit our Oslo city page for information about conversations, free literature and getting in touch.",
+      "ostfold": "This photograph is from our information stand in Fredrikstad. Contact us to ask about activities in Østfold.",
+      "vestfold": "Interested in activities in Vestfold? Get in touch to ask about local outreach or volunteering.",
+      "rogaland": "Explore our work in Stavanger and find out how to ask questions or get in touch locally.",
+      "trondelag": "Our Trondheim city page brings together local information and ways to learn more about Islam.",
+      "troms": "Explore conversations and information stands in Tromsø, and find a way to contact us."
+    },
+    "photos": {
+      "oslo-street-conversations": {
+        "alt": "People talking beside a Dawah Norway information tent on a busy street in Oslo",
+        "caption": "Oslo · Conversations beside the information stand"
+      },
+      "oslo-central-station-stand": {
+        "alt": "A group gathered at the Dawah Norway tent outside Oslo Central Station",
+        "caption": "Oslo · The information stand by Central Station"
+      },
+      "fredrikstad-quran-stand": {
+        "alt": "Four people behind a table of Qurans and books at the Dawah Norway tent in Fredrikstad",
+        "caption": "Fredrikstad · Qurans and literature at the local stand"
+      },
+      "stavanger-literature-stand": {
+        "alt": "A person standing behind Qurans and books inside the Dawah Norway tent in Stavanger",
+        "caption": "Stavanger · Free literature at the information stand"
+      },
+      "stavanger-outdoor-stand": {
+        "alt": "Three people at an outdoor Dawah Norway stand beneath a tree in Stavanger",
+        "caption": "Stavanger · An outdoor information stand"
+      },
+      "tromso-street-conversations": {
+        "alt": "People with backpacks talking at a Dawah Norway information tent in Tromsø",
+        "caption": "Tromsø · Conversations at the local stand"
+      },
+      "tromso-information-stand": {
+        "alt": "Two people talking in front of a Dawah Norway tent on a sunny street in Tromsø",
+        "caption": "Tromsø · A conversation outside the information tent"
+      },
+      "trondheim-quran-stand": {
+        "alt": "Two people behind a table of books at a Dawah Norway stand in Trondheim",
+        "caption": "Trondheim · Qurans and books at the information stand"
+      },
+      "dawah-community-street-group": {
+        "alt": "Three people posing together outdoors, with one holding a copy of the Quran",
+        "caption": "A moment together during street outreach"
+      },
+      "dawah-community-gathering": {
+        "alt": "A group of seven people standing together in a room with patterned seating",
+        "caption": "A community gathering indoors"
+      },
+      "dawah-community-information-tent": {
+        "alt": "A group standing together under a Dawah Norway information tent",
+        "caption": "A group photograph at the information tent"
+      },
+      "dawah-community-indoor-meeting": {
+        "alt": "Two people posing together for an indoor photograph",
+        "caption": "A moment from a community meeting"
+      },
+      "dawah-community-stand-portrait": {
+        "alt": "Two people standing beside a tent displaying a free Quran sign",
+        "caption": "Together beside the information stand"
+      },
+      "dawah-community-prayer-hall": {
+        "alt": "Three people standing together inside a prayer hall",
+        "caption": "A community moment in a prayer hall"
+      },
+      "dawah-community-street-memory": {
+        "alt": "Four people posing outdoors in a photograph with its original Norwegian social media text",
+        "caption": "From our community photo archive"
+      },
+      "dawah-community-square-memory": {
+        "alt": "Four people standing together in a public square, with the photograph's original Norwegian text",
+        "caption": "A shared moment from the photo archive"
+      }
+    }
+  },
+  "refreshFlows": {
+    "quran": {
+      "eyebrow": "A place to begin",
+      "title": "Order a Quran",
+      "request": "Order a free Quran",
+      "readFirst": "Learn about the Quran",
+      "standsTitle": "Pick up a Quran at a dawah stand",
+      "standsText": "You can find us in these areas.",
+      "standsContact": "Contact us for times and locations.",
+      "languagesTitle": "Your language",
+      "languagesText": "Norwegian, English and Arabic. Ask us about other languages.",
+      "deliveryTitle": "Across Norway",
+      "deliveryText": "Delivery usually takes 3–7 business days.",
+      "costTitle": "Completely free",
+      "costText": "The copy and delivery are free, with no obligation.",
+      "howTitle": "How to order a free Quran",
+      "step1": "Select “Order a free Quran” to open gratiskoran.no in a new tab.",
+      "step2": "Complete your order at gratiskoran.no and follow the instructions there.",
+      "step3": "Prefer to collect a Quran? Visit one of our dawah stands. Contact us for times and locations.",
+      "alternativeTitle": "Already using gratiskoran.no?",
+      "alternativeText": "Order your free Quran at gratiskoran.no, or pick up a copy from one of our dawah stands.",
+      "externalNote": "Separate website · opens in a new tab",
+      "understand": "For curious readers",
+      "exploreIslam": "Explore Islam",
+      "newMuslims": "Support for new Muslims"
+    },
+    "newMuslims": {
+      "eyebrow": "You are welcome here",
+      "title": "New to Islam? Take one step at a time.",
+      "shahadaLink": "Read the Shahada",
+      "guideTitle": "Start with what you need today",
+      "guideIntro": "You do not need to learn everything at once. Begin with the basics, build a practice and find someone to talk to.",
+      "beginTitle": "Understand the faith",
+      "beginText": "An introduction to belief, the testimony of faith and the Prophet Muhammad ﷺ.",
+      "shahadaTitle": "The testimony of faith",
+      "shahadaText": "Read the Shahada, its pronunciation and meaning below.",
+      "beliefTitle": "Belief and the five pillars",
+      "beliefText": "Explore the foundations of Islam on this site.",
+      "prophetTitle": "Meet the Prophet Muhammad ﷺ",
+      "prophetText": "Read about his life, character and message.",
+      "learnTitle": "Learn at your pace",
+      "learnText": "Practical support for prayer, purification and reading the Quran.",
+      "prayerTitle": "Learn wudu, ghusl and prayer",
+      "prayerText": "Ask a mentor for guidance suited to your level and language.",
+      "courseTitle": "New Muslim Academy",
+      "courseText": "Structured online learning. External website with English-language content; opens in a new tab.",
+      "readTitle": "Read on Quran.com",
+      "readText": "Arabic text, translations and commentary. External website; choose your language. Opens in a new tab.",
+      "connectTitle": "Find support in Norway",
+      "connectText": "A conversation, a book or help finding a local community can be your next step.",
+      "mentorTitle": "Talk to a mentor",
+      "mentorText": "Tell us your questions and preferred language.",
+      "quranTitle": "Get a free Quran",
+      "quranText": "Request a copy delivered to your address in Norway.",
+      "matTitle": "Ask about a guided prayer mat",
+      "matText": "Contact the team about availability and how to get one.",
+      "shahadaEyebrow": "The first step"
+    },
+    "support": {
+      "eyebrow": "Make the work possible",
+      "copyLink": "Copy website link",
+      "copied": "Link copied",
+      "copiedHelp": "Paste the link into a message or a post when you are ready.",
+      "manualCopy": "Select and copy the link below.",
+      "shareUrl": "Website link to share",
+      "seeWork": "See our work"
+    },
+    "contact": {
+      "eyebrow": "A conversation starts here",
+      "intro": "Ask a question, request a Quran or find support from our team. Choose a topic so we can help you with the next step.",
+      "topic": "What can we help with?",
+      "topics": {
+        "general": "A question or general enquiry",
+        "quran": "A free Quran",
+        "mentor": "Mentorship or taking the Shahada",
+        "prayer-mat": "A guided prayer mat",
+        "volunteer": "Volunteering"
+      },
+      "help": {
+        "general": "Tell us what you would like to know.",
+        "quran": "Tell us your preferred language and delivery address in Norway.",
+        "mentor": "Share what you need help with. Your city and preferred language help us direct your request.",
+        "prayer-mat": "Ask about availability. Tell us your city and the team will explain the next steps.",
+        "volunteer": "Tell us where you live and how you would like to help."
+      },
+      "templates": {
+        "general": "",
+        "quran": "I would like to request a free copy of the Quran.",
+        "mentor": "I would like to talk to a mentor about Islam and my next steps.",
+        "prayer-mat": "I would like to ask about the availability of a guided prayer mat.",
+        "volunteer": "I am interested in volunteering with Dawah Norway."
+      },
+      "language": "Preferred language",
+      "languageHelp": "For example: Norwegian, English or Arabic.",
+      "deliveryAddress": "Delivery address",
+      "addressHelp": "Include your street address, postal code and town in Norway.",
+      "city": "Town or city",
+      "optional": "(optional)",
+      "requiredNote": "Fields marked * are required.",
+      "requiredField": "Please fill in {label}.",
+      "invalidPhone": "Use numbers, spaces, +, hyphens or parentheses, up to 15 characters.",
+      "messageTooLong": "Your request is too long. Please shorten your message or address.",
+      "checkFields": "Please check the highlighted fields before sending.",
+      "website": "Website (leave blank)",
+      "directContact": "Prefer to contact us directly?",
+      "address": "Østre Aker vei 101, 0596 Oslo, Norway",
+      "social": "Follow our work",
+      "checkingForm": "Checking that the message form is available…",
+      "formUnavailable": "The message form is temporarily unavailable. You can still email or call us directly.",
+      "emailInstead": "Email us",
+      "callInstead": "Call us",
+      "retryAvailability": "Check again",
+      "securityUnavailable": "We could not complete the security check. Please reload this page, or contact us by email.",
+      "checkField": "Please check this field and try again.",
+      "successTitle": "Thank you. Your message has been sent.",
+      "successText": "Your message is on its way to our team. You do not need to send it again.",
+      "successReplyTitle": "What happens next?",
+      "successReplyText": "Our team will reply to the email address you provided:",
+      "newMessage": "Write another message"
+    }
+  },
+  "articleMeta": {
+    "byline": "By the Dawah Norway team",
+    "updated": "Last updated"
+  },
+  "donationUi": {
+    "donationHelp": "Questions about your donation?",
+    "unavailable": "Currently unavailable",
+    "vippsUnavailable": "Vipps is currently unavailable. Please choose another payment method.",
+    "paypalUnavailable": "PayPal is currently unavailable. Please choose another payment method.",
+    "noMethods": "Online donations are currently unavailable. Contact us if you would like to support our work.",
+    "customAmountLabel": "Other amount in NOK"
+  },
+  "mobileMedia": {
+    "videoEyebrow": "From our information stands",
+    "videoTitle": "See the conversations.",
+    "videoIntro": "Short films from our work in Norway. Choose a story and meet the people behind the moments.",
+    "videoPrivacy": "Videos load only when you choose to play. TikTok may ask for your cookie preferences.",
+    "followVideos": "More videos from Dawah Norway",
+    "previousVideos": "Previous videos",
+    "nextVideos": "Next videos",
+    "previousPhotos": "Previous city photos",
+    "nextPhotos": "Next city photos",
+    "citiesHint": "A closer look at our local activities.",
+    "playVideo": "Play: {title}",
+    "closeVideo": "Close video",
+    "watchExternal": "Watch on TikTok",
+    "playerHelp": "If the player does not load, you can watch this video directly on TikTok.",
+    "supportPhotosTitle": "This is the work you support.",
+    "aboutPhotoTitle": "A community built through conversation.",
+    "videos": {
+      "7628679625706687766": {
+        "title": "A Saturday in Oslo",
+        "description": "Conversations and community moments at our information stand."
+      },
+      "7601959562043755778": {
+        "title": "Meeting people in winter",
+        "description": "A winter day of outreach and conversation in Oslo."
+      },
+      "7599403405672516886": {
+        "title": "Sharing the Quran",
+        "description": "Books and conversations on the streets of Oslo."
+      },
+      "7596742797034622230": {
+        "title": "The conversation continues",
+        "description": "Information stands and free literature in Oslo, winter 2026."
+      },
+      "7508820017094429974": {
+        "title": "Outreach around Norway",
+        "description": "A look at our regular information stands and literature distribution."
+      }
+    }
+  },
+  "mobileDonation": {
+    "card": "Card",
+    "continueVipps": "Continue with Vipps",
+    "continueCard": "Continue with card",
+    "continuePaypal": "Continue with PayPal",
+    "nextStep": "Next, choose your amount and how often to give.",
+    "vippsLogoAlt": "Vipps"
+  },
+  "heroSlideshow": {
+    "label": "Dawah Norway photographs",
+    "carousel": "slideshow",
+    "previousPhoto": "Previous photo",
+    "nextPhoto": "Next photo",
+    "pause": "Pause slideshow",
+    "play": "Play slideshow",
+    "counter": "Photo {current} of {total}"
+  },
+  "schema": {
+    "countryName": "Norway"
+  },
+  "norwayResources": {
+    "eyebrow": "Further reading",
+    "title": "More resources in Norway",
+    "intro": "Continue learning, or explore a community project in Norway. These links take you to each organisation’s own website.",
+    "converts": {
+      "category": "A guide for new Muslims",
+      "name": "Konvertitter i Norge",
+      "description": "A free introduction to faith, purification, prayer and everyday life as a Muslim in Norway, with guides in Norwegian and English.",
+      "link": "Explore Konvertitter i Norge"
+    },
+    "mosque": {
+      "category": "An Islamic centre project in Oslo",
+      "name": "Den Norske Moskeen",
+      "description": "Learn about the plans for an Islamic centre in Oslo, its community projects and membership. The website explains the project’s development in stages.",
+      "link": "Explore Den Norske Moskeen"
     }
   }
 }

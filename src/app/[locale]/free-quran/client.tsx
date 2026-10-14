@@ -4,145 +4,105 @@ import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import QuranRef from "@/components/QuranRef";
 import Breadcrumb from "@/components/Breadcrumb";
-import { FaBook, FaGift, FaTruck, FaUsers } from "react-icons/fa";
+import PageIntro from "@/components/ui/PageIntro";
+import { ButtonLink } from "@/components/ui/Button";
+import { siteConfig } from "@/config/site";
+import { FaArrowRight, FaExternalLinkAlt } from "react-icons/fa";
 
 export default function FreeQuranPage() {
   const t = useTranslations("freeQuran");
-
-  const reasons = [
-    { icon: FaBook, title: t("reason1Title"), text: t("reason1Text") },
-    { icon: FaGift, title: t("reason2Title"), text: t("reason2Text") },
-    { icon: FaTruck, title: t("reason3Title"), text: t("reason3Text") },
-    { icon: FaUsers, title: t("reason4Title"), text: t("reason4Text") },
-  ];
-
-  const faqs = [
-    { q: t("faqQ1"), a: t("faqA1") },
-    { q: t("faqQ2"), a: t("faqA2") },
-    { q: t("faqQ3"), a: t("faqA3") },
-    { q: t("faqQ4"), a: t("faqA4") },
-  ];
+  const r = useTranslations("refreshFlows.quran");
 
   return (
     <>
       <Breadcrumb items={[{ label: t("title") }]} />
-      {/* Hero */}
-      <section className="bg-[var(--color-light)] py-20 px-4 text-center">
-        <div className="max-w-3xl mx-auto">
-          <h1 className="text-4xl md:text-5xl font-bold text-[var(--color-dark)] mb-6 leading-tight">
-            {t("heroTitle")}
-          </h1>
-          <p className="text-lg text-[var(--color-gray)] mb-8">
-            {t("heroText")}
-          </p>
-          {/* Quranic quote */}
-          <blockquote className="border-l-4 border-[var(--color-gold)] pl-6 text-left max-w-xl mx-auto">
-            <p
-              className="text-2xl font-arabic text-[var(--color-dark)] mb-2 text-right leading-loose"
-              dir="rtl"
-            >
-              {t("quoteArabic")}
-            </p>
-            <p className="text-[var(--color-gray)] italic mb-1">
-              &ldquo;{t("quoteText")}&rdquo;
-            </p>
-            <cite className="text-sm text-[var(--color-gold-text)] not-italic font-medium">
-              — <QuranRef>{t("quoteRef")}</QuranRef>
-            </cite>
+      <PageIntro eyebrow={r("eyebrow")} title={r("title")} description={t("intro")}>
+        <div className="flex flex-wrap items-center gap-4 mt-7">
+          <ButtonLink href="https://gratiskoran.no" external>{r("request")}<FaExternalLinkAlt size={13} aria-hidden="true" /></ButtonLink>
+          <a href="#about-quran" className="font-semibold text-[var(--color-primary)] underline underline-offset-4">{r("readFirst")}</a>
+        </div>
+        <p className="mt-3 text-sm text-[var(--color-gray)]">{r("externalNote")}</p>
+        <div className="mt-8 max-w-4xl">
+          <h2 className="text-lg font-semibold text-[var(--color-dark)]">{r("standsTitle")}</h2>
+          <ul className="mt-3 flex flex-wrap gap-2">
+            {siteConfig.cities.map((city) => (
+              <li key={city} className="rounded-md border border-[var(--color-border)] bg-white px-4 py-2 text-sm font-semibold text-[var(--color-primary)]">{city}</li>
+            ))}
+          </ul>
+          <p className="mt-3 text-sm leading-relaxed text-[var(--color-gray)]">{r("standsText")} <Link href="/contact-us#contact-form" className="font-semibold text-[var(--color-primary)] underline underline-offset-4">{r("standsContact")}</Link></p>
+        </div>
+        <dl className="grid sm:grid-cols-3 gap-5 border-t border-[var(--color-border)] pt-6 mt-8 max-w-4xl">
+          {(["languages", "delivery", "cost"] as const).map((key) => (
+            <div key={key}>
+              <dt className="font-semibold text-[var(--color-dark)] mb-1">{r(`${key}Title`)}</dt>
+              <dd className="text-sm leading-relaxed text-[var(--color-gray)]">{r(`${key}Text`)}</dd>
+            </div>
+          ))}
+        </dl>
+      </PageIntro>
+
+      <section className="px-4 sm:px-6 py-10 border-b border-[var(--color-border)]">
+        <div className="max-w-6xl mx-auto">
+          <div className="max-w-3xl">
+            <h2 className="text-2xl font-[family-name:var(--font-heading)] font-semibold text-[var(--color-dark)] mb-4">{r("howTitle")}</h2>
+            <ol className="space-y-3 text-[var(--color-gray)]">
+              {[1, 2, 3].map((step) => (
+                <li key={step} className="flex gap-3 items-start">
+                  <span className="shrink-0 text-sm w-6 h-6 flex items-center justify-center rounded-full bg-[var(--color-light)] text-[var(--color-primary)] font-semibold">{step}</span>
+                  <span className="leading-relaxed">{r(`step${step}`)}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <section id="about-quran" className="py-14 md:py-20 px-4 sm:px-6 scroll-mt-28">
+        <div className="max-w-6xl mx-auto grid lg:grid-cols-[1.2fr_1fr] gap-10 lg:gap-20">
+          <div>
+            <p className="text-xs uppercase tracking-[0.16em] font-semibold text-[var(--color-gold-text)] mb-3">{r("understand")}</p>
+            <h2 className="text-3xl font-[family-name:var(--font-heading)] font-semibold text-[var(--color-dark)] mb-5">{t("aboutTitle")}</h2>
+            <p className="text-[var(--color-gray)] leading-relaxed mb-5">{t("heroText")}</p>
+            <p className="text-[var(--color-gray)] leading-relaxed">{t("aboutText")}</p>
+          </div>
+          <blockquote className="bg-[var(--color-light)] rounded-2xl p-7 sm:p-9 self-start">
+            <p lang="ar" dir="rtl" className="text-2xl sm:text-3xl font-arabic text-[var(--color-dark)] mb-5 leading-loose">{t("quoteArabic")}</p>
+            <p className="text-[var(--color-gray)] leading-relaxed mb-4">“{t("quoteText")}”</p>
+            <cite className="text-sm text-[var(--color-gold-text)] not-italic font-semibold"><QuranRef>{t("quoteRef")}</QuranRef></cite>
           </blockquote>
         </div>
       </section>
 
-      {/* What is the Quran */}
-      <section className="py-16 px-4">
-        <div className="max-w-3xl mx-auto">
-          <h2 className="text-3xl font-bold text-[var(--color-dark)] mb-6">
-            {t("aboutTitle")}
-          </h2>
-          <p className="text-[var(--color-gray)] text-lg leading-relaxed">
-            {t("aboutText")}
-          </p>
-        </div>
-      </section>
-
-      {/* Why Read */}
-      <section className="bg-[var(--color-light)] py-16 px-4">
+      <section className="bg-[var(--color-light)] py-14 px-4 sm:px-6">
         <div className="max-w-6xl mx-auto">
-          <h2 className="text-3xl font-bold text-[var(--color-dark)] text-center mb-12">
-            {t("reasonsTitle")}
-          </h2>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
-            {reasons.map(({ icon: Icon, title, text }) => (
-              <div key={title} className="bg-white rounded-2xl p-6 shadow-sm">
-                <div className="w-12 h-12 rounded-full bg-[var(--color-gold)]/10 flex items-center justify-center mb-4">
-                  <Icon size={22} className="text-[var(--color-gold-text)]" aria-hidden="true" />
-                </div>
-                <h3 className="font-semibold text-[var(--color-dark)] mb-2">{title}</h3>
-                <p className="text-sm text-[var(--color-gray)] leading-relaxed">{text}</p>
+          <h2 className="text-3xl font-[family-name:var(--font-heading)] font-semibold text-[var(--color-dark)] mb-8">{t("reasonsTitle")}</h2>
+          <div className="grid sm:grid-cols-2 gap-x-12 gap-y-8">
+            {[1, 2, 3, 4].map((item) => (
+              <div key={item} className="border-t border-[var(--color-border)] pt-5">
+                <h3 className="font-semibold text-[var(--color-dark)] mb-2">{t(`reason${item}Title`)}</h3>
+                <p className="text-sm text-[var(--color-gray)] leading-relaxed">{t(`reason${item}Text`)}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Order section */}
-      <section className="py-16 px-4">
-        <div className="max-w-4xl mx-auto grid md:grid-cols-2 gap-8">
-          {/* Contact form CTA */}
-          <div className="bg-[var(--color-dark)] rounded-2xl p-8 text-white">
-            <h2 className="text-2xl font-bold mb-4">{t("orderTitle")}</h2>
-            <p className="text-white/80 mb-6 leading-relaxed">{t("orderText")}</p>
-            <Link
-              href="/contact-us"
-              className="inline-block px-6 py-3 bg-[var(--color-gold)] text-[var(--color-dark)] font-semibold rounded-full hover:bg-[var(--color-gold-dark)] transition-colors duration-200"
-            >
-              {t("orderCta")}
-            </Link>
-          </div>
-
-          {/* gratiskoran.no */}
-          <div className="border-2 border-[var(--color-gold)] rounded-2xl p-8">
-            <h2 className="text-2xl font-bold text-[var(--color-dark)] mb-4">
-              {t("gratiskoranTitle")}
-            </h2>
-            <p className="text-[var(--color-gray)] mb-6 leading-relaxed">
-              {t("gratiskoranText")}
-            </p>
-            <a
-              href="https://www.gratiskoran.no"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-block px-6 py-3 bg-[var(--color-gold)] text-[var(--color-dark)] font-semibold rounded-full hover:bg-[var(--color-gold-dark)] transition-colors duration-200"
-            >
-              {t("gratiskoranBtn")}
-            </a>
-          </div>
-        </div>
-      </section>
-
-      {/* FAQ */}
-      <section className="bg-[var(--color-light)] py-16 px-4">
+      <section className="py-14 md:py-20 px-4 sm:px-6">
         <div className="max-w-3xl mx-auto">
-          <h2 className="text-3xl font-bold text-[var(--color-dark)] text-center mb-10">
-            {t("faqTitle")}
-          </h2>
-          <div className="space-y-4">
-            {faqs.map(({ q, a }) => (
-              <details
-                key={q}
-                className="bg-white rounded-xl shadow-sm group"
-              >
-                <summary className="px-6 py-4 font-semibold text-[var(--color-dark)] cursor-pointer list-none flex justify-between items-center gap-4">
-                  <span>{q}</span>
-                  <span className="text-[var(--color-gold-text)] text-xl flex-shrink-0 group-open:rotate-45 transition-transform duration-200">
-                    +
-                  </span>
+          <h2 className="text-3xl font-[family-name:var(--font-heading)] font-semibold text-[var(--color-dark)] mb-7">{t("faqTitle")}</h2>
+          <div className="divide-y divide-[var(--color-border)] border-y border-[var(--color-border)]">
+            {[1, 2, 3, 4].map((item) => (
+              <details key={item} className="group py-5">
+                <summary className="font-semibold text-[var(--color-dark)] cursor-pointer list-none flex justify-between items-center gap-4">
+                  <span>{t(`faqQ${item}`)}</span><span aria-hidden="true" className="text-[var(--color-primary)] text-xl shrink-0 group-open:rotate-45 transition-transform">+</span>
                 </summary>
-                <p className="px-6 pb-4 text-[var(--color-gray)] leading-relaxed">
-                  {a}
-                </p>
+                <p className="pt-3 text-[var(--color-gray)] leading-relaxed">{t(`faqA${item}`)}</p>
               </details>
             ))}
+          </div>
+          <div className="mt-8 flex flex-wrap gap-x-8 gap-y-4">
+            <Link href="/why-islam" className="inline-flex items-center gap-2 text-[var(--color-primary)] font-semibold">{r("exploreIslam")} <FaArrowRight size={12} aria-hidden="true" /></Link>
+            <Link href="/new-muslims" className="inline-flex items-center gap-2 text-[var(--color-primary)] font-semibold">{r("newMuslims")} <FaArrowRight size={12} aria-hidden="true" /></Link>
           </div>
         </div>
       </section>

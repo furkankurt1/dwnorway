@@ -14,7 +14,7 @@ export function vippsConfigured(): boolean {
 
 let cachedToken: { value: string; expiresAt: number } | null = null;
 
-export async function getVippsToken(): Promise<string> {
+export async function getVippsToken(signal: AbortSignal = AbortSignal.timeout(10000)): Promise<string> {
   if (cachedToken && cachedToken.expiresAt > Date.now() + 60_000) {
     return cachedToken.value;
   }
@@ -24,6 +24,7 @@ export async function getVippsToken(): Promise<string> {
   // Sending Basic auth returns 401 "Missing client_id or client_secret".
   const res = await fetch(`${VIPPS_BASE_URL}/accesstoken/get`, {
     method: "POST",
+    signal,
     headers: {
       client_id: process.env.VIPPS_CLIENT_ID!,
       client_secret: process.env.VIPPS_CLIENT_SECRET!,
@@ -34,13 +35,14 @@ export async function getVippsToken(): Promise<string> {
   });
 
   if (!res.ok) {
-    throw new Error(`Vipps token error: ${res.status} ${await res.text()}`);
+    throw new Error(`Vipps token request failed (${res.status})`);
   }
 
   const data = (await res.json()) as {
     access_token: string;
     expires_on?: string;
   };
+  if (typeof data.access_token !== "string" || !data.access_token) throw new Error("Vipps token response invalid");
 
   // expires_on is a unix timestamp (seconds) string. Fall back to 50 min if missing.
   const expiresAt = data.expires_on

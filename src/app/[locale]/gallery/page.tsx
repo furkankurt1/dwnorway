@@ -6,7 +6,7 @@ import {
 } from "@/lib/metadata";
 import { siteConfig } from "@/config/site";
 import { getSeo } from "@/config/seo";
-import { CAPTION_KEY } from "@/config/gallery-captions";
+import { galleryPhotos } from "@/config/media";
 import GalleryPage from "./client";
 
 export async function generateMetadata({
@@ -26,6 +26,7 @@ export default async function Page({
   const { locale } = await params;
   const nav = await getTranslations({ locale, namespace: "nav" });
   const tGallery = await getTranslations({ locale, namespace: "gallery" });
+  const media = await getTranslations({ locale, namespace: "refreshMedia" });
   const seo = getSeo(locale, "/gallery");
   const breadcrumb = breadcrumbJsonLd([
     { name: nav("home"), url: `${siteConfig.url}/${locale}` },
@@ -36,15 +37,10 @@ export default async function Page({
     path: "/gallery",
     name: seo.title,
     description: seo.description,
-    images: siteConfig.gallery.map((img) => {
-      const key = CAPTION_KEY[img.caption];
-      return {
-        url: `${siteConfig.url}${img.src}`,
-        caption: key
-          ? tGallery(key as Parameters<typeof tGallery>[0])
-          : img.caption,
-      };
-    }),
+    images: galleryPhotos.map((photo) => ({
+      url: `${siteConfig.url}${photo.src}`,
+      caption: media(photo.captionKey),
+    })),
   });
 
   return (

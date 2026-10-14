@@ -8,12 +8,10 @@ import {
   countWords,
 } from "@/lib/metadata";
 import { siteConfig } from "@/config/site";
+import { getSeo } from "@/config/seo";
 import CityPage from "./client";
 
 type CityContent = {
-  metaTitle: string;
-  metaDescription: string;
-  keywords: string[];
   h1: string;
   intro: string;
   h2a: string;
@@ -44,15 +42,7 @@ export async function generateMetadata({
 }) {
   const { locale, city } = await params;
   if (!getCity(city)) return {};
-  const c = await getContent(locale, city);
-  if (!c) return {};
-  return generatePageMetadata({
-    path: `/${city}`,
-    locale,
-    title: c.metaTitle,
-    description: c.metaDescription,
-    keywords: c.keywords,
-  });
+  return generatePageMetadata({ path: `/${city}`, locale });
 }
 
 export default async function Page({
@@ -66,6 +56,7 @@ export default async function Page({
   const c = await getContent(locale, city);
   if (!c) notFound();
   const nav = await getTranslations({ locale, namespace: "nav" });
+  const seo = getSeo(locale, `/${city}`);
 
   const breadcrumb = breadcrumbJsonLd([
     { name: nav("home"), url: `${siteConfig.url}/${locale}` },
@@ -74,8 +65,8 @@ export default async function Page({
   const article = articleJsonLd({
     locale,
     path: `/${city}`,
-    headline: c.metaTitle,
-    description: c.metaDescription,
+    headline: seo.title,
+    description: seo.description,
     wordCount: countWords([c.intro, c.body1, c.body2]),
     contentLocation: { name: cfg.name, locality: cfg.name },
     speakable: ["h1", ".speakable-intro"],

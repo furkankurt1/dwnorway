@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import { siteConfig } from "@/config/site";
 import { getSeo } from "@/config/seo";
+import { CONTENT_LAST_UPDATED } from "@/config/content-dates";
 import { hreflangFor, ogLocale } from "@/i18n/locale-tags";
+import enMessages from "../../messages/en.json";
+import noMessages from "../../messages/no.json";
 
 const BASE_URL = siteConfig.url;
 
@@ -170,7 +173,7 @@ export function organizationJsonLd(locale: string = "en") {
       },
     },
     areaServed: [
-      { "@type": "Country", name: "Norway" },
+      { "@type": "Country", name: (isNo ? noMessages : enMessages).schema.countryName },
       { "@type": "City", name: "Oslo" },
       { "@type": "City", name: "Trondheim" },
       { "@type": "City", name: "Stavanger" },
@@ -181,7 +184,6 @@ export function organizationJsonLd(locale: string = "en") {
       { "@type": "AdministrativeArea", name: "Østfold" },
     ],
     knowsLanguage: ["en", "nb", "ar"],
-    nonprofitStatus: "NonprofitType",
   };
 }
 
@@ -316,8 +318,8 @@ export function articleJsonLd({
   headline,
   description,
   image,
-  datePublished = "2026-04-24",
-  dateModified = "2026-05-02",
+  datePublished,
+  dateModified = CONTENT_LAST_UPDATED[path],
   wordCount,
   speakable,
   contentLocation,
@@ -336,8 +338,8 @@ export function articleJsonLd({
     author: { "@id": `${siteConfig.url}/#organization` },
     publisher: { "@id": `${siteConfig.url}/#organization` },
     isPartOf: { "@id": `${siteConfig.url}/#website` },
-    datePublished,
-    dateModified,
+    ...(datePublished ? { datePublished } : {}),
+    ...(dateModified ? { dateModified } : {}),
     ...(wordCount ? { wordCount } : {}),
     ...(contentLocation
       ? {
@@ -499,25 +501,13 @@ export function donateActionJsonLd({
   };
 }
 
-// Default expertise topics for Dawah Norway team members. Person entities
-// with `knowsAbout` are read by Google's knowledge graph and AI answer
-// engines as topical-authority signals — they tie the named individual to
-// the subjects the site ranks for. Override per-person when someone has a
-// narrower specialism.
-const TEAM_KNOWS_ABOUT = [
-  "Islam",
-  "Dawah",
-  "Islamic theology",
-  "Quran",
-  "Norwegian Muslim community",
-];
-
+// Include expertise only when it is documented for the individual.
 export function personJsonLd({
   name,
   jobTitle,
   image,
   worksFor,
-  knowsAbout = TEAM_KNOWS_ABOUT,
+  knowsAbout,
   sameAs,
   id,
 }: {
@@ -622,7 +612,7 @@ export function freeQuranOfferJsonLd({
       price: "0",
       priceCurrency: "NOK",
       availability: "https://schema.org/InStock",
-      areaServed: { "@type": "Country", name: "Norway" },
+      areaServed: { "@type": "Country", name: (locale === "no" ? noMessages : enMessages).schema.countryName },
       url,
       seller: { "@id": `${siteConfig.url}/#organization` },
     },

@@ -16,25 +16,25 @@ const sizes: Record<Size, string> = {
 const variants: Record<Variant, string> = {
   /* Solid gold — primary CTA */
   primary:
-    "bg-[var(--color-gold)] text-[var(--color-dark)] hover:bg-[var(--color-gold-dark)] shadow-sm hover:shadow-md",
+    "bg-[var(--color-primary)] text-white hover:bg-[var(--color-primary-hover)]",
   /* Outline gold — secondary CTA */
   secondary:
-    "border-2 border-[var(--color-gold-dark)] text-[var(--color-gold-text)] hover:bg-[var(--color-gold)] hover:text-white hover:border-[var(--color-gold)]",
+    "border border-[var(--color-primary)] text-[var(--color-primary)] hover:bg-[var(--color-primary)] hover:text-white",
   /* Transparent — tertiary action, low-noise */
   ghost:
-    "text-[var(--color-gold-text)] hover:bg-[var(--color-gold)]/10",
+    "text-[var(--color-primary)] hover:bg-[var(--color-light)]",
   /* White solid for use on gold/dark backgrounds */
   white:
-    "bg-white text-[var(--color-gold-text)] hover:bg-gray-50 shadow-sm hover:shadow-md",
+    "bg-white text-[var(--color-primary)] hover:bg-[var(--color-light)]",
 };
 
 const baseClasses =
-  "inline-flex items-center justify-center gap-2 rounded-full font-semibold " +
+  "inline-flex min-h-11 max-w-full items-center justify-center gap-2 rounded-md font-semibold [overflow-wrap:anywhere] [&_svg]:shrink-0 " +
   // Hover: gentle ease-out at 280ms reads as a swell, not a snap.
   // STRONG_OUT (cubic-bezier 0.23,1,0.32,1) crests too fast for a hover
   // — it's an entry curve, not a hover curve.
   "transition-[background-color,color,box-shadow,border-color] duration-[280ms] ease-out " +
-  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-gold-dark)]/40 " +
+  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-gold-dark)] " +
   "focus-visible:ring-offset-2 disabled:opacity-60 disabled:cursor-not-allowed";
 
 interface CommonProps {

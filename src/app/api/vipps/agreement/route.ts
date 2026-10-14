@@ -1,4 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
+import { isValidDonationAmount } from "@/lib/donation-amount";
+import { isVippsRedirectUrl } from "@/lib/vipps-once";
 import {
   VIPPS_BASE_URL,
   vippsConfigured,
@@ -22,19 +24,15 @@ export async function POST(req: NextRequest) {
       locale?: string;
     };
 
-    if (
-      !amount ||
-      typeof amount !== "number" ||
-      amount < 10 ||
-      amount > 100000
-    ) {
+    if (!isValidDonationAmount(amount) || (locale !== "en" && locale !== "no")) {
       return NextResponse.json({ error: "Invalid amount" }, { status: 400 });
     }
 
-    const token = await getVippsToken();
+    const signal = AbortSignal.timeout(15000);
+    const token = await getVippsToken(signal);
     const idempotencyKey = crypto.randomUUID();
     const orderId = crypto.randomUUID();
-    const siteUrl = new URL(req.url).origin;
+    const siteUrl = new URL(process.env.NODE_ENV === "production" ? process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.dawahnorway.com" : req.url).origin;
     const valueOre = amount * 100;
 
     const body = {
@@ -68,11 +66,11 @@ export async function POST(req: NextRequest) {
       method: "POST",
       headers: { ...vippsApiHeaders(token), "Idempotency-Key": idempotencyKey },
       body: JSON.stringify(body),
+      signal,
     });
 
     if (!res.ok) {
-      const err = await res.text();
-      console.error("Vipps agreement error:", err);
+      console.error("vipps_agreement_failed", { status: res.status });
       return NextResponse.json(
         { error: "Agreement creation failed" },
         { status: 502 }
@@ -84,7 +82,7 @@ export async function POST(req: NextRequest) {
       vippsConfirmationUrl?: string;
     };
 
-    if (!data.agreementId || !data.vippsConfirmationUrl) {
+    if (!data.agreementId || !isVippsRedirectUrl(data.vippsConfirmationUrl, VIPPS_BASE_URL)) {
       return NextResponse.json(
         { error: "Unexpected Vipps response" },
         { status: 502 }
@@ -104,8 +102,8 @@ export async function POST(req: NextRequest) {
     });
 
     return response;
-  } catch (error) {
-    console.error("Vipps agreement:", error);
+  } catch {
+    console.error("vipps_agreement_unavailable");
     return NextResponse.json(
       { error: "Internal server error" },
       { status: 500 }

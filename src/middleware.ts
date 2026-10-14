@@ -70,6 +70,7 @@ const LEGACY_PATH_REDIRECTS: Record<string, string> = {
   "/about": "/about-us",
   "/our-team": "/about-us/our-team",
   "/team": "/about-us/our-team",
+  "/team/nafies-dawah": "/about-us/our-team",
   "/our-mission": "/about-us/our-mission",
   "/mission": "/about-us/our-mission",
   "/our-vision": "/about-us/our-vision",

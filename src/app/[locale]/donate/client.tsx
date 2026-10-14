@@ -1,19 +1,22 @@
 "use client";
 
-import { useState, useEffect, useCallback, ReactNode } from "react";
+import { useState, useEffect, useCallback, useRef, ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import { useLocale } from "next-intl";
 import { useSearchParams } from "next/navigation";
-import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import Image from "next/image";
+import { motion, AnimatePresence } from "framer-motion";
 import FadeIn from "@/components/animations/FadeIn";
-import ParallaxSection from "@/components/animations/ParallaxSection";
+import PageIntro from "@/components/ui/PageIntro";
 import StaggerChildren, { StaggerItem } from "@/components/animations/StaggerChildren";
 import { Link } from "@/i18n/navigation";
-import { FaCreditCard, FaMobileAlt, FaArrowLeft, FaPaypal } from "react-icons/fa";
+import { parseDonationAmount, isValidDonationAmount } from "@/lib/donation-amount";
+import { FaCreditCard, FaArrowLeft, FaArrowRight, FaPaypal } from "react-icons/fa";
 import { SiVisa, SiMastercard } from "react-icons/si";
 import Spinner from "@/components/Spinner";
 import Breadcrumb from "@/components/Breadcrumb";
-import { loadStripe } from "@stripe/stripe-js";
+import { loadStripe } from "@stripe/stripe-js/pure";
+import type { Stripe } from "@stripe/stripe-js";
 import {
   EmbeddedCheckoutProvider,
   EmbeddedCheckout,
@@ -25,109 +28,42 @@ const STRONG_OUT = [0.23, 1, 0.32, 1] as const;
 type Frequency = "once" | "monthly";
 type MethodKey = "vipps" | "paypal" | "card";
 
-const stripePromise = process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY
-  ? loadStripe(process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY)
-  : null;
+const stripeKey = process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY;
 
 const paypalEnabled = !!process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID;
 const vippsEnabled = process.env.NEXT_PUBLIC_VIPPS_ENABLED === "true";
 
-/**
- * One row in the payment method grid. Standardises:
- *  - icon → title → description → logos slot → button layout
- *  - hover lift (small + soft, never scale-up)
- *  - disabled state
- *  - press feedback (handled globally via data-press in CSS)
- *
- * The `logosSlot` is always rendered (even if empty) so all three cards
- * have aligned button bottoms — no more magic-spacer hacks.
- */
-function PaymentMethodCard({
-  brandColor,
-  icon,
-  title,
-  description,
-  logosSlot,
-  buttonLabel,
-  loading,
-  disabled,
-  onClick,
-  disabledTooltip,
-}: {
-  brandColor: string;
-  icon: ReactNode;
+/** Use the official payment badge unchanged, including its built-in clear space. */
+function VippsLogo({ alt }: { alt: string }) {
+  return <Image src="/images/brands/vipps-payment-badge.svg" alt={alt} width={144} height={91} sizes="144px" className="h-auto w-36 shrink-0" />;
+}
+
+function PaymentMethodCard({ method, brand, title, description, buttonLabel, disabled, onClick }: {
+  method: MethodKey;
+  brand: ReactNode;
   title: string;
   description: string;
-  logosSlot?: ReactNode;
   buttonLabel: string;
-  loading: boolean;
-  disabled?: boolean;
+  disabled: boolean;
   onClick: () => void;
-  disabledTooltip?: string;
 }) {
-  const reduce = useReducedMotion();
   return (
-    <motion.div
-      className={`bg-white border-2 rounded-2xl p-3 sm:p-6 text-center h-full grid grid-rows-[auto_auto_1fr_auto_auto] gap-2 sm:gap-3 ${
-        disabled ? "border-gray-100 opacity-60" : "border-gray-200"
-      }`}
-      whileHover={
-        disabled || reduce
-          ? undefined
-          : {
-              // Small lift, neutral cool shadow (no orange/blue/gold halo).
-              // The branded element is the icon + button — the card frame
-              // stays calm. Tinted shadow at 22% alpha was popping; reading
-              // as "all caps" instead of "italic emphasis".
-              y: -2,
-              boxShadow: "0 10px 28px rgba(10, 22, 40, 0.07)",
-            }
-      }
-      // Smoother hover curve (default ease) — STRONG_OUT is for entry
-      // animations; for hover it crests too fast and feels "jumpy".
-      transition={{ duration: 0.32, ease: "easeOut" }}
-    >
-      {/* Icon container shrinks on mobile and the inline <svg> is forced
-          to a smaller size via [&_svg]:* so the icon doesn't overflow the
-          tighter box. Parent class wins over the size={24} the icon was
-          rendered with — react-icons writes width/height attributes, and
-          CSS width/height beats those. */}
-      <div
-        className="w-10 h-10 sm:w-14 sm:h-14 rounded-xl sm:rounded-2xl flex items-center justify-center mx-auto [&_svg]:w-5 [&_svg]:h-5 sm:[&_svg]:w-6 sm:[&_svg]:h-6"
-        style={{ backgroundColor: disabled ? "#e5e7eb" : `${brandColor}15` }}
-      >
-        {icon}
-      </div>
-      <h3 className="text-sm sm:text-lg font-[family-name:var(--font-heading)] font-semibold">
-        {title}
-      </h3>
-      {/* Description and logos drop out on mobile — at 3-up the cards are
-          ~100px wide each and any prose just wraps into noise. The brand
-          icon + name is enough to identify the method. */}
-      <p className="hidden sm:block text-[var(--color-gray)] text-sm self-start">
-        {description}
-      </p>
-      <div className="hidden sm:flex h-6 items-center justify-center text-gray-400">
-        {logosSlot}
-      </div>
-      <button
-        type="button"
-        onClick={onClick}
-        disabled={disabled || loading}
-        aria-disabled={disabled}
-        title={disabled ? disabledTooltip : undefined}
-        data-press
-        className="w-full py-2 sm:py-3 px-2 sm:px-4 text-white rounded-full font-semibold text-xs sm:text-base flex items-center justify-center gap-2 transition-[background-color,box-shadow] duration-300 ease-out disabled:cursor-not-allowed disabled:opacity-60 hover:shadow-md"
-        style={{ backgroundColor: disabled ? "#9ca3af" : brandColor }}
-      >
-        {loading ? <Spinner size={18} /> : buttonLabel}
+    <div className="h-full rounded-2xl border border-[var(--color-border)] bg-white p-5 sm:p-6 flex flex-col">
+      <div className="flex min-h-24 items-center mb-4">{brand}</div>
+      <h3 className="sr-only">{title}</h3>
+      <p className="text-[var(--color-gray)] text-sm leading-relaxed grow mb-6">{description}</p>
+      <button id={`donation-method-${method}`} type="button" disabled={disabled} onClick={onClick} data-press className="w-full min-h-12 py-3 px-4 bg-[var(--color-primary)] text-white rounded-lg font-semibold text-sm flex items-center justify-between gap-3 transition-colors hover:bg-[var(--color-dark)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-primary)] disabled:cursor-not-allowed disabled:opacity-60">
+        <span>{buttonLabel}</span>
+        <FaArrowRight size={12} className="shrink-0" aria-hidden="true" />
       </button>
-    </motion.div>
+    </div>
   );
 }
 
 export default function DonatePage() {
   const t = useTranslations("donate");
+  const ui = useTranslations("donationUi");
+  const mobile = useTranslations("mobileDonation");
   const nav = useTranslations("nav");
   const locale = useLocale();
   const searchParams = useSearchParams();
@@ -140,17 +76,22 @@ export default function DonatePage() {
   const [stripeLoading, setStripeLoading] = useState(false);
   const [paypalLoading, setPaypalLoading] = useState(false);
   const [clientSecret, setClientSecret] = useState<string | null>(null);
+  const [stripe, setStripe] = useState<Stripe | null>(null);
   const [errorMsg, setErrorMsg] = useState("");
   const [failedStatus, setFailedStatus] = useState(false);
   // Two-step flow: user picks a method first, then sees the amount form.
   // `null` = method picker visible; non-null = amount form for that method.
   const [selectedMethod, setSelectedMethod] = useState<MethodKey | null>(null);
+  const amountHeadingRef = useRef<HTMLHeadingElement>(null);
+  const returnFocusMethodRef = useRef<MethodKey | null>(null);
 
-  const effectiveAmount = useCustom ? parseInt(customAmount, 10) : amount;
+  const effectiveAmount = useCustom ? parseDonationAmount(customAmount) : amount;
+  const amountInvalid = !isValidDonationAmount(effectiveAmount);
+  const displayedError = amountInvalid ? t("amountError") : errorMsg;
 
   const anyLoading = vippsLoading || stripeLoading || paypalLoading;
   const vippsDisabled = !vippsEnabled;
-  const stripeEnabled = !!stripePromise;
+  const stripeEnabled = !!stripeKey;
 
   useEffect(() => {
     if (searchParams.get("status") === "failed") setFailedStatus(true);
@@ -169,10 +110,10 @@ export default function DonatePage() {
 
   useEffect(() => {
     setErrorMsg("");
-  }, [frequency]);
+  }, [frequency, selectedMethod]);
 
   function validAmount() {
-    if (!effectiveAmount || effectiveAmount < 10 || effectiveAmount > 100000) {
+    if (amountInvalid) {
       setErrorMsg(t("amountError"));
       return false;
     }
@@ -181,6 +122,7 @@ export default function DonatePage() {
   }
 
   async function handleVipps() {
+    if (anyLoading) return;
     if (vippsDisabled) return;
     if (!validAmount()) return;
     setVippsLoading(true);
@@ -192,6 +134,7 @@ export default function DonatePage() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ amount: effectiveAmount, locale }),
+        signal: AbortSignal.timeout(30000),
       });
 
       if (!res.ok) throw new Error("initiate failed");
@@ -205,18 +148,28 @@ export default function DonatePage() {
   }
 
   async function handleStripe() {
+    if (anyLoading) return;
     if (!validAmount()) return;
-    if (!stripePromise) {
+    if (!stripeKey) {
       setErrorMsg(t("stripeError"));
       return;
     }
     setStripeLoading(true);
 
+    let timeout: ReturnType<typeof setTimeout> | undefined;
     try {
+      const instance = await Promise.race([
+        loadStripe(stripeKey),
+        new Promise<never>((_, reject) => { timeout = setTimeout(() => reject(new Error("stripe_load_timeout")), 15000); }),
+      ]);
+      clearTimeout(timeout);
+      if (!instance) throw new Error("stripe_unavailable");
+      setStripe(instance);
       const res = await fetch("/api/stripe/create-session", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ amount: effectiveAmount, locale, frequency }),
+        signal: AbortSignal.timeout(30000),
       });
 
       if (!res.ok) throw new Error("create-session failed");
@@ -226,10 +179,13 @@ export default function DonatePage() {
     } catch {
       setErrorMsg(t("stripeError"));
       setStripeLoading(false);
+    } finally {
+      clearTimeout(timeout);
     }
   }
 
   async function handlePaypal() {
+    if (anyLoading) return;
     if (!paypalEnabled) {
       setErrorMsg(t("paypalUnavailable"));
       return;
@@ -266,10 +222,9 @@ export default function DonatePage() {
   const amountSuffix = frequency === "monthly" ? t("perMonth") : "";
 
   // Look-up table for the selected-method header + pay button. Keeps the
-  // amount form generic — only the brand chrome and the handler differ
+  // amount form generic — only the brand identity and the handler differ
   // per method.
   const methodMeta: Record<MethodKey, {
-    brandColor: string;
     name: string;
     icon: ReactNode;
     payLabel: string;
@@ -277,15 +232,13 @@ export default function DonatePage() {
     handler: () => void;
   }> = {
     vipps: {
-      brandColor: "#ff5b24",
       name: "Vipps",
-      icon: <FaMobileAlt size={18} style={{ color: "#ff5b24" }} aria-hidden="true" />,
+      icon: <VippsLogo alt={mobile("vippsLogoAlt")} />,
       payLabel: t("vipps"),
       loading: vippsLoading,
       handler: handleVipps,
     },
     paypal: {
-      brandColor: "#003087",
       name: "PayPal",
       icon: <FaPaypal size={18} style={{ color: "#003087" }} aria-hidden="true" />,
       payLabel: t("paypal"),
@@ -293,9 +246,8 @@ export default function DonatePage() {
       handler: handlePaypal,
     },
     card: {
-      brandColor: "#e0a242",
-      name: t("card"),
-      icon: <FaCreditCard size={18} style={{ color: "#e0a242" }} aria-hidden="true" />,
+      name: mobile("card"),
+      icon: <FaCreditCard size={18} style={{ color: "#183d35" }} aria-hidden="true" />,
       payLabel: t("card"),
       loading: stripeLoading,
       handler: handleStripe,
@@ -307,49 +259,10 @@ export default function DonatePage() {
     <>
       <Breadcrumb items={[{ label: nav("donate") }]} />
 
-      {/* ───────── Hero ─────────
-          Mobile-trimmed: padding, type scale and the intro paragraph are
-          all collapsed below `md` so the payment options sit above the
-          fold on phones. Desktop keeps the full hero. */}
-      <ParallaxSection
-        backgroundImage="/images/donate-hero.svg"
-        overlayColor="rgba(10, 22, 40, 0.55)"
-        className="text-white py-8 md:py-24 lg:py-32"
-      >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <motion.h1
-            className="text-3xl md:text-5xl lg:text-6xl font-[family-name:var(--font-heading)] font-bold mb-1.5 md:mb-4 tracking-tight"
-            initial={{ opacity: 0, y: -8 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, ease: STRONG_OUT }}
-          >
-            {t("title")}
-          </motion.h1>
-          <motion.p
-            className="text-base md:text-2xl text-[var(--color-gold)] font-[family-name:var(--font-heading)] mb-0 md:mb-6"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.6, delay: 0.15 }}
-          >
-            {t("subtitle")}
-          </motion.p>
-          <motion.p
-            className="hidden md:block text-gray-300 text-base md:text-lg max-w-2xl mx-auto leading-relaxed"
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.3, ease: STRONG_OUT }}
-          >
-            {t("intro")}
-          </motion.p>
-        </div>
-      </ParallaxSection>
+      <PageIntro eyebrow={nav("donate")} title={t("title")} description={t("intro")} />
 
-      {/* ───────── Amount + Payment ─────────
-          Mobile uses tighter top padding (pt-6) so the payment options sit
-          closer to the hero and land above the fold. Desktop matches the
-          standard section rhythm (py-24 = section-py = 6rem). */}
-      <section className="pt-6 pb-16 md:py-24">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="section-py">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <FadeIn>
             <AnimatePresence>
               {failedStatus && (
@@ -393,7 +306,7 @@ export default function DonatePage() {
                        on narrow screens where its internal layout already has
                        padding. Saves ~32px of cramped content. */}
                     <EmbeddedCheckoutProvider
-                      stripe={stripePromise}
+                      stripe={stripe}
                       options={{ clientSecret }}
                     >
                       <EmbeddedCheckout />
@@ -407,6 +320,12 @@ export default function DonatePage() {
                 // Amount/frequency aren't shown yet so the page isn't busy.
                 <motion.div
                   key="picker"
+                  onAnimationComplete={() => {
+                    if (returnFocusMethodRef.current) {
+                      document.getElementById(`donation-method-${returnFocusMethodRef.current}`)?.focus({ preventScroll: true });
+                      returnFocusMethodRef.current = null;
+                    }
+                  }}
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
@@ -420,136 +339,132 @@ export default function DonatePage() {
                     </p>
                   </div>
 
-                  {/* Mobile: 3 columns side-by-side (cards collapse to a
-                      compact icon + name + Continue layout). sm and up
-                      keeps the breathable 2/3-column rhythm with full
-                      descriptions visible. */}
-                  <StaggerChildren className="grid grid-cols-3 sm:grid-cols-2 lg:grid-cols-3 gap-2 sm:gap-6">
-                    <StaggerItem>
-                      <PaymentMethodCard
-                        brandColor="#ff5b24"
-                        icon={
-                          <FaMobileAlt
-                            size={24}
-                            style={{ color: vippsDisabled ? "#9ca3af" : "#ff5b24" }}
-                            aria-hidden="true"
-                          />
-                        }
-                        title="Vipps"
-                        description={vippsDisabled ? t("vippsUnavailable") : t("vippsDesc")}
-                        buttonLabel={t("chooseCta")}
-                        loading={false}
-                        disabled={vippsDisabled}
-                        onClick={() => setSelectedMethod("vipps")}
-                        disabledTooltip={vippsDisabled ? t("vippsUnavailable") : undefined}
-                      />
-                    </StaggerItem>
-
+                  <StaggerChildren className="grid grid-cols-1 md:grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-4">
+                    {!vippsDisabled && (
+                      <StaggerItem>
+                        <PaymentMethodCard
+                          method="vipps"
+                          brand={<VippsLogo alt={mobile("vippsLogoAlt")} />}
+                          title="Vipps"
+                          description={t("vippsDesc")}
+                          buttonLabel={mobile("continueVipps")}
+                          disabled={anyLoading}
+                          onClick={() => setSelectedMethod("vipps")}
+                        />
+                      </StaggerItem>
+                    )}
                     {stripeEnabled && (
                       <StaggerItem>
                         <PaymentMethodCard
-                          brandColor="#e0a242"
-                          icon={
-                            <FaCreditCard
-                              size={24}
-                              style={{ color: "#e0a242" }}
-                              aria-hidden="true"
-                            />
-                          }
-                          title={t("card")}
-                          description={t("cardDesc")}
-                          logosSlot={
-                            <div className="flex gap-3">
-                              <SiVisa size={26} aria-label="Visa" />
-                              <SiMastercard size={26} aria-label="Mastercard" />
+                          method="card"
+                          brand={
+                            <div>
+                              <div className="flex items-center gap-3 text-[var(--color-primary)]">
+                                <FaCreditCard size={25} aria-hidden="true" />
+                                <span className="text-2xl font-[family-name:var(--font-heading)] font-semibold">{mobile("card")}</span>
+                              </div>
+                              <div className="flex items-center gap-4 mt-3 text-[var(--color-dark)]">
+                                <SiVisa size={36} aria-label="Visa" />
+                                <SiMastercard size={30} aria-label="Mastercard" />
+                              </div>
                             </div>
                           }
-                          buttonLabel={t("chooseCta")}
-                          loading={false}
-                          disabled={false}
+                          title={mobile("card")}
+                          description={t("cardDesc")}
+                          buttonLabel={mobile("continueCard")}
+                          disabled={anyLoading}
                           onClick={() => setSelectedMethod("card")}
                         />
                       </StaggerItem>
                     )}
-
-                    <StaggerItem>
-                      <PaymentMethodCard
-                        brandColor="#003087"
-                        icon={
-                          <FaPaypal
-                            size={24}
-                            style={{ color: paypalEnabled ? "#003087" : "#9ca3af" }}
-                            aria-hidden="true"
-                          />
-                        }
-                        title="PayPal"
-                        description={paypalEnabled ? t("paypalDesc") : t("paypalUnavailable")}
-                        buttonLabel={t("chooseCta")}
-                        loading={false}
-                        disabled={!paypalEnabled}
-                        onClick={() => setSelectedMethod("paypal")}
-                        disabledTooltip={!paypalEnabled ? t("paypalUnavailable") : undefined}
-                      />
-                    </StaggerItem>
+                    {paypalEnabled && (
+                      <StaggerItem>
+                        <PaymentMethodCard
+                          method="paypal"
+                          brand={<div className="flex items-center gap-3 text-[#003087]"><FaPaypal size={30} aria-hidden="true" /><span className="text-2xl font-semibold">PayPal</span></div>}
+                          title="PayPal"
+                          description={t("paypalDesc")}
+                          buttonLabel={mobile("continuePaypal")}
+                          disabled={anyLoading}
+                          onClick={() => setSelectedMethod("paypal")}
+                        />
+                      </StaggerItem>
+                    )}
                   </StaggerChildren>
+                  {(vippsEnabled || stripeEnabled || paypalEnabled) && <p className="mt-4 text-sm text-center text-[var(--color-gray)]">{mobile("nextStep")}</p>}
+                  {(!vippsEnabled || !paypalEnabled) && (
+                    <div className="mt-6 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] divide-y divide-[var(--color-border)]">
+                      {!vippsEnabled && (
+                        <div className="flex flex-wrap items-center gap-x-5 gap-y-2 p-4 sm:px-5">
+                          <VippsLogo alt={mobile("vippsLogoAlt")} />
+                          <div className="min-w-0 flex-1 basis-40"><p className="text-sm font-semibold text-[var(--color-dark)]">Vipps <span className="font-normal text-[var(--color-gray)]">&middot; {ui("unavailable")}</span></p><p className="text-sm text-[var(--color-gray)] mt-1">{ui("vippsUnavailable")}</p></div>
+                        </div>
+                      )}
+                      {!paypalEnabled && (
+                        <div className="flex items-start gap-3 p-4 sm:px-5">
+                          <FaPaypal size={20} className="mt-0.5 shrink-0 text-[var(--color-gray)]" aria-hidden="true" />
+                          <div className="min-w-0"><p className="text-sm font-semibold text-[var(--color-dark)]">PayPal <span className="font-normal text-[var(--color-gray)]">&middot; {ui("unavailable")}</span></p><p className="text-sm text-[var(--color-gray)] mt-1 leading-relaxed">{ui("paypalUnavailable")}</p></div>
+                        </div>
+                      )}
+                    </div>
+                  )}
+                  {!vippsEnabled && !paypalEnabled && !stripeEnabled && (
+                    <div className="mt-6 rounded-xl bg-[var(--color-surface)] p-5 text-[var(--color-gray)] text-sm leading-relaxed">
+                      <p>{ui("noMethods")}</p>
+                      <Link href="/contact-us" className="inline-flex mt-3 font-semibold text-[var(--color-primary)] underline underline-offset-4">{nav("contactUs")}</Link>
+                    </div>
+                  )}
 
                   <p className="text-center text-sm text-[var(--color-gray)] mt-8">
-                    {t("agreementNotice")}{" "}
+                    {ui("donationHelp")}{" "}
                     <Link
-                      href="/donation-agreement"
+                      href="/contact-us"
                       className="link-animated text-[var(--color-gold-text)] font-medium"
                     >
-                      {t("agreementLink")}
+                      {nav("contactUs")}
                     </Link>
                     .
                   </p>
                 </motion.div>
               ) : (
                 // ─── Amount form for the selected method ───────────────
-                // Second step: brand-tinted header recaps the chosen
-                // method (with a back-out link), then the standard
-                // frequency + amount form, then a single brand-coloured
-                // pay button that fires the method-specific handler.
+                // Second step: recap the chosen method, then show amount
+                // and frequency before the method-specific payment action.
                 <motion.div
                   key="amount"
+                  aria-busy={anyLoading}
+                  onAnimationComplete={() => amountHeadingRef.current?.focus({ preventScroll: true })}
                   initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0 }}
                   transition={{ duration: 0.3, ease: STRONG_OUT }}
                 >
-                  <div
-                    className="flex items-center justify-between gap-3 rounded-2xl px-4 sm:px-5 py-3 mb-6 border-2"
-                    style={{
-                      backgroundColor: `${currentMethod!.brandColor}10`,
-                      borderColor: `${currentMethod!.brandColor}33`,
-                    }}
-                  >
-                    <div className="flex items-center gap-2.5 min-w-0">
-                      <span
-                        className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0"
-                        style={{ backgroundColor: `${currentMethod!.brandColor}1f` }}
-                      >
+                  <div className="flex flex-wrap items-center justify-between gap-x-5 gap-y-2 rounded-2xl px-4 sm:px-5 py-3 mb-6 border border-[var(--color-border)] bg-white">
+                    <div className="flex flex-wrap items-center gap-x-4 gap-y-1 min-w-0">
+                      <span className={selectedMethod === "vipps" ? "shrink-0" : "w-11 h-11 rounded-xl bg-[var(--color-surface)] flex items-center justify-center shrink-0"}>
                         {currentMethod!.icon}
                       </span>
-                      <span className="text-sm text-[var(--color-gray)] truncate">
+                      <span className="text-sm text-[var(--color-gray)]">
                         {t("selectedMethod")}{" "}
-                        <span className="font-semibold text-[var(--color-dark)]">
-                          {currentMethod!.name}
-                        </span>
+                        <span className="font-semibold text-[var(--color-dark)]">{currentMethod!.name}</span>
                       </span>
                     </div>
                     <button
                       type="button"
-                      onClick={() => setSelectedMethod(null)}
+                      disabled={anyLoading}
+                      onClick={() => {
+                        returnFocusMethodRef.current = selectedMethod;
+                        setSelectedMethod(null);
+                      }}
                       data-press
-                      className="link-animated flex items-center gap-1.5 text-xs sm:text-sm text-[var(--color-gray)] hover:text-[var(--color-gold-text)] shrink-0"
+                      className="flex min-h-11 items-center gap-2 text-sm text-[var(--color-primary)] hover:underline underline-offset-4 shrink-0 disabled:cursor-not-allowed disabled:opacity-60"
                     >
                       <FaArrowLeft size={11} aria-hidden="true" />
                       {t("changeMethod")}
                     </button>
                   </div>
 
-                  <div className="bg-white rounded-2xl border-2 border-gray-100 p-6 sm:p-8 mb-6 shadow-sm">
+                  <div className="bg-white rounded-2xl border border-[var(--color-primary)]/15 p-5 sm:p-8 mb-6">
                     <div className="mb-6">
                       <div className="text-center text-sm text-[var(--color-gray)] mb-3">
                         {t("selectFrequency")}
@@ -561,22 +476,16 @@ export default function DonatePage() {
                             <button
                               key={f}
                               type="button"
+                              disabled={anyLoading}
                               onClick={() => setFrequency(f)}
                               aria-pressed={active}
                               data-press
-                              className={`relative z-10 py-3 rounded-full text-sm font-semibold transition-colors duration-200 ${
+                              className={`relative z-10 py-3 rounded-full text-sm font-semibold transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-60 ${
                                 active
-                                  ? "text-white"
+                                  ? "bg-[var(--color-primary)] text-white"
                                   : "text-[var(--color-gray)] hover:text-[var(--color-dark)]"
                               }`}
                             >
-                              {active && (
-                                <motion.span
-                                  layoutId="freq-pill"
-                                  className="absolute inset-0 bg-[var(--color-gold)] rounded-full -z-10"
-                                  transition={{ type: "spring", stiffness: 400, damping: 32 }}
-                                />
-                              )}
                               {f === "once" ? t("frequencyOnce") : t("frequencyMonthly")}
                             </button>
                           );
@@ -584,7 +493,7 @@ export default function DonatePage() {
                       </div>
                     </div>
 
-                    <h2 className="text-2xl font-[family-name:var(--font-heading)] font-semibold mb-6 text-center">
+                    <h2 ref={amountHeadingRef} tabIndex={-1} className="text-2xl font-[family-name:var(--font-heading)] font-semibold mb-6 text-center">
                       {t("selectAmount")}
                     </h2>
 
@@ -595,6 +504,7 @@ export default function DonatePage() {
                           <button
                             key={preset}
                             type="button"
+                            disabled={anyLoading}
                             onClick={() => {
                               setAmount(preset);
                               // Mirror the preset into the custom field so
@@ -607,11 +517,12 @@ export default function DonatePage() {
                               setUseCustom(false);
                               setErrorMsg("");
                             }}
+                            aria-pressed={active}
                             data-press
-                            className={`py-3 rounded-xl font-semibold text-base sm:text-lg border-2 transition-[background-color,border-color,color] duration-300 ease-out tabular-nums ${
+                            className={`py-3 rounded-xl font-semibold text-base sm:text-lg border-2 transition-[background-color,border-color,color] duration-300 ease-out tabular-nums disabled:cursor-not-allowed disabled:opacity-60 ${
                               active
-                                ? "border-[var(--color-gold)] bg-[var(--color-gold)] text-[var(--color-dark)]"
-                                : "border-gray-200 hover:border-[var(--color-gold)]/60 text-[var(--color-dark)]"
+                                ? "border-[var(--color-primary)] bg-[var(--color-primary)] text-white"
+                                : "border-gray-200 hover:border-[var(--color-primary)] text-[var(--color-dark)]"
                             }`}
                           >
                             {preset} kr{amountSuffix}
@@ -620,17 +531,18 @@ export default function DonatePage() {
                       })}
                     </div>
 
+                    <label htmlFor="donation-custom-amount" className="block text-sm font-semibold text-[var(--color-dark)] mb-2">{ui("customAmountLabel")}</label>
                     <div className="relative">
                       <input
-                        type="number"
-                        // inputMode=numeric forces a clean numeric keypad on
-                        // mobile (no commas, no minus, no e-notation key).
-                        // pattern="[0-9]*" gives the same on older iOS.
+                        id="donation-custom-amount"
+                        type="text"
+                        // Keep the raw text for strict validation; a number
+                        // input accepts exponent notation and hides malformed input.
                         inputMode="numeric"
                         pattern="[0-9]*"
-                        min={10}
-                        max={100000}
-                        step={10}
+                        disabled={anyLoading}
+                        aria-invalid={useCustom && amountInvalid}
+                        aria-describedby={displayedError ? "donation-amount-error" : undefined}
                         enterKeyHint="done"
                         placeholder={t("customAmount")}
                         value={customAmount}
@@ -640,30 +552,31 @@ export default function DonatePage() {
                           setErrorMsg("");
                         }}
                         onFocus={() => setUseCustom(true)}
-                        className={`w-full border-2 rounded-xl pl-4 pr-20 py-3 text-lg outline-none transition-colors duration-200 tabular-nums ${
+                        className={`w-full border-2 rounded-xl pl-4 pr-28 py-3 text-lg outline-none transition-colors duration-200 tabular-nums disabled:cursor-not-allowed disabled:opacity-60 ${
                           useCustom
-                            ? "border-[var(--color-gold)]"
-                            : "border-gray-200 focus:border-[var(--color-gold)]"
+                            ? "border-[var(--color-primary)]"
+                            : "border-gray-200 focus:border-[var(--color-primary)]"
                         }`}
                       />
-                      <span className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 font-medium pointer-events-none select-none">
+                      <span className="absolute right-4 top-1/2 -translate-y-1/2 text-[var(--color-gray)] font-medium pointer-events-none select-none">
                         NOK{amountSuffix}
                       </span>
                     </div>
 
                     <div className="min-h-[1.75rem] mt-3" aria-live="polite">
                       <AnimatePresence mode="wait">
-                        {errorMsg && (
+                        {displayedError && (
                           <motion.p
-                            key={errorMsg}
+                            id="donation-amount-error"
+                            key={displayedError}
                             role="alert"
                             initial={{ opacity: 0, y: -4 }}
                             animate={{ opacity: 1, y: 0 }}
                             exit={{ opacity: 0 }}
                             transition={{ duration: 0.18, ease: STRONG_OUT }}
-                            className="text-red-500 text-sm text-center"
+                            className="text-red-700 text-sm text-center"
                           >
-                            {errorMsg}
+                            {displayedError}
                           </motion.p>
                         )}
                       </AnimatePresence>
@@ -673,10 +586,9 @@ export default function DonatePage() {
                   <button
                     type="button"
                     onClick={currentMethod!.handler}
-                    disabled={anyLoading}
+                    disabled={anyLoading || amountInvalid}
                     data-press
-                    className="w-full py-4 text-white rounded-full font-semibold text-base flex items-center justify-center gap-2 transition-[background-color,box-shadow] duration-300 ease-out disabled:cursor-not-allowed disabled:opacity-60 hover:shadow-md"
-                    style={{ backgroundColor: currentMethod!.brandColor }}
+                    className="w-full py-4 bg-[var(--color-primary)] text-white rounded-xl font-semibold text-base flex items-center justify-center gap-2 transition-colors hover:bg-[var(--color-dark)] disabled:cursor-not-allowed disabled:opacity-60"
                   >
                     {currentMethod!.loading ? (
                       <Spinner size={20} />
@@ -686,14 +598,16 @@ export default function DonatePage() {
                   </button>
 
                   <p className="text-center text-sm text-[var(--color-gray)] mt-6">
-                    {t("agreementNotice")}{" "}
+                    {selectedMethod === "vipps" && frequency === "monthly" ? <>{t("agreementNotice")}{" "}<Link href="/donation-agreement" className="link-animated text-[var(--color-gold-text)] font-medium">{t("agreementLink")}</Link>.</> : <>
+                    {ui("donationHelp")}{" "}
                     <Link
-                      href="/donation-agreement"
+                      href="/contact-us"
                       className="link-animated text-[var(--color-gold-text)] font-medium"
                     >
-                      {t("agreementLink")}
+                      {nav("contactUs")}
                     </Link>
                     .
+                    </>}
                   </p>
                 </motion.div>
               )}
@@ -730,7 +644,7 @@ export default function DonatePage() {
             ))}
           </div>
           <FadeIn>
-            <div className="bg-white border border-[var(--color-gold)]/30 rounded-2xl p-6 sm:p-8 max-w-3xl mx-auto">
+            <div className="bg-white border border-[var(--color-primary)]/30 rounded-2xl p-6 sm:p-8 max-w-3xl mx-auto">
               <h3 className="text-lg font-[family-name:var(--font-heading)] font-semibold mb-3 text-[var(--color-dark)]">
                 {t("transparencyTitle")}
               </h3>

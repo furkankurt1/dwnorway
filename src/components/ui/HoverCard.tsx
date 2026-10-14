@@ -44,7 +44,7 @@ export default function HoverCard({
   className = "",
   tone = "neutral",
   lift = 3,
-  hover = true,
+  hover = false,
 }: HoverCardProps) {
   const prefersReducedMotion = useReducedMotion();
 

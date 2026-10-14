@@ -67,6 +67,7 @@ const DWN_RENAMES: Record<string, string> = {
 };
 
 const nextConfig: NextConfig = {
+  devIndicators: false,
   // Exposed to the client so ServiceWorker.tsx can version the SW cache per
   // deploy. NEXT_PUBLIC_* values in `env` are inlined into the client bundle.
   env: {

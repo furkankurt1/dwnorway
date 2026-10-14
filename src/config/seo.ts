@@ -8,12 +8,20 @@ export type SeoEntry = {
 
 type Routes =
   | "/"
+  | "/oslo"
+  | "/bergen"
+  | "/trondheim"
+  | "/stavanger"
+  | "/kristiansand"
+  | "/tromso"
   | "/about-us"
   | "/about-us/our-mission"
   | "/about-us/our-vision"
   | "/about-us/our-team"
   | "/contact-us"
   | "/donate"
+  | "/donate/success"
+  | "/donate/complete"
   | "/donation-agreement"
   | "/five-pillars"
   | "/free-quran"
@@ -51,6 +59,95 @@ const COMMON_EN_KEYWORDS = [
 
 export const seo: Record<Locale, Record<Routes, SeoEntry>> = {
   en: {
+    "/donate/success": {
+      title: "Donation confirmation status",
+      description: "Check the confirmation status of your donation to Dawah Norway.",
+      keywords: ["donation status", "donation confirmation", "Dawah Norway", "payment status"],
+    },
+    "/donate/complete": {
+      title: "Donation payment status",
+      description: "Check the payment status of your donation to Dawah Norway.",
+      keywords: ["donation status", "card payment", "Dawah Norway", "payment confirmation"],
+    },
+    "/oslo": {
+      "title": "Islam in Oslo — Free Quran & Support",
+      "description": "Learn about Islam in Oslo. Get a free Quran, ask questions, or find mentorship to become a Muslim. Dawah Norway is based in Oslo and active across the city.",
+      "keywords": [
+        "Islam Oslo",
+        "free Quran Oslo",
+        "become a Muslim in Oslo",
+        "Dawah Norway Oslo",
+        "convert to Islam Oslo",
+        "Muslim community Oslo",
+        "learn about Islam Oslo",
+        "Quran in Norwegian Oslo"
+      ]
+    },
+    "/bergen": {
+      "title": "Islam in Bergen — Free Quran & Support",
+      "description": "Learn about Islam in Bergen, Vestland. Request a free Quran, ask questions, or find mentorship to become a Muslim with Dawah Norway.",
+      "keywords": [
+        "islam Bergen",
+        "free Quran Bergen",
+        "become a Muslim in Bergen",
+        "Dawah Norway Bergen",
+        "Muslim community Bergen",
+        "learn about Islam Bergen",
+        "Quran in Norwegian Bergen"
+      ]
+    },
+    "/trondheim": {
+      "title": "Islam in Trondheim — Free Quran & Mentorship",
+      "description": "Curious about Islam in Trondheim? Get a free Quran, meet local volunteers, and find one-to-one mentorship for new Muslims in the Trøndelag region.",
+      "keywords": [
+        "islam Trondheim",
+        "free Quran Trondheim",
+        "become a Muslim in Trondheim",
+        "Muslims in Trondheim",
+        "Dawah Norway Trondheim",
+        "learn about Islam Trondheim",
+        "Quran Trøndelag",
+        "convert to Islam Trondheim"
+      ]
+    },
+    "/stavanger": {
+      "title": "Islam in Stavanger — Free Quran & Help",
+      "description": "Curious about Islam in Stavanger? Get a free Quran, ask questions, or take your first steps as a new Muslim with Dawah Norway in Rogaland.",
+      "keywords": [
+        "islam Stavanger",
+        "free Quran Stavanger",
+        "become a Muslim in Stavanger",
+        "Muslims in Stavanger",
+        "Dawah Norway Stavanger",
+        "learn about Islam Rogaland"
+      ]
+    },
+    "/kristiansand": {
+      "title": "Islam in Kristiansand — Free Quran & Help",
+      "description": "Learn about Islam in Kristiansand. Request a free Quran, ask questions, or get one-to-one help to become a Muslim in southern Norway's largest city.",
+      "keywords": [
+        "Islam Kristiansand",
+        "free Quran Kristiansand",
+        "become a Muslim in Kristiansand",
+        "dawah Kristiansand",
+        "Muslim community Agder",
+        "convert to Islam Kristiansand"
+      ]
+    },
+    "/tromso": {
+      "title": "Islam in Tromsø — Free Quran & Support",
+      "description": "Learn about Islam in Tromsø, northern Norway. Request a free Quran, ask questions, or get mentorship to become a Muslim. Dawah Norway is here to help.",
+      "keywords": [
+        "Islam Tromsø",
+        "free Quran Tromsø",
+        "become a Muslim in Tromsø",
+        "Dawah Tromsø",
+        "Muslims in Tromsø",
+        "learn about Islam Troms",
+        "convert to Islam Tromsø",
+        "Islamic outreach northern Norway"
+      ]
+    },
     "/": {
       title: "Dawah Norway — Learn About Islam in Norway",
       description:
@@ -104,7 +201,7 @@ export const seo: Record<Locale, Record<Routes, SeoEntry>> = {
     "/about-us": {
       title: "About Us — Sharing Islam in Norway Since 2021",
       description:
-        "Dawah Norway is a Norwegian non-profit founded in 2021. We invite people to Islam through dawah stands, classes and outreach in six cities across Norway.",
+        "Dawah Norway is a Norwegian non-profit founded in 2021. We share knowledge about Islam through information stands, learning and outreach across Norway.",
       keywords: [
         "Dawah Norway",
         "Islamic organization Norway",
@@ -146,7 +243,7 @@ export const seo: Record<Locale, Record<Routes, SeoEntry>> = {
     "/donate": {
       title: "Donate — Support Islam's Message in Norway",
       description:
-        "Your donation funds dawah stands, free Qurans and Islamic literature, and support for new Muslims across Norway. Donate via Vipps, card or PayPal.",
+        "Support information stands, free Qurans and new Muslims in Norway. Give once or set up a monthly donation with Vipps or card.",
       keywords: [
         "donate Dawah Norway",
         "Islamic charity Norway",
@@ -213,7 +310,7 @@ export const seo: Record<Locale, Record<Routes, SeoEntry>> = {
     "/privacy-policy": {
       title: "Privacy Policy",
       description:
-        "How Dawah Norway collects, uses and protects your data. GDPR-compliant policy covering contact form, donations, cookies and your rights.",
+        "How Dawah Norway handles contact enquiries, donations and browser storage. Read about the information you share and how to contact us about your privacy.",
       keywords: ["Dawah Norway privacy policy", "GDPR Islam Norway"],
     },
     "/terms": {
@@ -252,6 +349,95 @@ export const seo: Record<Locale, Record<Routes, SeoEntry>> = {
     },
   },
   no: {
+    "/donate/success": {
+      title: "Bekreftelsesstatus for donasjonen",
+      description: "Se bekreftelsesstatus for donasjonen din til Dawah Norway.",
+      keywords: ["donasjonsstatus", "donasjonsbekreftelse", "Dawah Norway", "betalingsstatus"],
+    },
+    "/donate/complete": {
+      title: "Betalingsstatus for donasjonen",
+      description: "Se betalingsstatus for donasjonen din til Dawah Norway.",
+      keywords: ["donasjonsstatus", "kortbetaling", "Dawah Norway", "betalingsbekreftelse"],
+    },
+    "/oslo": {
+      "title": "Islam i Oslo — Gratis Koran og støtte",
+      "description": "Lær om islam i Oslo. Få en gratis Koran, still spørsmål, eller finn veiledning for å bli muslim. Dawah Norge holder til i Oslo og er aktiv i hele byen.",
+      "keywords": [
+        "islam Oslo",
+        "gratis koran Oslo",
+        "bli muslim Oslo",
+        "dawah Oslo",
+        "konvertere til islam Oslo",
+        "muslimsk fellesskap Oslo",
+        "lære om islam Oslo",
+        "koran på norsk Oslo"
+      ]
+    },
+    "/bergen": {
+      "title": "Islam i Bergen — Gratis Koran og støtte",
+      "description": "Lær om islam i Bergen, Vestland. Be om en gratis Koran, still spørsmål eller få mentorhjelp til å bli muslim. Dawah Norge hjelper folk på Vestlandet.",
+      "keywords": [
+        "islam Bergen",
+        "gratis koran Bergen",
+        "bli muslim Bergen",
+        "dawah Bergen",
+        "muslimsk fellesskap Bergen",
+        "lære om islam Bergen",
+        "koran på norsk Bergen"
+      ]
+    },
+    "/trondheim": {
+      "title": "Islam i Trondheim — gratis koran & støtte",
+      "description": "Nysgjerrig på islam i Trondheim? Få en gratis koran, møt lokale frivillige og finn personlig veiledning for nye muslimer i Trøndelag.",
+      "keywords": [
+        "islam Trondheim",
+        "gratis koran Trondheim",
+        "bli muslim Trondheim",
+        "muslimer i Trondheim",
+        "Dawah Norge Trondheim",
+        "lære om islam Trondheim",
+        "koran Trøndelag",
+        "konvertere til islam Trondheim"
+      ]
+    },
+    "/stavanger": {
+      "title": "Islam i Stavanger — gratis koran og hjelp",
+      "description": "Nysgjerrig på islam i Stavanger? Få en gratis koran, still spørsmål, eller ta dine første steg som ny muslim med Dawah Norge i Rogaland.",
+      "keywords": [
+        "islam Stavanger",
+        "gratis koran Stavanger",
+        "bli muslim Stavanger",
+        "muslimer i Stavanger",
+        "Dawah Norge Stavanger",
+        "lære om islam Rogaland"
+      ]
+    },
+    "/kristiansand": {
+      "title": "Islam i Kristiansand — gratis Koran og hjelp",
+      "description": "Lær om islam i Kristiansand. Be om en gratis Koran, still spørsmål, eller få personlig hjelp til å bli muslim i Sør-Norges største by.",
+      "keywords": [
+        "islam Kristiansand",
+        "gratis koran Kristiansand",
+        "bli muslim Kristiansand",
+        "dawah Kristiansand",
+        "muslimsk fellesskap Agder",
+        "konvertere til islam Kristiansand"
+      ]
+    },
+    "/tromso": {
+      "title": "Islam i Tromsø — gratis koran & støtte",
+      "description": "Lær om islam i Tromsø, Nord-Norge. Bestill en gratis koran, still spørsmål, eller få veiledning til å bli muslim. Dawah Norge hjelper deg.",
+      "keywords": [
+        "islam Tromsø",
+        "gratis koran Tromsø",
+        "bli muslim Tromsø",
+        "dawah Tromsø",
+        "muslimer i Tromsø",
+        "lære om islam Troms",
+        "konvertere til islam Tromsø",
+        "islam Nord-Norge"
+      ]
+    },
     "/": {
       title: "Dawah Norge — Lær om Islam i Norge",
       description:
@@ -308,7 +494,7 @@ export const seo: Record<Locale, Record<Routes, SeoEntry>> = {
     "/about-us": {
       title: "Om Oss — Deling av Islam i Norge siden 2021",
       description:
-        "Dawah Norge er en norsk ideell organisasjon grunnlagt i 2021. Vi inviterer folk til Islam gjennom dawah-stands, kurs og oppsøkende arbeid i seks norske byer.",
+        "Dawah Norway er en norsk ideell organisasjon grunnlagt i 2021. Vi deler kunnskap om islam gjennom informasjonsstander, læring og samtaler i Norge.",
       keywords: [
         "dawah norge",
         "islamsk organisasjon norge",
@@ -350,7 +536,7 @@ export const seo: Record<Locale, Record<Routes, SeoEntry>> = {
     "/donate": {
       title: "Doner — Støtt spredningen av Islam i Norge",
       description:
-        "Din donasjon finansierer dawah-stands, gratis Koraner og islamsk litteratur, samt støtte til nye muslimer i hele Norge. Doner med Vipps, kort eller PayPal.",
+        "Støtt informasjonsstander, gratis Koraner og nye muslimer i Norge. Gi én gang eller opprett en månedlig donasjon med Vipps eller kort.",
       keywords: [
         "doner dawah norge",
         "islamsk veldedighet norge",

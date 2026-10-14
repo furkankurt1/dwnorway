@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { NextIntlClientProvider } from "next-intl";
-import { getLocale, getMessages } from "next-intl/server";
-import { Poppins, Source_Sans_3 } from "next/font/google";
+import { getLocale, getMessages, getTranslations } from "next-intl/server";
+import { Lora, Poppins, Source_Sans_3 } from "next/font/google";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ScrollToTop from "@/components/ScrollToTop";
@@ -9,6 +9,7 @@ import ReadingProgress from "@/components/ReadingProgress";
 import CookieConsent from "@/components/CookieConsent";
 import NavigationProgress from "@/components/NavigationProgress";
 import ServiceWorker from "@/components/ServiceWorker";
+import SectionReveal from "@/components/SectionReveal";
 import {
   organizationJsonLd,
   webSiteJsonLd,
@@ -20,6 +21,8 @@ import { getSeo } from "@/config/seo";
 import "./globals.css";
 
 const BASE_URL = siteConfig.url;
+
+const lora = Lora({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-display", display: "swap" });
 
 const poppins = Poppins({
   subsets: ["latin"],
@@ -82,7 +85,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export const viewport = {
-  themeColor: "#bfa055",
+  themeColor: "#183d35",
 };
 
 export default async function RootLayout({
@@ -92,11 +95,12 @@ export default async function RootLayout({
 }) {
   const locale = await getLocale();
   const messages = await getMessages();
+  const t = await getTranslations("refresh");
 
   return (
     <html
       lang={htmlLang(locale)}
-      className={`${poppins.variable} ${sourceSans.variable}`}
+      className={`${poppins.variable} ${sourceSans.variable} ${lora.variable}`}
     >
       <head>
         <meta name="color-scheme" content="light" />
@@ -107,8 +111,6 @@ export default async function RootLayout({
         {/* Resource hints for third-party origins users will hit on
             specific routes. preconnect = TLS warm-up (most aggressive,
             use sparingly), dns-prefetch = name resolution only. */}
-        <link rel="preconnect" href="https://www.tiktok.com" />
-        <link rel="dns-prefetch" href="https://www.tiktok.com" />
         <link rel="dns-prefetch" href="https://challenges.cloudflare.com" />
         <link rel="dns-prefetch" href="https://js.stripe.com" />
         <link rel="dns-prefetch" href="https://www.paypalobjects.com" />
@@ -132,15 +134,16 @@ export default async function RootLayout({
           }}
         />
       </head>
-      <body className="font-[family-name:var(--font-body)] bg-white text-[var(--color-dark)]">
+      <body className="font-[family-name:var(--font-body)] bg-[var(--color-surface)] text-[var(--color-dark)]">
         <a href="#main-content" className="skip-link">
-          {locale === "no" ? "Hopp til hovedinnhold" : "Skip to main content"}
+          {t("skipContent")}
         </a>
         <NextIntlClientProvider locale={locale} messages={messages}>
           <NavigationProgress />
           <ReadingProgress />
           <Header />
           <main id="main-content">{children}</main>
+          <SectionReveal />
           <Footer />
           <ScrollToTop />
           <CookieConsent />

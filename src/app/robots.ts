@@ -2,21 +2,17 @@ import type { MetadataRoute } from "next";
 import { siteConfig } from "@/config/site";
 
 export default function robots(): MetadataRoute.Robots {
-  // The AI bot allowlist is explicit. Default Google/Bing indexing crawls
-  // already cover us via the `*` rule, but answer-engine bots (ChatGPT
-  // Search, Perplexity, Claude, Google AI Overviews via Google-Extended,
-  // Microsoft Copilot via Bingbot) check for their UA name specifically.
-  // Listing them explicitly says "yes, cite us" instead of relying on
-  // default-allow behaviour that some site owners override.
+  // Apply the same crawl policy to named bots and the default group.
+  // Allowing a crawler does not guarantee indexing or citations.
   const aiBots = [
-    "GPTBot",            // OpenAI / ChatGPT Search
+    "GPTBot",            // OpenAI model improvement
     "ChatGPT-User",      // ChatGPT direct browsing
     "OAI-SearchBot",     // OpenAI search index
     "PerplexityBot",     // Perplexity
     "Perplexity-User",
     "ClaudeBot",         // Anthropic Claude
     "anthropic-ai",
-    "Google-Extended",   // Gemini + AI Overviews training
+    "Google-Extended",   // Separate from Google Search crawling
     "Bingbot",           // Microsoft Copilot
     "Applebot-Extended", // Apple Intelligence
   ];
@@ -26,7 +22,6 @@ export default function robots(): MetadataRoute.Robots {
   // cover every locale. Googlebot + Bingbot honour "*" in robots paths.
   const sharedDisallow = [
     "/api/",
-    "/_next/",
     "/*/donate/complete",
     "/*/donate/success",
   ];
@@ -36,8 +31,8 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        // Both donate result pages get noindex via metadata, but blocking
-        // crawl saves crawl budget and avoids them appearing in cache.
+        // Keep the project's transactional crawl exclusions. Their metadata
+        // also contains noindex, which a blocked crawler cannot inspect.
         disallow: sharedDisallow,
       },
       ...aiBots.map((userAgent) => ({

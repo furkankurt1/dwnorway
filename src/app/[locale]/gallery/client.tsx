@@ -1,211 +1,109 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
-import { AnimatePresence, motion } from "framer-motion";
-import { HiX, HiChevronLeft, HiChevronRight } from "react-icons/hi";
-import FadeIn from "@/components/animations/FadeIn";
-import StaggerChildren, {
-  StaggerItem,
-} from "@/components/animations/StaggerChildren";
+import { HiX, HiChevronLeft, HiChevronRight, HiArrowsExpand } from "react-icons/hi";
 import Breadcrumb from "@/components/Breadcrumb";
-import { siteConfig } from "@/config/site";
-import { CAPTION_KEY } from "@/config/gallery-captions";
+import VideoStories from "@/components/VideoStories";
+import { galleryGroups, galleryPhotos } from "@/config/media";
 
 export default function GalleryPage() {
   const t = useTranslations("gallery");
   const nav = useTranslations("nav");
+  const media = useTranslations("refreshMedia");
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const opener = useRef<HTMLButtonElement>(null);
+  const isOpen = activeIndex !== null;
+  const active = activeIndex === null ? null : galleryPhotos[activeIndex];
 
-  const localizedCaption = (caption: string): string => {
-    const key = CAPTION_KEY[caption];
-    return key ? t(key as Parameters<typeof t>[0]) : caption;
-  };
-
-  const close = useCallback(() => setActiveIndex(null), []);
-  const prev = useCallback(
-    () =>
-      setActiveIndex((i) =>
-        i === null ? null : (i - 1 + siteConfig.gallery.length) % siteConfig.gallery.length
-      ),
-    []
-  );
-  const next = useCallback(
-    () =>
-      setActiveIndex((i) =>
-        i === null ? null : (i + 1) % siteConfig.gallery.length
-      ),
-    []
-  );
-
+  // Native modal provides focus containment and makes the underlying page
+  // inert. Restore the opening control and the existing scroll style.
   useEffect(() => {
-    if (activeIndex === null) return;
-    const handler = (e: KeyboardEvent) => {
-      if (e.key === "Escape") close();
-      if (e.key === "ArrowLeft") prev();
-      if (e.key === "ArrowRight") next();
-    };
-    window.addEventListener("keydown", handler);
+    const element = dialog.current;
+    if (!isOpen || !element) return;
+    const trigger = opener.current;
+    const overflow = document.body.style.overflow;
+    element.showModal();
     document.body.style.overflow = "hidden";
     return () => {
-      window.removeEventListener("keydown", handler);
-      document.body.style.overflow = "";
+      element.close();
+      document.body.style.overflow = overflow;
+      trigger?.focus({ preventScroll: true });
     };
-  }, [activeIndex, close, prev, next]);
+  }, [isOpen]);
 
-  const active = activeIndex !== null ? siteConfig.gallery[activeIndex] : null;
+  const move = (direction: number) => setActiveIndex((index) => index === null ? null : (index + direction + galleryPhotos.length) % galleryPhotos.length);
+
+  const handleDialogKeyDown = (event: KeyboardEvent<HTMLDialogElement>) => {
+    if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+      event.preventDefault();
+      move(event.key === "ArrowLeft" ? -1 : 1);
+    }
+    if (event.key === "Tab") {
+      const controls = Array.from(event.currentTarget.querySelectorAll<HTMLButtonElement>("button"));
+      const first = controls[0];
+      const last = controls[controls.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last?.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first?.focus();
+      }
+    }
+  };
 
   return (
     <>
       <Breadcrumb items={[{ label: nav("gallery") }]} />
-      <section className="section-py-sm bg-[var(--color-light)]">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <FadeIn>
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-[family-name:var(--font-heading)] font-bold text-[var(--color-dark)] mb-6 tracking-tight">
-              {t("title")}
-            </h1>
-            <p className="text-base md:text-lg text-[var(--color-gray)] max-w-3xl mx-auto leading-relaxed">
-              {t("intro")}
-            </p>
-          </FadeIn>
+      <section className="bg-[#faf8f3] px-5 py-12 sm:px-8 md:py-16">
+        <div className="mx-auto max-w-6xl">
+          <p className="mb-4 text-sm font-semibold uppercase tracking-[0.16em] text-[#7a5316]">{media("galleryEyebrow")}</p>
+          <h1 className="max-w-3xl text-4xl font-bold tracking-tight text-[#1a2421] md:text-6xl">{t("title")}</h1>
+          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-[#52605a]">{media("galleryIntro")}</p>
+          <nav aria-label={media("galleryNavigation")} className="mt-8 flex flex-wrap gap-2">
+            {galleryGroups.map((group) => <a key={group.key} href={`#${group.key}`} className="inline-flex min-h-[44px] max-w-full items-center rounded-full border border-[#183d35]/20 bg-white px-4 py-2.5 text-sm font-medium text-[#183d35] transition-colors hover:bg-[#183d35] hover:text-white">{media(`groups.${group.key}`)}</a>)}
+          </nav>
         </div>
       </section>
-
-      <section className="section-py-sm">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <StaggerChildren className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-4">
-            {siteConfig.gallery.map((img, i) => {
-              const caption = localizedCaption(img.caption);
-              return (
-                <StaggerItem key={img.src}>
-                  <button
-                    type="button"
-                    onClick={() => setActiveIndex(i)}
-                    data-press
-                    className="relative aspect-square w-full overflow-hidden rounded-xl bg-[var(--color-light)] group cursor-pointer"
-                    aria-label={caption}
-                  >
-                    <Image
-                      src={img.src}
-                      alt={caption}
-                      fill
-                      sizes="(max-width: 768px) 50vw, (max-width: 1024px) 33vw, 25vw"
-                      className="object-cover transition-transform duration-[400ms] ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:scale-[1.06]"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
-                      <span className="text-white text-sm font-medium">
-                        {caption}
-                      </span>
-                    </div>
+      <div className="mx-auto max-w-6xl space-y-14 px-5 py-12 sm:px-8 md:space-y-20 md:py-16">
+        {galleryGroups.map((group) => (
+          <section key={group.key} id={group.key} className="scroll-mt-28" aria-labelledby={`heading-${group.key}`}>
+            <div className="mb-6 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-[#183d35]/15 pb-4">
+              <h2 id={`heading-${group.key}`} className="min-w-0 max-w-full [overflow-wrap:anywhere] text-2xl font-semibold text-[#1a2421] md:text-3xl">{media(`groups.${group.key}`)}</h2>
+              <span className="max-w-full text-sm text-[#52605a]">{media("photoCount", { count: group.photos.length })}</span>
+            </div>
+            <div className="grid grid-cols-2 gap-x-4 gap-y-7 sm:gap-6 lg:grid-cols-3">
+              {group.photos.map((photo) => (
+                <figure key={photo.id}>
+                  <button type="button" onClick={(event) => { opener.current = event.currentTarget; setActiveIndex(galleryPhotos.findIndex((item) => item.id === photo.id)); }} className="photo-action photo-frame relative block aspect-[3/4] w-full overflow-hidden rounded-xl bg-[#eae9e2] text-left" aria-label={media("openPhoto", { caption: media(photo.captionKey) })}>
+                    <Image src={photo.src} alt={media(photo.altKey)} fill sizes="(max-width: 1024px) 50vw, 33vw" priority={photo.id === galleryPhotos[0].id} className="photo-image object-cover" style={{ objectPosition: photo.objectPosition }} />
+                    <span className="absolute bottom-3 right-3 flex h-9 w-9 items-center justify-center rounded-full bg-white/95 text-[#183d35] shadow-sm" aria-hidden="true"><HiArrowsExpand size={18} /></span>
                   </button>
-                </StaggerItem>
-              );
-            })}
-          </StaggerChildren>
+                  <figcaption className="mt-3 text-sm leading-relaxed text-[#52605a]">{media(photo.captionKey)}</figcaption>
+                </figure>
+              ))}
+            </div>
+          </section>
+        ))}
+      </div>
+      <dialog ref={dialog} aria-labelledby="gallery-photo-caption" className="fixed inset-0 m-auto h-dvh max-h-none w-screen max-w-none border-0 bg-[#101b17] p-0 text-white backdrop:bg-black/80 open:flex open:flex-col" onCancel={(event) => { event.preventDefault(); setActiveIndex(null); }} onClick={(event) => { if (event.target === event.currentTarget) setActiveIndex(null); }} onKeyDown={handleDialogKeyDown}>
+        <div className="flex shrink-0 items-center justify-between gap-4 px-4 py-3 sm:px-6">
+          <span className="text-sm text-white/80" aria-live="polite">{media("photoPosition", { current: (activeIndex ?? 0) + 1, total: galleryPhotos.length })}</span>
+          <button type="button" onClick={() => setActiveIndex(null)} aria-label={t("close")} className="flex h-12 w-12 items-center justify-center rounded-full hover:bg-white/15"><HiX size={26} aria-hidden="true" /></button>
         </div>
-      </section>
-
-      <AnimatePresence>
-        {active && (
-          <motion.div
-            role="dialog"
-            aria-modal="true"
-            aria-label={active.caption}
-            className="fixed inset-0 z-[100] bg-black/90 flex items-center justify-center p-4"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={close}
-          >
-            <button
-              type="button"
-              onClick={close}
-              aria-label={t("close")}
-              data-press
-              className="absolute top-4 right-4 z-10 text-white w-11 h-11 flex items-center justify-center hover:bg-white/10 rounded-full transition-colors"
-              style={{ top: "max(1rem, env(safe-area-inset-top, 1rem))" }}
-            >
-              <HiX size={28} aria-hidden="true" />
-            </button>
-            {/* Prev/next buttons hidden on small mobile — swipe gesture is primary.
-               They reappear at sm: where there's room without crowding the photo. */}
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                prev();
-              }}
-              aria-label="Previous"
-              data-press
-              className="hidden sm:flex absolute left-4 top-1/2 -translate-y-1/2 z-10 text-white w-12 h-12 items-center justify-center hover:bg-white/10 rounded-full transition-colors"
-            >
-              <HiChevronLeft size={36} aria-hidden="true" />
-            </button>
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                next();
-              }}
-              aria-label="Next"
-              data-press
-              className="hidden sm:flex absolute right-4 top-1/2 -translate-y-1/2 z-10 text-white w-12 h-12 items-center justify-center hover:bg-white/10 rounded-full transition-colors"
-            >
-              <HiChevronRight size={36} aria-hidden="true" />
-            </button>
-            {/* Mobile swipe hint — appears briefly when lightbox opens, fades away */}
-            <motion.div
-              className="sm:hidden absolute bottom-20 left-1/2 -translate-x-1/2 text-white/60 text-xs bg-black/40 px-3 py-1 rounded-full backdrop-blur-sm pointer-events-none"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: [0, 1, 1, 0] }}
-              transition={{ duration: 3, times: [0, 0.15, 0.7, 1] }}
-            >
-              ← swipe →
-            </motion.div>
-            <motion.div
-              className="relative max-w-5xl max-h-[85vh] w-full h-full touch-pan-y"
-              initial={{ scale: 0.95, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.95, opacity: 0 }}
-              transition={{ duration: 0.25, ease: [0.23, 1, 0.32, 1] }}
-              onClick={(e) => e.stopPropagation()}
-              // Drag-to-navigate: swipe left/right past 80px or with velocity
-              // > 500 → triggers prev/next. Vertical swipe stays free (touch-pan-y).
-              drag="x"
-              dragConstraints={{ left: 0, right: 0 }}
-              dragElastic={0.18}
-              onDragEnd={(_, info) => {
-                const SWIPE_THRESHOLD = 80;
-                const VELOCITY_THRESHOLD = 500;
-                if (
-                  info.offset.x < -SWIPE_THRESHOLD ||
-                  info.velocity.x < -VELOCITY_THRESHOLD
-                ) {
-                  next();
-                } else if (
-                  info.offset.x > SWIPE_THRESHOLD ||
-                  info.velocity.x > VELOCITY_THRESHOLD
-                ) {
-                  prev();
-                }
-              }}
-            >
-              <Image
-                src={active.src}
-                alt={localizedCaption(active.caption)}
-                fill
-                sizes="100vw"
-                className="object-contain pointer-events-none select-none"
-                draggable={false}
-              />
-              <p className="absolute bottom-4 left-1/2 -translate-x-1/2 text-white text-sm bg-black/50 backdrop-blur-sm px-4 py-2 rounded-full pointer-events-none">
-                {localizedCaption(active.caption)}
-              </p>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+        {active && <>
+          <div className="relative min-h-0 flex-1 px-4 sm:px-16"><Image src={active.src} alt={media(active.altKey)} fill sizes="100vw" className="object-contain" /></div>
+          <div className="mx-auto grid w-full max-w-5xl shrink-0 grid-cols-[48px_1fr_48px] items-center gap-3 px-4 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:gap-6 sm:px-6">
+            <button type="button" onClick={() => move(-1)} aria-label={media("previous")} className="flex h-12 w-12 items-center justify-center rounded-full border border-white/30 hover:bg-white/15"><HiChevronLeft size={28} aria-hidden="true" /></button>
+            <p id="gallery-photo-caption" className="text-center text-sm leading-relaxed sm:text-base" aria-live="polite">{media(active.captionKey)}</p>
+            <button type="button" onClick={() => move(1)} aria-label={media("next")} className="flex h-12 w-12 items-center justify-center rounded-full border border-white/30 hover:bg-white/15"><HiChevronRight size={28} aria-hidden="true" /></button>
+          </div>
+        </>}
+      </dialog>
+      <VideoStories />
     </>
   );
 }

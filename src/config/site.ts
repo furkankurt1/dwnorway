@@ -224,23 +224,28 @@ export const siteConfig = {
     },
   ],
 
+  norwayResources: {
+    converts: "https://konvertitternorge.no",
+    mosque: "https://dennorskemoskeen.no",
+  },
+
   newMuslimResources: {
-    becomeMuslim: "/new-muslims#become-muslim",
+    becomeMuslim: "/new-muslims#shahada",
     course: "https://newmuslimacademy.org/",
     guide: "https://www.islam-guide.com/",
     academy: "https://newmuslimacademy.org/",
     purpose: "https://www.islamreligion.com/articles/10818/purpose-of-life/",
-    ghusal: "https://islamqa.info/en/answers/83165/",
-    wudu: "https://www.youtube.com/results?search_query=how+to+perform+wudu",
-    prayer: "https://www.youtube.com/results?search_query=how+to+pray+in+islam",
-    prayerTutorial: "https://www.youtube.com/results?search_query=islamic+prayer+tutorial",
+    ghusal: "/contact-us?topic=mentor#contact-form",
+    wudu: "/contact-us?topic=mentor#contact-form",
+    prayer: "/contact-us?topic=mentor#contact-form",
+    prayerTutorial: "/contact-us?topic=mentor#contact-form",
     quran: "https://quran.com/",
     seerah: "https://seerah.com/",
     foundations: "https://islamhouse.com/en/",
-    mentors: "/contact-us",
+    mentors: "/contact-us?topic=mentor#contact-form",
     // Free Quran & literature has a dedicated page — keep the conversion
     // intent on-site instead of dead-ending at the contact form.
     freeBooks: "/free-quran",
-    prayerMat: "/free-quran",
+    prayerMat: "/contact-us?topic=prayer-mat#contact-form",
   } as Record<string, string>,
 };

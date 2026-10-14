@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import FadeIn from "@/components/animations/FadeIn";
@@ -12,6 +11,8 @@ import IconBadge from "@/components/ui/IconBadge";
 import { ButtonLink } from "@/components/ui/Button";
 import Breadcrumb from "@/components/Breadcrumb";
 import ArticleMeta from "@/components/ArticleMeta";
+import { CONTENT_LAST_UPDATED } from "@/config/content-dates";
+import PageIntro from "@/components/ui/PageIntro";
 import QuranRef from "@/components/QuranRef";
 import {
   FaHeart,
@@ -43,35 +44,9 @@ export default function WhyIslamPage() {
     <>
       <Breadcrumb items={[{ label: nav("whyIslam") }]} />
 
-      {/* Hero */}
-      <section className="relative min-h-[60vh] flex items-center overflow-hidden">
-        <div className="absolute inset-0">
-          <Image
-            src="/images/why-islam.webp"
-            alt={t("heroAlt")}
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover"
-          />
-          <div className="absolute inset-0 bg-[var(--color-deep)]/70" />
-        </div>
-        <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-24 text-center text-white">
-          <FadeIn>
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-[family-name:var(--font-heading)] font-bold mb-2 tracking-tight">
-              {t("title")}
-            </h1>
-            <div className="text-gray-300">
-              <ArticleMeta updated="2026-05-02" />
-            </div>
-          </FadeIn>
-          <FadeIn delay={0.15}>
-            <p className="speakable-intro text-base md:text-lg text-gray-200 max-w-3xl mx-auto leading-relaxed mt-4">
-              {t("intro")}
-            </p>
-          </FadeIn>
-        </div>
-      </section>
+      <PageIntro eyebrow={nav("learnIslam")} title={t("title")} description={t("intro")}>
+        <ArticleMeta updated={CONTENT_LAST_UPDATED["/why-islam"]} tone="light" />
+      </PageIntro>
 
       {/* Featured quote */}
       <section className="section-py-sm bg-[var(--color-light)]">
@@ -109,7 +84,7 @@ export default function WhyIslamPage() {
       </section>
 
       {/* CTA */}
-      <section className="section-py-sm bg-[var(--color-gold)]">
+      <section className="section-py-sm bg-[var(--color-primary)]">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-white">
           <FadeIn>
             <h2 className="text-3xl md:text-4xl font-[family-name:var(--font-heading)] font-bold mb-4">

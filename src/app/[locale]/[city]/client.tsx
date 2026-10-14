@@ -1,126 +1,42 @@
 "use client";
 
+import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import FadeIn from "@/components/animations/FadeIn";
-import SectionTitle from "@/components/ui/SectionTitle";
 import Breadcrumb from "@/components/Breadcrumb";
+import PhotoFrame from "@/components/PhotoFrame";
+import { dawahMedia, type PhotoCity } from "@/config/media";
+import { HiArrowRight, HiPlus } from "react-icons/hi";
 
 export default function CityPage({ slug, name }: { slug: string; name: string }) {
   const t = useTranslations("cityPages");
-  const tNav = useTranslations("nav");
+  const nav = useTranslations("nav");
+  const media = useTranslations("refreshMedia");
   const k = (key: string) => t(`${slug}.${key}`);
+  const photos = Object.prototype.hasOwnProperty.call(dawahMedia.cities, slug) ? dawahMedia.cities[slug as PhotoCity] : [];
+  // Match the tall hero frame to a portrait source where one is available.
+  const hero = photos.find((photo) => photo.height > photo.width) ?? photos[0];
+  const supporting = photos.find((photo) => photo.id !== hero?.id);
+  const sections = [{ title: k("h2a"), text: k("body1") }, { title: k("h2b"), text: k("body2") }];
+  const faqs = [{ q: k("faqQ1"), a: k("faqA1") }, { q: k("faqQ2"), a: k("faqA2") }];
+  const explore = [{ href: "/what-is-islam" as const, label: nav("whatIsIslam") }, { href: "/new-muslims" as const, label: nav("newMuslims") }, { href: "/free-quran" as const, label: nav("freeQuran") }];
 
-  const sections = [
-    { title: k("h2a"), text: k("body1") },
-    { title: k("h2b"), text: k("body2") },
-  ];
-  const faqs = [
-    { q: k("faqQ1"), a: k("faqA1") },
-    { q: k("faqQ2"), a: k("faqA2") },
-  ];
-  const explore = [
-    { href: "/what-is-islam" as const, label: tNav("whatIsIslam") },
-    { href: "/new-muslims" as const, label: tNav("newMuslims") },
-    { href: "/free-quran" as const, label: tNav("freeQuran") },
-  ];
-
-  return (
-    <>
-      <Breadcrumb items={[{ label: name }]} />
-
-      {/* Hero */}
-      <section className="bg-[var(--color-dark)] py-20 px-4 text-center text-white">
-        <div className="max-w-3xl mx-auto">
-          <h1 className="text-4xl md:text-5xl font-[family-name:var(--font-heading)] font-bold mb-4 tracking-tight">
-            {k("h1")}
-          </h1>
-          <p className="speakable-intro text-base md:text-lg text-gray-200 max-w-3xl mx-auto leading-relaxed">
-            {k("intro")}
-          </p>
+  return <>
+    <Breadcrumb items={[{ label: name }]} />
+    <section className="bg-[#faf8f3] px-5 py-10 sm:px-8 md:py-16">
+      <div className={`mx-auto max-w-6xl ${hero ? "grid items-center gap-9 md:grid-cols-[1.05fr_1fr] lg:gap-16" : "max-w-3xl"}`}>
+        <div>
+          <p className="mb-4 text-sm font-semibold uppercase tracking-[0.16em] text-[#7a5316]">{media("cityEyebrow", { city: name })}</p>
+          <h1 className="text-4xl font-bold leading-tight tracking-tight text-[#1a2421] lg:text-5xl">{k("h1")}</h1>
+          <p className="speakable-intro mt-6 text-lg leading-relaxed text-[#52605a]">{k("intro")}</p>
+          <div className="mt-7 flex flex-wrap gap-3"><Link href="/free-quran" className="rounded-full bg-[#183d35] px-6 py-3.5 font-semibold text-white hover:bg-[#244f43]">{k("ctaText")}</Link><Link href="/contact-us" className="rounded-full border border-[#183d35]/25 px-6 py-3.5 font-semibold text-[#183d35] hover:bg-[#edf1eb]">{nav("contactUs")}</Link></div>
         </div>
-      </section>
-
-      {/* Body */}
-      <section className="section-py">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-          {sections.map((s) => (
-            <FadeIn key={s.title}>
-              <article>
-                <h2 className="text-2xl md:text-3xl font-[family-name:var(--font-heading)] font-semibold text-[var(--color-dark)] mb-3">
-                  {s.title}
-                </h2>
-                <p className="text-[var(--color-gray)] leading-relaxed text-lg">
-                  {s.text}
-                </p>
-              </article>
-            </FadeIn>
-          ))}
-
-          <FadeIn>
-            <div className="flex flex-wrap gap-4 pt-2">
-              <Link
-                href="/free-quran"
-                className="inline-block px-7 py-3 bg-[var(--color-gold)] text-[var(--color-dark)] font-semibold rounded-full hover:bg-[var(--color-gold-dark)] transition-colors duration-200"
-              >
-                {k("ctaText")}
-              </Link>
-              <Link
-                href="/contact-us"
-                className="inline-block px-7 py-3 border-2 border-[var(--color-gold-dark)] text-[var(--color-gold-text)] font-semibold rounded-full hover:bg-[var(--color-gold)] hover:text-white hover:border-[var(--color-gold)] transition-colors duration-200"
-              >
-                {tNav("contactUs")}
-              </Link>
-            </div>
-          </FadeIn>
-        </div>
-      </section>
-
-      {/* FAQ */}
-      <section className="section-py bg-[var(--color-light)]">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-          <SectionTitle title={`FAQ — ${name}`} />
-          <div className="space-y-4">
-            {faqs.map((f, i) => (
-              <details
-                key={i}
-                open={i === 0}
-                className="bg-white rounded-2xl p-5 sm:p-6 shadow-sm"
-              >
-                <summary className="flex items-center justify-between gap-4 cursor-pointer list-none font-[family-name:var(--font-heading)] font-semibold text-[var(--color-dark)]">
-                  {f.q}
-                  <span
-                    className="text-[var(--color-gold-text)] text-xl leading-none shrink-0"
-                    aria-hidden="true"
-                  >
-                    +
-                  </span>
-                </summary>
-                <p className="text-[var(--color-gray)] mt-3 leading-relaxed">
-                  {f.a}
-                </p>
-              </details>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Cross-links */}
-      <section className="section-py-sm">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            {explore.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className="block bg-white border border-gray-100 rounded-2xl p-5 text-center font-[family-name:var(--font-heading)] font-semibold text-[var(--color-dark)] hover:border-[var(--color-gold)] hover:text-[var(--color-gold-text)] transition-colors"
-              >
-                {link.label} →
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-    </>
-  );
+        {hero && <figure><PhotoFrame className="relative aspect-[4/5] max-h-[600px] overflow-hidden rounded-xl bg-[#eae9e2]"><Image src={hero.src} alt={media(hero.altKey)} fill priority sizes="(max-width: 768px) 100vw, 50vw" className="photo-image object-cover" style={{ objectPosition: hero.objectPosition }} /></PhotoFrame><figcaption className="mt-3 text-sm leading-relaxed text-[#52605a]">{media(hero.captionKey)}</figcaption></figure>}
+      </div>
+    </section>
+    <section className="px-5 py-12 sm:px-8 md:py-16"><div className="mx-auto max-w-6xl grid gap-10 md:grid-cols-2 md:gap-16">{sections.map((section) => <article key={section.title}><h2 className="mb-4 text-2xl font-semibold text-[#1a2421] md:text-3xl">{section.title}</h2><p className="text-lg leading-relaxed text-[#52605a]">{section.text}</p></article>)}</div></section>
+    {supporting && <section className="px-5 pb-12 sm:px-8 md:pb-16"><div className="mx-auto max-w-6xl grid items-center gap-8 md:grid-cols-2 md:gap-16"><figure><PhotoFrame className="relative aspect-[4/3] overflow-hidden rounded-xl bg-[#eae9e2]"><Image src={supporting.src} alt={media(supporting.altKey)} fill sizes="(max-width: 768px) 100vw, 50vw" className="photo-image object-cover" style={{ objectPosition: supporting.objectPosition }} /></PhotoFrame><figcaption className="mt-3 text-sm leading-relaxed text-[#52605a]">{media(supporting.captionKey)}</figcaption></figure><div><h2 className="text-2xl font-semibold text-[#1a2421] md:text-3xl">{media("morePhotosTitle", { city: name })}</h2><p className="mt-4 leading-relaxed text-[#52605a]">{media("morePhotosText")}</p><Link href={`/gallery#${slug}` as "/gallery"} className="mt-5 inline-flex min-h-11 items-center gap-2 font-semibold text-[#183d35] underline underline-offset-4">{nav("gallery")}<HiArrowRight aria-hidden="true" /></Link></div></div></section>}
+    <section className="bg-[#edf1eb] px-5 py-12 sm:px-8 md:py-16"><div className="mx-auto max-w-3xl"><h2 className="mb-7 text-2xl font-semibold text-[#1a2421] md:text-3xl">{media("cityFaq", { city: name })}</h2><div className="divide-y divide-[#183d35]/20">{faqs.map((faq, index) => <details key={faq.q} open={index === 0} className="group py-5"><summary className="flex cursor-pointer list-none items-center justify-between gap-5 text-lg font-semibold text-[#183d35]"><span className="min-w-0">{faq.q}</span><span className="flex h-[32px] w-[32px] shrink-0 items-center justify-center"><HiPlus className="transition-transform group-open:rotate-45" size={20} aria-hidden="true" /></span></summary><p className="mt-4 max-w-2xl leading-relaxed text-[#52605a]">{faq.a}</p></details>)}</div></div></section>
+    <section className="px-5 py-12 sm:px-8"><div className="mx-auto max-w-6xl grid gap-4 sm:grid-cols-3">{explore.map((link) => <Link key={link.href} href={link.href} className="flex items-center justify-between gap-4 rounded-xl border border-[#183d35]/20 p-5 font-semibold text-[#183d35] transition-colors hover:bg-[#edf1eb]">{link.label}<HiArrowRight aria-hidden="true" /></Link>)}</div></section>
+  </>;
 }

@@ -3,10 +3,12 @@
 import { useState, useEffect, useRef } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { HiArrowUp } from "react-icons/hi";
+import { useTranslations } from "next-intl";
 
 const STRONG_OUT = [0.23, 1, 0.32, 1] as const;
 
 export default function ScrollToTop() {
+  const t = useTranslations("refresh");
   const [visible, setVisible] = useState(false);
   const reduce = useReducedMotion();
   const rafId = useRef<number | null>(null);
@@ -47,8 +49,8 @@ export default function ScrollToTop() {
             transformOrigin: "bottom right",
             bottom: "max(1.5rem, env(safe-area-inset-bottom, 1.5rem))",
           }}
-          className="fixed right-4 sm:right-6 z-50 w-12 h-12 bg-[var(--color-gold-dark)] text-white rounded-full shadow-lg flex items-center justify-center hover:bg-[var(--color-gold)] hover:shadow-xl transition-[background-color,box-shadow] duration-[280ms] ease-out"
-          aria-label="Scroll to top"
+          className="fixed right-4 sm:right-6 z-50 w-12 h-12 bg-[var(--color-primary)] text-white rounded-full shadow-lg flex items-center justify-center hover:bg-[var(--color-primary-hover)] transition-colors duration-150"
+          aria-label={t("scrollTop")}
           data-press
         >
           <HiArrowUp size={20} aria-hidden="true" />

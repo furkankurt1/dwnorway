@@ -1,5 +1,7 @@
 import type { MetadataRoute } from "next";
 import { siteConfig } from "@/config/site";
+import { dawahMedia, galleryPhotos } from "@/config/media";
+import { CONTENT_LAST_UPDATED } from "@/config/content-dates";
 import { hreflangFor } from "@/i18n/locale-tags";
 
 const BASE_URL = siteConfig.url;
@@ -13,36 +15,6 @@ function localizedUrl(locale: string, route: string): string {
     ? `${BASE_URL}/${locale}`
     : `${BASE_URL}/${locale}${route}`;
 }
-
-// Bump when the route's content materially changes. Using build-time constants
-// (not `new Date()`) keeps lastmod stable across crawls — Google penalises
-// noisy timestamps.
-const LAST_UPDATED: Record<string, Date> = {
-  "/": new Date("2026-04-24"),
-  "/about-us": new Date("2026-04-24"),
-  "/about-us/our-mission": new Date("2026-04-24"),
-  "/about-us/our-vision": new Date("2026-04-24"),
-  "/about-us/our-team": new Date("2026-05-24"),
-  "/contact-us": new Date("2026-04-24"),
-  "/donate": new Date("2026-04-24"),
-  "/free-quran": new Date("2026-05-24"),
-  "/gallery": new Date("2026-04-24"),
-  "/new-muslims": new Date("2026-04-24"),
-  "/privacy-policy": new Date("2026-04-24"),
-  "/support-dawah": new Date("2026-05-24"),
-  "/terms": new Date("2026-04-24"),
-  "/donation-agreement": new Date("2026-04-25"),
-  "/who-is-muhammad": new Date("2026-04-24"),
-  "/why-islam": new Date("2026-04-24"),
-  "/what-is-islam": new Date("2026-06-24"),
-  "/five-pillars": new Date("2026-06-24"),
-  "/oslo": new Date("2026-06-24"),
-  "/bergen": new Date("2026-06-24"),
-  "/trondheim": new Date("2026-06-24"),
-  "/stavanger": new Date("2026-06-24"),
-  "/kristiansand": new Date("2026-06-24"),
-  "/tromso": new Date("2026-06-24"),
-};
 
 const PRIORITY: Record<string, number> = {
   "/": 1.0,
@@ -88,25 +60,20 @@ const CHANGE_FREQ: Record<
 // schemas we already emit on /gallery). Not every page has one; if a
 // route is missing here it just gets no <image:image> entry.
 const HERO_IMAGES: Record<string, string> = {
-  "/": "/images/mosque-interior.jpg",
-  "/why-islam": "/images/why-islam.webp",
-  "/what-is-islam": "/images/why-islam.webp",
-  "/who-is-muhammad": "/images/muhammad-pbuh.webp",
-  "/five-pillars": "/images/mosque-dome.jpg",
-  "/new-muslims": "/images/mosque-dome.jpg",
-  "/about-us": "/images/about-hero.svg",
-  "/donate": "/images/donate-hero.svg",
-  "/contact-us": "/images/about-hero.svg",
+  "/": dawahMedia.hero.src,
+  ...Object.fromEntries(Object.entries(dawahMedia.cities)
+    .filter(([slug]) => siteConfig.cityPageList.some((city) => city.slug === slug))
+    .map(([slug, photos]) => [`/${slug}`, (photos.find((photo) => photo.height > photo.width) ?? photos[0]).src])),
 };
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const routes = Object.keys(LAST_UPDATED);
+  const routes = Object.keys(CONTENT_LAST_UPDATED);
 
   return LOCALES.flatMap((locale) =>
     routes.map((route) => {
       const entry: MetadataRoute.Sitemap[number] = {
         url: localizedUrl(locale, route),
-        lastModified: LAST_UPDATED[route],
+        lastModified: new Date(CONTENT_LAST_UPDATED[route]),
         changeFrequency: CHANGE_FREQ[route] ?? "monthly",
         priority: PRIORITY[route] ?? 0.5,
         alternates: {
@@ -119,7 +86,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       };
 
       if (route === "/gallery") {
-        entry.images = siteConfig.gallery.map(
+        entry.images = galleryPhotos.map(
           (img) => `${BASE_URL}${img.src}`
         );
       } else if (HERO_IMAGES[route]) {

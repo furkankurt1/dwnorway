@@ -1,118 +1,61 @@
 "use client";
-
-import { useState } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import Image from "next/image";
-import { motion } from "framer-motion";
-import { FaTiktok, FaPlay } from "react-icons/fa";
+import { useTranslations } from "next-intl";
+import { FaPlay } from "react-icons/fa";
+import { HiX } from "react-icons/hi";
+import type { DawahVideo } from "@/config/videos";
 
-// Facade pattern for TikTok embeds. The actual <iframe> is only created
-// after the user explicitly clicks play. Effects:
-//
-// 1. Privacy/UX: TikTok's "Allow cookies" banner appears 0× on initial
-//    page load (was 5× — once per iframe). It still shows once per video
-//    the user opens, because TikTok serves it from inside the iframe and
-//    we can't suppress it cross-origin — but it's no longer spam.
-//
-// 2. LCP/INP: 5 third-party iframes used to start parallel script chains,
-//    consume CPU during page entrance, and tank Lighthouse scores. Facade
-//    defers all of that until intent is signalled.
-//
-// 3. Bandwidth: visitors who scroll past the videos section never pay for
-//    the embeds at all.
-//
-// Optional: pass `thumbnail` per video for a richer preview. Default
-// fallback is the site OG image with a Tap-to-play overlay.
-
-type Props = {
-  id: string;
-  /** Localized aria-label / button text, e.g. "Play TikTok video". */
-  playLabel: string;
-  /** Optional custom thumbnail. Defaults to /images/og-default.jpg. */
-  thumbnail?: string;
-  /** Optional custom title shown over the thumbnail. */
-  title?: string;
-};
-
-export default function TikTokEmbed({
-  id,
-  playLabel,
-  thumbnail = "/images/og-default.jpg",
-  title,
-}: Props) {
-  const [loaded, setLoaded] = useState(false);
-
-  // Direct TikTok URL — used as the noscript fallback link AND as the
-  // anchor href for crawlers / no-JS visitors so the video is reachable
-  // without our facade JS.
-  const directUrl = `https://www.tiktok.com/@dawahnorway/video/${id}`;
-
-  if (loaded) {
-    return (
-      <div className="relative w-full bg-black" style={{ aspectRatio: "9 / 16" }}>
-        <iframe
-          src={`https://www.tiktok.com/player/v1/${id}?music_info=1&description=1`}
-          title={playLabel}
-          allow="accelerometer; clipboard-write; encrypted-media; fullscreen; gyroscope; picture-in-picture"
-          allowFullScreen
-          referrerPolicy="strict-origin-when-cross-origin"
-          className="absolute inset-0 w-full h-full border-0"
-        />
-      </div>
-    );
+export default function TikTokEmbed({ video, title, description }: { video: DawahVideo; title: string; description: string }) {
+  const t = useTranslations("mobileMedia");
+  const [open, setOpen] = useState(false);
+  const [animate, setAnimate] = useState(false);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const trigger = useRef<HTMLButtonElement>(null);
+  const close = useRef<HTMLButtonElement>(null);
+  const external = useRef<HTMLAnchorElement>(null);
+  const player = useRef<HTMLIFrameElement>(null);
+  useEffect(() => {
+    if (!open || !dialog.current) return;
+    const element = dialog.current;
+    const opener = trigger.current;
+    const previous = document.body.style.overflow;
+    element.showModal();
+    document.body.style.overflow = "hidden";
+    close.current?.focus();
+    const keepFocus = (event: FocusEvent) => {
+      if (event.target instanceof Node && !element.contains(event.target)) close.current?.focus({ preventScroll: true });
+    };
+    document.addEventListener("focusin", keepFocus);
+    return () => {
+      document.removeEventListener("focusin", keepFocus);
+      element.close();
+      document.body.style.overflow = previous;
+      opener?.focus({ preventScroll: true });
+    };
+  }, [open]);
+  function keydown(event: KeyboardEvent<HTMLDialogElement>) {
+    if (event.key !== "Tab") return;
+    const controls = [close.current, player.current, external.current].filter((node): node is HTMLButtonElement | HTMLIFrameElement | HTMLAnchorElement => node !== null);
+    const current = controls.findIndex(node => node === document.activeElement);
+    event.preventDefault();
+    controls[(current + (event.shiftKey ? -1 : 1) + controls.length) % controls.length]?.focus();
   }
-
-  return (
-    <button
-      type="button"
-      onClick={() => setLoaded(true)}
-      aria-label={playLabel}
-      data-press
-      className="relative w-full overflow-hidden bg-[var(--color-dark)] cursor-pointer group focus-visible:outline-2 focus-visible:outline-[var(--color-gold)] focus-visible:outline-offset-2"
-      style={{ aspectRatio: "9 / 16" }}
-    >
-      <Image
-        src={thumbnail}
-        alt={title ?? playLabel}
-        fill
-        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-        className="object-cover opacity-70 transition-[opacity,transform] duration-300 group-hover:opacity-90 group-hover:scale-[1.02]"
-      />
-      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-black/40" />
-      {/* Brand stripe top-left — mimics TikTok player while making clear
-          this is a click-to-load facade, not a live video. */}
-      <div className="absolute top-3 left-3 right-3 flex items-center justify-between text-white/90">
-        <div className="flex items-center gap-2 text-xs font-semibold">
-          <FaTiktok size={14} aria-hidden="true" />
-          <span>DawahNorway</span>
-        </div>
-        <div className="text-[10px] uppercase tracking-[0.18em] bg-white/15 backdrop-blur-sm px-2 py-1 rounded-full">
-          TikTok
-        </div>
-      </div>
-      {/* Play affordance */}
-      <motion.div
-        whileHover={{ scale: 1.08 }}
-        whileTap={{ scale: 0.94 }}
-        transition={{ duration: 0.18, ease: [0.23, 1, 0.32, 1] }}
-        className="absolute inset-0 flex items-center justify-center"
-      >
-        <span className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-white/95 text-[var(--color-dark)] flex items-center justify-center shadow-2xl">
-          <FaPlay size={22} className="translate-x-0.5" aria-hidden="true" />
-        </span>
-      </motion.div>
-      {/* No-JS fallback: real link to the TikTok page so crawlers can
-          follow it. Hidden when JS is enabled (button consumes clicks). */}
-      <noscript>
-        <a
-          href={directUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="absolute inset-0 z-10"
-          aria-label={playLabel}
-        >
-          <span className="sr-only">{playLabel}</span>
-        </a>
-      </noscript>
+  return <>
+    <button ref={trigger} type="button" onClick={event => { setAnimate(event.detail > 0); setOpen(true); }} aria-haspopup="dialog" aria-label={t("playVideo", { title })} className="video-preview relative block aspect-[3/4] w-full overflow-hidden rounded-lg bg-[var(--color-light)]">
+      <Image src={video.thumbnail} alt="" aria-hidden="true" fill sizes="(max-width: 1023px) 260px, 240px" className="video-preview-image object-cover object-center" />
+      <span className="video-preview-play absolute bottom-3 right-3 flex h-[48px] w-[48px] items-center justify-center rounded-full bg-white text-[var(--color-primary)] shadow-sm"><FaPlay size={16} aria-hidden="true" /></span>
     </button>
-  );
+    <h3 className="mt-4 min-w-0 text-base font-semibold leading-snug text-[var(--color-primary)]">{title}</h3>
+    <p className="mt-2 min-w-0 text-sm leading-relaxed text-[var(--color-gray)]">{description}</p>
+    <a href={video.url} target="_blank" rel="noopener noreferrer" className="text-link mt-1 min-h-11 self-start text-sm">{t("watchExternal")}<span aria-hidden="true">↗</span></a>
+    <dialog ref={dialog} data-motion={animate} aria-labelledby={`video-title-${video.id}`} onCancel={event => { event.preventDefault(); setOpen(false); }} onKeyDown={keydown} onClick={event => { if (event.target === event.currentTarget) setOpen(false); }} className="video-dialog fixed inset-0 m-auto max-h-[calc(100dvh-24px)] w-[min(440px,calc(100vw-24px))] max-w-none overflow-y-auto overscroll-contain rounded-xl border border-white/15 bg-[#101b17] p-4 text-white backdrop:bg-black/75">
+      <span tabIndex={0} onFocus={() => external.current?.focus()} className="sr-only" />
+      <div className="sticky -top-4 z-10 -mx-1 mb-3 flex items-center justify-between gap-3 bg-[#101b17] px-1 py-1"><h2 id={`video-title-${video.id}`} className="min-w-0 text-base font-semibold">{title}</h2><button ref={close} type="button" onClick={() => setOpen(false)} aria-label={t("closeVideo")} className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/30 hover:bg-white/10"><HiX size={24} aria-hidden="true" /></button></div>
+      {open && <iframe ref={player} src={`https://www.tiktok.com/player/v1/${video.id}?autoplay=0&music_info=1&description=1`} title={title} allow="encrypted-media; fullscreen; picture-in-picture" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" className="mx-auto block h-[min(64dvh,640px)] w-full rounded-md border-0 bg-black" />}
+      <p className="mb-1 mt-3 text-sm text-white/85">{t("playerHelp")}</p>
+      <a ref={external} href={video.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-white underline underline-offset-4">{t("watchExternal")}<span aria-hidden="true">↗</span></a>
+      <span tabIndex={0} onFocus={() => close.current?.focus()} className="sr-only" />
+    </dialog>
+  </>;
 }

@@ -10,7 +10,7 @@ const sizes: Record<Size, { wrap: string; icon: number }> = {
 };
 
 const tones: Record<Tone, string> = {
-  gold: "bg-[var(--color-gold)]/10 text-[var(--color-gold)]",
+  gold: "bg-[var(--color-light)] text-[var(--color-primary)]",
   deep: "bg-[var(--color-deep)]/10 text-[var(--color-deep)]",
   white: "bg-white/10 text-white",
 };

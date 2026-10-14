@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { isValidDonationAmount } from "@/lib/donation-amount";
 
 const PAYPAL_API = process.env.PAYPAL_ENV === "sandbox"
   ? "https://api-m.sandbox.paypal.com"
@@ -31,7 +32,7 @@ export async function POST(req: NextRequest) {
       frequency?: "once" | "monthly";
     };
 
-    if (!amount || typeof amount !== "number" || amount < 10 || amount > 100000) {
+    if (!isValidDonationAmount(amount)) {
       return NextResponse.json({ error: "Invalid amount" }, { status: 400 });
     }
 

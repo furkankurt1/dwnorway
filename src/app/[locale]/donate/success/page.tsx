@@ -1,5 +1,6 @@
-import { getTranslations } from "next-intl/server";
+import { cookies } from "next/headers";
 import { generatePageMetadata } from "@/lib/metadata";
+import { DONATION_CONFIRMATION_COOKIE, verifyDonationConfirmation } from "@/lib/donation-confirmation";
 import DonateSuccessClient from "./client";
 
 export async function generateMetadata({
@@ -8,17 +9,15 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "donate" });
-
   return generatePageMetadata({
-    title: t("successTitle"),
-    description: t("successText"),
     path: "/donate/success",
     locale,
     noindex: true,
   });
 }
 
-export default function Page() {
-  return <DonateSuccessClient />;
+export default async function Page() {
+  const cookieStore = await cookies();
+  const confirmed = await verifyDonationConfirmation(cookieStore.get(DONATION_CONFIRMATION_COOKIE)?.value, process.env.VIPPS_CLIENT_SECRET);
+  return <DonateSuccessClient confirmed={confirmed} />;
 }
