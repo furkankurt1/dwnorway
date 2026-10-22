@@ -42,7 +42,6 @@ export default function OurMissionPage() {
             {pillars.map((pillar) => (
               <StaggerItem key={pillar.title}>
                 <HoverCard
-                  hover={false}
                   className="bg-[var(--color-light)] rounded-2xl p-6 sm:p-8 md:p-10 text-center h-full flex flex-col items-center"
                 >
                   <IconBadge icon={pillar.icon} size="lg" className="mx-auto mb-6" />
@@ -51,7 +50,7 @@ export default function OurMissionPage() {
                   </h2>
                   <p className="text-[var(--color-gray)] leading-relaxed grow">{pillar.text}</p>
                   <Link href={pillar.href} className="text-link mt-5 min-h-11">
-                    {pillar.action}<span aria-hidden="true">→</span>
+                    {pillar.action}<span className="motion-card-arrow" aria-hidden="true">→</span>
                   </Link>
                 </HoverCard>
               </StaggerItem>

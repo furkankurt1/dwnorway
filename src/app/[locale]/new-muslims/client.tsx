@@ -83,7 +83,7 @@ export default function NewMuslimsPage() {
             <h2 className="text-3xl font-[family-name:var(--font-heading)] font-semibold text-[var(--color-dark)] mb-5">{t("shahadaTitle")}</h2>
             <p className="text-[var(--color-gray)] leading-relaxed">{t("shahadaIntro")}</p>
           </div>
-          <div className="bg-white rounded-2xl p-6 sm:p-9 border border-[var(--color-border)]">
+          <div className="motion-card bg-white rounded-2xl p-6 sm:p-9 border border-[var(--color-border)]">
             <p lang="ar" dir="rtl" className="text-3xl md:text-4xl leading-loose text-[var(--color-dark)] mb-6">{t("shahadaArabic")}</p>
             <p className="text-base italic text-[var(--color-gold-text)] leading-relaxed mb-4">{t("shahadaTransliteration")}</p>
             <p className="text-[var(--color-gray)] leading-relaxed">{t("shahadaMeaning")}</p>

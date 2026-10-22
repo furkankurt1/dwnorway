@@ -92,7 +92,12 @@ export default function Header() {
     if (event.key === "Escape" && dropdown) { const button = header.current?.querySelector<HTMLButtonElement>(`[aria-controls="nav-${dropdown}"]`); setDropdown(null); button?.focus(); }
   }}>
     <div className="site-container grid min-h-[80px] grid-cols-[auto_minmax(0,1fr)] items-center gap-x-3 gap-y-2 py-[12px] sm:flex sm:flex-wrap sm:justify-between">
-      <Link href="/" onClick={close} aria-label={r("homeLabel")} className="shrink-0"><Image src="/images/logo.png" width={100} height={64} priority alt={r("brand")} className="h-[56px] w-auto" /></Link>
+      <Link href="/" onClick={close} aria-label={r("homeLabel")} className="shrink-0">
+        {/* Frame only the original emblem; the wordmark starts below this viewport. */}
+        <span className="relative block h-[56px] w-[42px] overflow-hidden">
+          <Image src="/images/logo.png" width={142} height={102} sizes="108px" priority alt={r("brand")} className="absolute -left-[36px] top-0 h-auto w-[108px] max-w-none" />
+        </span>
+      </Link>
       <nav className="hidden max-w-full flex-wrap items-center gap-1 xl:flex" aria-label={r("mainNavigation")}>
         <Link href="/" onClick={close} className="nav-link" aria-current={pathname === "/" ? "page" : undefined}>{t("home")}</Link>
         {direct.map(link => <Link key={link.href} href={link.href} onClick={close} className="nav-link" aria-current={pathname === link.href ? "page" : undefined}>{link.label}</Link>)}

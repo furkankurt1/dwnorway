@@ -10,7 +10,7 @@ const sizes: Record<Size, { wrap: string; icon: number }> = {
 };
 
 const tones: Record<Tone, string> = {
-  gold: "bg-[var(--color-light)] text-[var(--color-primary)]",
+  gold: "bg-[var(--color-primary)]/8 text-[var(--color-primary)]",
   deep: "bg-[var(--color-deep)]/10 text-[var(--color-deep)]",
   white: "bg-white/10 text-white",
 };
@@ -35,7 +35,7 @@ export default function IconBadge({
   const { wrap, icon } = sizes[size];
   return (
     <div
-      className={`${wrap} ${tones[tone]} rounded-full flex items-center justify-center ${className}`.trim()}
+      className={`motion-card-icon ${wrap} ${tones[tone]} rounded-full flex items-center justify-center ${className}`.trim()}
     >
       <Icon size={icon} aria-hidden="true" />
     </div>

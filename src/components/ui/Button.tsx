@@ -29,11 +29,8 @@ const variants: Record<Variant, string> = {
 };
 
 const baseClasses =
-  "inline-flex min-h-11 max-w-full items-center justify-center gap-2 rounded-md font-semibold [overflow-wrap:anywhere] [&_svg]:shrink-0 " +
-  // Hover: gentle ease-out at 280ms reads as a swell, not a snap.
-  // STRONG_OUT (cubic-bezier 0.23,1,0.32,1) crests too fast for a hover
-  // — it's an entry curve, not a hover curve.
-  "transition-[background-color,color,box-shadow,border-color] duration-[280ms] ease-out " +
+  "action-button inline-flex min-h-11 max-w-full items-center justify-center gap-2 rounded-md font-semibold [overflow-wrap:anywhere] [&_svg]:shrink-0 " +
+  "transition-[background-color,color,border-color] duration-200 ease-out " +
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-gold-dark)] " +
   "focus-visible:ring-offset-2 disabled:opacity-60 disabled:cursor-not-allowed";
 
@@ -48,16 +45,7 @@ interface CommonProps {
 type ButtonElProps = CommonProps &
   Omit<ComponentProps<"button">, "className" | "children">;
 
-/**
- * The button primitive. Replaces every inline
- *   <motion.span whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.97 }} />
- * across the codebase. The press feedback (scale 0.97) is now applied
- * globally via CSS in globals.css, so we don't repeat it here.
- *
- * Critical change vs. old buttons: NO scale-up on hover. Hover changes
- * background and shadow only. This is the modern pattern — scale-up reads
- * as Bootstrap/Webflow template.
- */
+/** Shared action feedback; native buttons retain their disabled semantics. */
 export const Button = forwardRef<HTMLButtonElement, ButtonElProps>(
   function Button(
     { variant = "primary", size = "lg", children, className = "", loading, disabled, ...props },

@@ -189,7 +189,7 @@ a[data-press]:active {
 /*
  * Animated link underline. Apply `link-animated` to any link to swap a
  * static color hover for a sweeping underline that grows from the left.
- * Background-size animates on the GPU (no layout reflow).
+ * The short underline transition does not change link layout.
  */
 .link-animated {
   background-image: linear-gradient(currentColor, currentColor);
@@ -300,19 +300,14 @@ select {
 .footer-link:hover { color: white; text-decoration: underline; }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .media-hover { transition: transform 220ms var(--ease-out-strong); }
-  .group:hover .media-hover { transform: scale(1.025); }
+  .group:hover .media-hover { transform: scale(1.015); }
   .video-preview-image { transition: transform 220ms var(--ease-out-strong); }
-  .video-preview-play { transition: transform 180ms var(--ease-out-strong), background-color 180ms ease, color 180ms ease; }
-  .video-preview:hover:not(:focus-visible) .video-preview-image { transform: scale(1.025); }
-  .video-preview:hover:not(:focus-visible) .video-preview-play { transform: translateY(-2px) scale(1.06); }
-}
-@media (hover: hover) and (pointer: fine) {
-  .video-preview:hover .video-preview-play { background-color: var(--color-primary); color: white; }
+  .video-preview:hover:not(:focus-visible) .video-preview-image { transform: scale(1.015); }
 }
 .video-preview:focus-visible .video-preview-play { background-color: var(--color-primary); color: white; transition: none; }
 .video-preview:focus-visible .video-preview-image { transition: none; }
 .video-preview:focus-visible:active { transform: none; }
-/* Only the image and play badge move; the aligned card frame stays still. */
+/* Only the image moves; the play badge and aligned card frame stay still. */
 @media (prefers-reduced-motion: reduce) {
   .video-preview-image, .video-preview-play { transition: none; }
 }
@@ -324,17 +319,13 @@ select {
 }
 @media (max-width: 640px) { .site-container { width: calc(100% - 2rem); } }
 
-/* Keep the hero frame and controls still while the photograph responds. */
+/* Keep the hero frame still while the photograph responds. */
 @media (prefers-reduced-motion: no-preference) {
   .hero-photo-image { transition: transform 280ms var(--ease-out-strong); }
 }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .hero-photo-frame:hover:not(:has(.hero-photo-controls:hover)) .hero-photo-image { transform: scale(1.025); }
+  .hero-photo-frame:hover .hero-photo-image { transform: scale(1.015); }
 }
-@media (hover: none) and (pointer: coarse) and (prefers-reduced-motion: no-preference) {
-  .hero-photo-frame[data-photo-pressed="true"] .hero-photo-image { transform: scale(1.025); }
-}
-.hero-photo-frame:has(.hero-photo-controls :focus-visible) .hero-photo-image { transform: none; transition: none; }
 @media (prefers-reduced-motion: reduce) {
   .hero-photo-image { transform: none; transition: none; }
 }
@@ -346,13 +337,136 @@ select {
 }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .photo-frame:hover .photo-image,
-  .photo-action:hover .photo-image { transform: scale(1.025); }
-}
-@media (hover: none) and (pointer: coarse) and (prefers-reduced-motion: no-preference) {
-  .photo-action:active .photo-image,
-  .photo-frame[data-photo-pressed="true"] .photo-image { transform: scale(1.025); }
+  .photo-action:hover .photo-image { transform: scale(1.015); }
 }
 .photo-action:focus-visible .photo-image { transform: none; transition: none; }
 @media (prefers-reduced-motion: reduce) {
   .photo-image { transform: none; transition: none; }
+}
+
+/*
+ * One response per card: a small lift and a soft border/shadow. The
+ * decoration is drawn once and faded; neither grid nor text reflows.
+ * Plain content cards keep their normal cursor; links retain native semantics.
+ */
+.motion-card {
+  position: relative;
+  isolation: isolate;
+}
+.motion-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow: 0 10px 24px -12px rgb(24 61 53 / .18), inset 0 0 0 1px rgb(24 61 53 / .12);
+  opacity: 0;
+}
+.motion-card[data-card-tone="gold"]::before {
+  box-shadow: 0 10px 24px -12px rgb(118 80 22 / .14), inset 0 0 0 1px rgb(135 96 32 / .14);
+}
+.motion-card[data-card-tone="deep"]::before {
+  box-shadow: 0 12px 26px -12px rgb(10 28 23 / .24), inset 0 0 0 1px rgb(255 255 255 / .14);
+}
+.motion-card-icon,
+.motion-card-arrow {
+  flex-shrink: 0;
+}
+.motion-card:focus-within::before {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+
+/* A focused action stays still, including when the pointer is over its card. */
+.motion-card:focus-within {
+  transform: none;
+  transition: none;
+}
+.action-button {
+  position: relative;
+  isolation: isolate;
+}
+.action-button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow: 0 6px 14px -8px rgb(24 61 53 / .2);
+  opacity: 0;
+}
+.action-button:disabled {
+  transform: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .motion-card:hover::before {
+    opacity: 1;
+  }
+  .action-button:hover:not(:disabled)::after {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .motion-card {
+    transition: transform 220ms var(--ease-out-strong);
+  }
+  .motion-card::before {
+    transition: opacity 180ms ease-out;
+  }
+  .action-button {
+    transition: transform 180ms var(--ease-out-strong), background-color 200ms ease-out, color 200ms ease-out, border-color 200ms ease-out;
+  }
+  .action-button::after {
+    transition: opacity 180ms ease-out;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .motion-card:hover:not(:focus-within) {
+    transform: translateY(var(--motion-card-lift, -3px));
+  }
+  .action-button:hover:not(:disabled):not(:focus-visible) {
+    transform: translateY(-1px);
+  }
+  .action-button:active:not(:disabled):not(:focus-visible) {
+    transform: scale(.98);
+  }
+  /* A card supplies the movement; its nested media and actions stay still. */
+  .motion-card:hover :is(.photo-image, .media-hover, .hero-photo-image, .video-preview-image, .video-preview-play),
+  .motion-card .video-preview:hover:not(:focus-visible) .video-preview-image,
+  .motion-card .action-button:is(:hover, :active):not(:disabled) {
+    transform: none;
+  }
+}
+
+.motion-card .action-button::after {
+  content: none;
+}
+.motion-card .text-link:not(.underline):hover {
+  text-decoration-line: none;
+}
+
+.action-button:focus-visible,
+.action-button:focus-visible::after {
+  transform: none;
+  transition: none;
+}
+
+/* Plain FAQ rows get one quiet surface; card FAQs use their outer frame. */
+:where(details:not(.motion-card)) > summary:focus-visible {
+  background-color: rgb(24 61 53 / .03);
+}
+@media (hover: hover) and (pointer: fine) {
+  :where(details:not(.motion-card)) > summary:hover {
+    background-color: rgb(24 61 53 / .03);
+  }
+}
+.motion-card summary:hover,
+.motion-card summary:focus-visible {
+  background-color: transparent;
 }

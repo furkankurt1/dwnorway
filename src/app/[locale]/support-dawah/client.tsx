@@ -47,20 +47,20 @@ export default function SupportDawahPage() {
         <div className="max-w-6xl mx-auto">
           <h2 className="sr-only">{t("howToSupportTitle")}</h2>
           <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,16rem),1fr))] gap-5">
-            <div className="p-6 sm:p-8 rounded-2xl bg-[var(--color-primary)] text-white flex flex-col items-start">
-              <FaHeart size={22} aria-hidden="true" className="mb-5 text-white/80" />
+            <div className="motion-card p-6 sm:p-8 rounded-2xl bg-[var(--color-primary)] text-white flex flex-col items-start" data-card-tone="deep">
+              <FaHeart size={22} aria-hidden="true" className="motion-card-icon mb-5 text-white/80" />
               <h3 className="text-2xl font-[family-name:var(--font-heading)] font-semibold mb-3">{t("how1Title")}</h3>
               <p className="text-white/85 leading-relaxed mb-6 flex-1">{t("how1Text")}</p>
               <ButtonLink href="/donate" variant="white" size="md">{t("how1Cta")}</ButtonLink>
             </div>
-            <div className="p-6 sm:p-8 rounded-2xl bg-[var(--color-light)] flex flex-col items-start">
-              <FaUsers size={24} aria-hidden="true" className="mb-5 text-[var(--color-primary)]" />
+            <div className="motion-card p-6 sm:p-8 rounded-2xl bg-[var(--color-light)] flex flex-col items-start">
+              <FaUsers size={24} aria-hidden="true" className="motion-card-icon mb-5 text-[var(--color-primary)]" />
               <h3 className="text-2xl font-[family-name:var(--font-heading)] font-semibold text-[var(--color-dark)] mb-3">{t("how2Title")}</h3>
               <p className="text-[var(--color-gray)] leading-relaxed mb-6 flex-1">{t("how2Text")}</p>
               <ButtonLink href="/contact-us?topic=volunteer#contact-form" variant="secondary" size="md">{t("how2Cta")}</ButtonLink>
             </div>
-            <div className="p-6 sm:p-8 rounded-2xl bg-[var(--color-light)] flex flex-col items-start">
-              <FaShareAlt size={22} aria-hidden="true" className="mb-5 text-[var(--color-primary)]" />
+            <div className="motion-card p-6 sm:p-8 rounded-2xl bg-[var(--color-light)] flex flex-col items-start">
+              <FaShareAlt size={22} aria-hidden="true" className="motion-card-icon mb-5 text-[var(--color-primary)]" />
               <h3 className="text-2xl font-[family-name:var(--font-heading)] font-semibold text-[var(--color-dark)] mb-3">{t("how3Title")}</h3>
               <p className="text-[var(--color-gray)] leading-relaxed mb-6 flex-1">{t("how3Text")}</p>
               <button type="button" onClick={copyLink} className="px-5 py-2.5 border border-[var(--color-primary)] text-[var(--color-primary)] rounded-full font-semibold hover:bg-white transition-colors">{copyState === "copied" ? r("copied") : r("copyLink")}</button>

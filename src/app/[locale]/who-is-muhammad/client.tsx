@@ -105,7 +105,7 @@ export default function WhoIsMuhammadPage() {
           <SectionTitle title={t("nonMuslimsTitle")} />
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             <FadeIn>
-              <HoverCard hover={false} className="bg-white rounded-2xl p-6 sm:p-8 border border-[var(--color-primary)]/10 h-full">
+              <HoverCard className="bg-white rounded-2xl p-6 sm:p-8 border border-[var(--color-primary)]/10 h-full">
                 <blockquote className="text-[var(--color-gray)] italic leading-relaxed mb-4">
                   &ldquo;{t("gandhiQuote")}&rdquo;
                 </blockquote>
@@ -115,7 +115,7 @@ export default function WhoIsMuhammadPage() {
               </HoverCard>
             </FadeIn>
             <FadeIn delay={0.1}>
-              <HoverCard hover={false} className="bg-white rounded-2xl p-6 sm:p-8 border border-[var(--color-primary)]/10 h-full">
+              <HoverCard className="bg-white rounded-2xl p-6 sm:p-8 border border-[var(--color-primary)]/10 h-full">
                 <blockquote className="text-[var(--color-gray)] italic leading-relaxed mb-4">
                   &ldquo;{t("shawQuote")}&rdquo;
                 </blockquote>
@@ -137,7 +137,7 @@ export default function WhoIsMuhammadPage() {
               <details
                 key={i}
                 open={i === 0}
-                className="bg-white rounded-2xl p-5 sm:p-6 border border-[var(--color-primary)]/10 group"
+                className="motion-card bg-white rounded-2xl p-5 sm:p-6 border border-[var(--color-primary)]/10 group"
               >
                 <summary className="flex items-center justify-between gap-4 cursor-pointer list-none font-[family-name:var(--font-heading)] font-semibold text-[var(--color-dark)]">
                   {f.q}

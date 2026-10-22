@@ -41,12 +41,12 @@ export default async function NotFound() {
             <li key={item.href}>
               <Link
                 href={item.href}
-                className="block bg-white border border-gray-100 rounded-xl px-5 py-4 hover:border-[var(--color-gold)] hover:text-[var(--color-gold-text)] transition-colors"
+                className="motion-card block bg-white border border-gray-100 rounded-xl px-5 py-4"
               >
                 <span className="font-[family-name:var(--font-heading)] font-semibold text-[var(--color-dark)]">
                   {t(item.key)}
                 </span>
-                <span aria-hidden="true" className="float-right text-[var(--color-gold)]">
+                <span aria-hidden="true" className="motion-card-arrow float-right text-[var(--color-gold)]">
                   →
                 </span>
               </Link>

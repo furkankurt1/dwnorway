@@ -38,7 +38,10 @@ export default function HomePage() {
       <section className="border-b border-[var(--color-border)]">
         <div className="site-container grid grid-cols-1 gap-8 py-9 md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] md:items-center md:gap-12 md:py-14 lg:gap-20">
           <div className="max-w-2xl">
-            <p className="eyebrow mb-5">{r("heroEyebrow")}</p>
+            <p className="eyebrow mb-5 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+              <span className="font-[family-name:var(--font-heading)] text-xl tracking-[0.06em] sm:text-2xl">{r("brand")}</span>
+              <span className="whitespace-nowrap">· {r("heroSince")}</span>
+            </p>
             <h1 className="display-heading whitespace-pre-line text-[clamp(2.6rem,4.7vw,4.5rem)] leading-[1.08] text-[var(--color-primary)]">{r("heroTitle")}</h1>
             <p className="speakable-intro mt-6 max-w-lg text-lg leading-relaxed text-[var(--color-gray)] md:text-xl">{r("heroIntro")}</p>
             <div className="mt-7 flex flex-wrap gap-3">
@@ -56,9 +59,9 @@ export default function HomePage() {
         <h2 className="max-w-3xl text-2xl leading-snug md:text-3xl">{r("startTitle")}</h2>
         <div className="mt-7 grid grid-cols-[repeat(auto-fit,minmax(min(100%,16rem),1fr))] gap-4">
           {paths.map(({ href, title, text, icon: Icon }) => (
-            <Link href={href} key={href} className="group rounded-lg border border-[var(--color-border)] bg-white p-6 transition-colors hover:border-[var(--color-primary)]">
-              <Icon className="mb-5 text-[var(--color-primary)]" size={28} aria-hidden="true" />
-              <h3 className="flex items-center justify-between gap-3 text-lg"><span className="min-w-0 flex-1">{title}</span><HiArrowRight aria-hidden="true" className="shrink-0 text-[var(--color-primary)]" /></h3>
+            <Link href={href} key={href} className="motion-card group rounded-lg border border-[var(--color-border)] bg-white p-6">
+              <Icon className="motion-card-icon mb-5 text-[var(--color-primary)]" size={28} aria-hidden="true" />
+              <h3 className="flex items-center justify-between gap-3 text-lg"><span className="min-w-0 flex-1">{title}</span><HiArrowRight aria-hidden="true" className="motion-card-arrow shrink-0 text-[var(--color-primary)]" /></h3>
               <p className="mt-3 leading-relaxed text-[var(--color-gray)]">{text}</p>
             </Link>
           ))}

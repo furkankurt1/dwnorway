@@ -60,7 +60,7 @@ export default function AboutUsPage() {
           <StaggerChildren className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-4xl mx-auto">
             {siteConfig.team.map((member) => (
               <StaggerItem key={member.name}>
-                <HoverCard hover={false} className="bg-white rounded-2xl p-5 h-full border border-[var(--color-primary)]/10 flex items-center gap-4">
+                <HoverCard className="bg-white rounded-2xl p-5 h-full border border-[var(--color-primary)]/10 flex items-center gap-4">
                   {member.image ? (
                     <PhotoFrame className="relative w-16 h-16 shrink-0 rounded-full overflow-hidden bg-[var(--color-surface)]">
                       <Image src={member.image} alt={member.name} fill sizes="64px" className="photo-image object-cover" style={{ objectPosition: member.imagePosition ?? "top" }} />

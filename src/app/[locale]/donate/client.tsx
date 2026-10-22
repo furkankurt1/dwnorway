@@ -632,7 +632,7 @@ export default function DonatePage() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-10">
             {(["whyUse1", "whyUse2", "whyUse3"] as const).map((key, i) => (
               <FadeIn key={key} delay={i * 0.07}>
-                <div className="bg-white border border-gray-100 rounded-2xl p-6 h-full">
+                <div className="motion-card bg-white border border-gray-100 rounded-2xl p-6 h-full">
                   <h3 className="text-lg font-[family-name:var(--font-heading)] font-semibold mb-3 text-[var(--color-dark)]">
                     {t(`${key}Title` as "whyUse1Title")}
                   </h3>
@@ -644,7 +644,7 @@ export default function DonatePage() {
             ))}
           </div>
           <FadeIn>
-            <div className="bg-white border border-[var(--color-primary)]/30 rounded-2xl p-6 sm:p-8 max-w-3xl mx-auto">
+            <div className="motion-card bg-white border border-[var(--color-primary)]/30 rounded-2xl p-6 sm:p-8 max-w-3xl mx-auto">
               <h3 className="text-lg font-[family-name:var(--font-heading)] font-semibold mb-3 text-[var(--color-dark)]">
                 {t("transparencyTitle")}
               </h3>

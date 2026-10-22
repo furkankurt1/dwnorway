@@ -34,7 +34,7 @@ export default function OurTeamPage() {
           {siteConfig.fylkeTeams.map((region) => {
             const city = regionalPhotos[region.key];
             const photo = city ? dawahMedia.cities[city][0] : null;
-            return <article key={region.key} className="overflow-hidden rounded-xl border border-[#183d35]/15 bg-white">
+            return <article key={region.key} className="motion-card overflow-hidden rounded-xl border border-[#183d35]/15 bg-white">
               {photo && <figure>
                 <PhotoFrame className="relative aspect-[4/3] overflow-hidden bg-[#eae9e2]"><Image src={photo.src} alt={media(photo.altKey)} fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" className="photo-image object-cover" style={{ objectPosition: photo.objectPosition }} priority={region.key === "oslo"} /></PhotoFrame>
                 <figcaption className="px-5 pt-4 text-xs leading-relaxed text-[#52605a]">{media(photo.captionKey)}</figcaption>

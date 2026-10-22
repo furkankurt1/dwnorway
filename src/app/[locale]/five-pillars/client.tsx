@@ -61,8 +61,8 @@ export default function FivePillarsPage() {
             const Icon = p.icon;
             return (
               <FadeIn key={p.title}>
-                <article className="bg-white border border-gray-100 rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row gap-5">
-                  <div className="shrink-0 w-12 h-12 rounded-full bg-[var(--color-gold)]/10 flex items-center justify-center">
+                <article className="motion-card bg-white border border-gray-100 rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row gap-5">
+                  <div className="motion-card-icon shrink-0 w-12 h-12 rounded-full bg-[var(--color-gold)]/10 flex items-center justify-center">
                     <Icon
                       className="text-[var(--color-gold-text)]"
                       size={22}
@@ -93,7 +93,7 @@ export default function FivePillarsPage() {
               <details
                 key={i}
                 open={i === 0}
-                className="bg-white rounded-2xl p-5 sm:p-6 border border-[var(--color-primary)]/10 group"
+                className="motion-card bg-white rounded-2xl p-5 sm:p-6 border border-[var(--color-primary)]/10 group"
               >
                 <summary className="flex items-center justify-between gap-4 cursor-pointer list-none font-[family-name:var(--font-heading)] font-semibold text-[var(--color-dark)]">
                   {f.q}
@@ -141,7 +141,7 @@ export default function FivePillarsPage() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {explore.map((card) => (
               <Link key={card.href} href={card.href} className="block h-full">
-                <div className="bg-white border border-gray-100 rounded-2xl p-6 h-full hover:border-[var(--color-gold)] transition-colors">
+                <div className="motion-card bg-white border border-gray-100 rounded-2xl p-6 h-full">
                   <h3 className="text-lg font-[family-name:var(--font-heading)] font-semibold mb-2 text-[var(--color-dark)]">
                     {card.title}
                   </h3>

@@ -30,10 +30,6 @@ export const siteConfig = {
 
   team: [
     {
-      name: "Yousuf Dawah",
-      roleKey: "founder",
-    },
-    {
       name: "Tamim Rasheedi",
       roleKey: "imam",
       image: "/images/team/tamim.webp",

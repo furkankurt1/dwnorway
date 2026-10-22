@@ -227,10 +227,10 @@
     "vipps": "Donate with Vipps",
     "vippsDesc": "Give once or set up a monthly donation with Vipps. Choose your amount, then approve in the Vipps app.",
     "vippsPaymentDescription": "Donation to Dawah Norway",
-    "vippsUnavailable": "Vipps is not yet configured.",
+    "vippsUnavailable": "Vipps is currently unavailable. Please choose another payment method.",
     "paypal": "Donate with PayPal",
     "paypalDesc": "Pay with your PayPal balance or linked card.",
-    "paypalUnavailable": "PayPal is not yet configured.",
+    "paypalUnavailable": "PayPal is currently unavailable. Please choose another payment method.",
     "card": "Donate with Card",
     "cardDesc": "Pay securely with Visa, Mastercard or other cards via Stripe.",
     "selectAmount": "Choose an Amount",
@@ -831,7 +831,7 @@
     "footerIntro": "Conversations about Islam. A community here in Norway.",
     "address": "Østre Aker vei 101, 0596 Oslo, Norway",
     "copyright": "© {year} Dawah Norway. All rights reserved.",
-    "heroEyebrow": "Dawah Norway · Since 2021",
+    "heroSince": "Since 2021",
     "heroTitle": "Discover Islam.\nFind your community.",
     "heroIntro": "A question, a conversation, a place to begin. We share knowledge about Islam and support new Muslims across Norway.",
     "heroPrimary": "Explore Islam",
@@ -860,7 +860,6 @@
     "supportPrimary": "Support our work",
     "supportSecondary": "Become a volunteer",
     "videosSummary": "Watch moments from our work",
-    "videosNote": "Choose a clip to load the TikTok player. You can also watch directly on TikTok.",
     "videoLabel": "Dawah Norway · Clip {number}",
     "videoExternal": "Watch on TikTok",
     "videoClose": "Close video",
@@ -873,7 +872,7 @@
   },
   "refreshMedia": {
     "galleryEyebrow": "People, places and conversations",
-    "galleryIntro": "A look at Dawah Norway's community gatherings and local information stands. Explore the photographs by city, or browse moments from across our work.",
+    "galleryIntro": "Community gatherings and local information stands from Dawah Norway's work around Norway.",
     "galleryNavigation": "Browse photographs by location",
     "groups": {
       "general": "Community moments",
@@ -897,13 +896,12 @@
     "cityEyebrow": "Dawah Norway · {city}",
     "cityFaq": "Questions about our work in {city}",
     "morePhotosTitle": "Everyday conversations in {city}",
-    "morePhotosText": "Our photo gallery brings together local information stands and community moments from around Norway.",
     "regionDescriptions": {
-      "oslo": "Visit our Oslo city page for information about conversations, free literature and getting in touch.",
-      "ostfold": "This photograph is from our information stand in Fredrikstad. Contact us to ask about activities in Østfold.",
+      "oslo": "Ask questions about Islam, request free literature or get in touch with our team in Oslo.",
+      "ostfold": "Contact us to ask about activities and volunteering in Østfold.",
       "vestfold": "Interested in activities in Vestfold? Get in touch to ask about local outreach or volunteering.",
       "rogaland": "Explore our work in Stavanger and find out how to ask questions or get in touch locally.",
-      "trondelag": "Our Trondheim city page brings together local information and ways to learn more about Islam.",
+      "trondelag": "Learn more about Islam and find local support in Trondheim and Trøndelag.",
       "troms": "Explore conversations and information stands in Tromsø, and find a way to contact us."
     },
     "photos": {
@@ -989,12 +987,11 @@
       "costTitle": "Completely free",
       "costText": "The copy and delivery are free, with no obligation.",
       "howTitle": "How to order a free Quran",
-      "step1": "Select “Order a free Quran” to open gratiskoran.no in a new tab.",
+      "step1": "Select “Order a free Quran” to visit gratiskoran.no.",
       "step2": "Complete your order at gratiskoran.no and follow the instructions there.",
       "step3": "Prefer to collect a Quran? Visit one of our dawah stands. Contact us for times and locations.",
       "alternativeTitle": "Already using gratiskoran.no?",
       "alternativeText": "Order your free Quran at gratiskoran.no, or pick up a copy from one of our dawah stands.",
-      "externalNote": "Separate website · opens in a new tab",
       "understand": "For curious readers",
       "exploreIslam": "Explore Islam",
       "newMuslims": "Support for new Muslims"
@@ -1010,7 +1007,7 @@
       "shahadaTitle": "The testimony of faith",
       "shahadaText": "Read the Shahada, its pronunciation and meaning below.",
       "beliefTitle": "Belief and the five pillars",
-      "beliefText": "Explore the foundations of Islam on this site.",
+      "beliefText": "Explore the foundations of Islam.",
       "prophetTitle": "Meet the Prophet Muhammad ﷺ",
       "prophetText": "Read about his life, character and message.",
       "learnTitle": "Learn at your pace",
@@ -1018,9 +1015,9 @@
       "prayerTitle": "Learn wudu, ghusl and prayer",
       "prayerText": "Ask a mentor for guidance suited to your level and language.",
       "courseTitle": "New Muslim Academy",
-      "courseText": "Structured online learning. External website with English-language content; opens in a new tab.",
+      "courseText": "Structured online learning in English.",
       "readTitle": "Read on Quran.com",
-      "readText": "Arabic text, translations and commentary. External website; choose your language. Opens in a new tab.",
+      "readText": "Arabic text, translations and commentary. Choose your language.",
       "connectTitle": "Find support in Norway",
       "connectText": "A conversation, a book or help finding a local community can be your next step.",
       "mentorTitle": "Talk to a mentor",
@@ -1157,10 +1154,6 @@
   "heroSlideshow": {
     "label": "Dawah Norway photographs",
     "carousel": "slideshow",
-    "previousPhoto": "Previous photo",
-    "nextPhoto": "Next photo",
-    "pause": "Pause slideshow",
-    "play": "Play slideshow",
     "counter": "Photo {current} of {total}"
   },
   "schema": {
@@ -1169,7 +1162,7 @@
   "norwayResources": {
     "eyebrow": "Further reading",
     "title": "More resources in Norway",
-    "intro": "Continue learning, or explore a community project in Norway. These links take you to each organisation’s own website.",
+    "intro": "Continue learning, or explore a community project in Norway.",
     "converts": {
       "category": "A guide for new Muslims",
       "name": "Konvertitter i Norge",
@@ -1179,7 +1172,7 @@
     "mosque": {
       "category": "An Islamic centre project in Oslo",
       "name": "Den Norske Moskeen",
-      "description": "Learn about the plans for an Islamic centre in Oslo, its community projects and membership. The website explains the project’s development in stages.",
+      "description": "Learn about the plans for an Islamic centre in Oslo, its community projects and membership.",
       "link": "Explore Den Norske Moskeen"
     }
   }

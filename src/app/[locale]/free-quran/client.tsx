@@ -21,7 +21,6 @@ export default function FreeQuranPage() {
           <ButtonLink href="https://gratiskoran.no" external>{r("request")}<FaExternalLinkAlt size={13} aria-hidden="true" /></ButtonLink>
           <a href="#about-quran" className="font-semibold text-[var(--color-primary)] underline underline-offset-4">{r("readFirst")}</a>
         </div>
-        <p className="mt-3 text-sm text-[var(--color-gray)]">{r("externalNote")}</p>
         <div className="mt-8 max-w-4xl">
           <h2 className="text-lg font-semibold text-[var(--color-dark)]">{r("standsTitle")}</h2>
           <ul className="mt-3 flex flex-wrap gap-2">
@@ -65,7 +64,7 @@ export default function FreeQuranPage() {
             <p className="text-[var(--color-gray)] leading-relaxed mb-5">{t("heroText")}</p>
             <p className="text-[var(--color-gray)] leading-relaxed">{t("aboutText")}</p>
           </div>
-          <blockquote className="bg-[var(--color-light)] rounded-2xl p-7 sm:p-9 self-start">
+          <blockquote className="motion-card bg-[var(--color-light)] rounded-2xl p-7 sm:p-9 self-start">
             <p lang="ar" dir="rtl" className="text-2xl sm:text-3xl font-arabic text-[var(--color-dark)] mb-5 leading-loose">{t("quoteArabic")}</p>
             <p className="text-[var(--color-gray)] leading-relaxed mb-4">“{t("quoteText")}”</p>
             <cite className="text-sm text-[var(--color-gold-text)] not-italic font-semibold"><QuranRef>{t("quoteRef")}</QuranRef></cite>

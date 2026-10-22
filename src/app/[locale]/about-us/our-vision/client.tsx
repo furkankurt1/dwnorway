@@ -58,7 +58,7 @@ export default function OurVisionPage() {
           </FadeIn>
           <ul className="space-y-4 text-left max-w-2xl mx-auto">
             {[t("priority1"), t("priority2"), t("priority3")].map((priority, i) => (
-              <li key={i} className="flex items-start gap-4 bg-[var(--color-light)] p-5 rounded-xl">
+              <li key={i} className="motion-card flex items-start gap-4 bg-[var(--color-light)] p-5 rounded-xl">
                   <span className="w-2.5 h-2.5 mt-2 rounded-full bg-[var(--color-gold)] shrink-0" />
                   <span className="text-[var(--color-gray)] text-base md:text-lg leading-relaxed">
                     {priority}
