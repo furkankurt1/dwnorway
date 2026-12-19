@@ -45,7 +45,7 @@ export default function AboutUsPage() {
               <p className="text-xl md:text-2xl italic leading-relaxed mb-4">
                 &ldquo;{t("quranVerse")}&rdquo;
               </p>
-              <cite className="text-white/80 text-sm not-italic tracking-wider uppercase">
+              <cite className="text-white/80 text-sm not-italic">
                 — <QuranRef>{t("quranRef")}</QuranRef>
               </cite>
             </blockquote>
@@ -71,7 +71,7 @@ export default function AboutUsPage() {
                     </span>
                   )}
                   <div>
-                  <h3 className="text-lg font-[family-name:var(--font-heading)] font-semibold mb-1">
+                  <h3 className="text-lg font-[family-name:var(--font-heading)] font-medium mb-1">
                     {member.name}
                   </h3>
                   <p className="text-[var(--color-gold-text)] text-sm">

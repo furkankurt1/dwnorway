@@ -58,38 +58,38 @@ export default function GalleryPage() {
   return (
     <>
       <Breadcrumb items={[{ label: nav("gallery") }]} />
-      <section className="bg-[#faf8f3] px-5 py-12 sm:px-8 md:py-16">
+      <section className="bg-[var(--color-surface)] px-5 py-12 sm:px-8 md:py-16">
         <div className="mx-auto max-w-6xl">
-          <p className="mb-4 text-sm font-semibold uppercase tracking-[0.16em] text-[#7a5316]">{media("galleryEyebrow")}</p>
-          <h1 className="max-w-3xl text-4xl font-bold tracking-tight text-[#1a2421] md:text-6xl">{t("title")}</h1>
-          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-[#52605a]">{media("galleryIntro")}</p>
-          <nav aria-label={media("galleryNavigation")} className="mt-8 flex flex-wrap gap-2">
-            {galleryGroups.map((group) => <a key={group.key} href={`#${group.key}`} className="inline-flex min-h-[44px] max-w-full items-center rounded-full border border-[#183d35]/20 bg-white px-4 py-2.5 text-sm font-medium text-[#183d35] transition-colors hover:bg-[#183d35] hover:text-white">{media(`groups.${group.key}`)}</a>)}
+          <p className="mb-4 text-sm font-semibold text-[var(--color-gold-text)]">{media("galleryEyebrow")}</p>
+          <h1 className="max-w-3xl text-[clamp(2.5rem,5.5vw,4.25rem)] font-normal leading-[1.04] text-[var(--color-primary)]">{t("title")}</h1>
+          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-[var(--color-gray)]">{media("galleryIntro")}</p>
+          <nav aria-label={media("galleryNavigation")} className="-mx-5 mt-8 flex gap-2 overflow-x-auto overscroll-x-contain px-5 pb-2 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
+            {galleryGroups.map((group) => <a key={group.key} href={`#${group.key}`} className="inline-flex min-h-[44px] max-w-full shrink-0 items-center whitespace-nowrap rounded-full border border-[var(--color-primary)]/20 bg-white px-4 py-2.5 text-sm font-medium text-[var(--color-primary)] transition-colors hover:bg-[var(--color-primary)] hover:text-white">{media(`groups.${group.key}`)}</a>)}
           </nav>
         </div>
       </section>
       <div className="mx-auto max-w-6xl space-y-14 px-5 py-12 sm:px-8 md:space-y-20 md:py-16">
         {galleryGroups.map((group) => (
           <section key={group.key} id={group.key} className="scroll-mt-28" aria-labelledby={`heading-${group.key}`}>
-            <div className="mb-6 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-[#183d35]/15 pb-4">
-              <h2 id={`heading-${group.key}`} className="min-w-0 max-w-full [overflow-wrap:anywhere] text-2xl font-semibold text-[#1a2421] md:text-3xl">{media(`groups.${group.key}`)}</h2>
-              <span className="max-w-full text-sm text-[#52605a]">{media("photoCount", { count: group.photos.length })}</span>
+            <div className="mb-6 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-[var(--color-primary)]/15 pb-4">
+              <h2 id={`heading-${group.key}`} className="min-w-0 max-w-full [overflow-wrap:anywhere] text-2xl font-medium text-[var(--color-dark)] md:text-3xl">{media(`groups.${group.key}`)}</h2>
+              <span className="max-w-full text-sm text-[var(--color-gray)]">{media("photoCount", { count: group.photos.length })}</span>
             </div>
             <div className="grid grid-cols-2 gap-x-4 gap-y-7 sm:gap-6 lg:grid-cols-3">
               {group.photos.map((photo) => (
                 <figure key={photo.id}>
-                  <button type="button" onClick={(event) => { opener.current = event.currentTarget; setActiveIndex(galleryPhotos.findIndex((item) => item.id === photo.id)); }} className="photo-action photo-frame relative block aspect-[3/4] w-full overflow-hidden rounded-xl bg-[#eae9e2] text-left" aria-label={media("openPhoto", { caption: media(photo.captionKey) })}>
+                  <button type="button" onClick={(event) => { opener.current = event.currentTarget; setActiveIndex(galleryPhotos.findIndex((item) => item.id === photo.id)); }} className="photo-action photo-frame relative block aspect-[3/4] w-full overflow-hidden rounded-xl bg-[var(--color-light)] text-left" aria-label={media("openPhoto", { caption: media(photo.captionKey) })}>
                     <Image src={photo.src} alt={media(photo.altKey)} fill sizes="(max-width: 1024px) 50vw, 33vw" priority={photo.id === galleryPhotos[0].id} className="photo-image object-cover" style={{ objectPosition: photo.objectPosition }} />
-                    <span className="absolute bottom-3 right-3 flex h-9 w-9 items-center justify-center rounded-full bg-white/95 text-[#183d35] shadow-sm" aria-hidden="true"><HiArrowsExpand size={18} /></span>
+                    <span className="absolute bottom-3 right-3 flex h-9 w-9 items-center justify-center rounded-full bg-white/95 text-[var(--color-primary)] shadow-sm" aria-hidden="true"><HiArrowsExpand size={18} /></span>
                   </button>
-                  <figcaption className="mt-3 text-sm leading-relaxed text-[#52605a]">{media(photo.captionKey)}</figcaption>
+                  <figcaption className="mt-3 text-sm leading-relaxed text-[var(--color-gray)]">{media(photo.captionKey)}</figcaption>
                 </figure>
               ))}
             </div>
           </section>
         ))}
       </div>
-      <dialog ref={dialog} aria-labelledby="gallery-photo-caption" className="fixed inset-0 m-auto h-dvh max-h-none w-screen max-w-none border-0 bg-[#101b17] p-0 text-white backdrop:bg-black/80 open:flex open:flex-col" onCancel={(event) => { event.preventDefault(); setActiveIndex(null); }} onClick={(event) => { if (event.target === event.currentTarget) setActiveIndex(null); }} onKeyDown={handleDialogKeyDown}>
+      <dialog ref={dialog} aria-labelledby="gallery-photo-caption" className="fixed inset-0 m-auto h-dvh max-h-none w-screen max-w-none border-0 bg-[var(--color-deep)] p-0 text-white backdrop:bg-black/80 open:flex open:flex-col" onCancel={(event) => { event.preventDefault(); setActiveIndex(null); }} onClick={(event) => { if (event.target === event.currentTarget) setActiveIndex(null); }} onKeyDown={handleDialogKeyDown}>
         <div className="flex shrink-0 items-center justify-between gap-4 px-4 py-3 sm:px-6">
           <span className="text-sm text-white/80" aria-live="polite">{media("photoPosition", { current: (activeIndex ?? 0) + 1, total: galleryPhotos.length })}</span>
           <button type="button" onClick={() => setActiveIndex(null)} aria-label={t("close")} className="flex h-12 w-12 items-center justify-center rounded-full hover:bg-white/15"><HiX size={26} aria-hidden="true" /></button>

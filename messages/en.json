@@ -868,7 +868,16 @@
     "languageShort": "NO",
     "languageGroup": "Site language",
     "languageEnglish": "English",
-    "languageNorwegian": "Norwegian"
+    "languageNorwegian": "Norwegian",
+    "heroLead": "Discover Islam.\nFind ",
+    "heroWords": [
+      "your community.",
+      "your answers.",
+      "inner peace.",
+      "your next step.",
+      "your way home."
+    ],
+    "slogan": "Calling people towards Islam"
   },
   "refreshMedia": {
     "galleryEyebrow": "People, places and conversations",
@@ -880,7 +889,11 @@
       "fredrikstad": "Fredrikstad · Østfold",
       "stavanger": "Stavanger",
       "tromso": "Tromsø",
-      "trondheim": "Trondheim"
+      "trondheim": "Trondheim",
+      "stands": "At the stand",
+      "people": "The people",
+      "learning": "Classes and community",
+      "quran": "Free Qurans"
     },
     "photoCount": "{count, plural, one {# photograph} other {# photographs}}",
     "photoPosition": "{current} of {total}",
@@ -968,8 +981,164 @@
       "dawah-community-square-memory": {
         "alt": "Four people standing together in a public square, with the photograph's original Norwegian text",
         "caption": "A shared moment from the photo archive"
+      },
+      "gratis-koran-sendes-med-posten": {
+        "alt": "A Dawah Norway volunteer holds a Quran at the counter of a post office",
+        "caption": "Free Qurans are posted to readers across Norway"
+      },
+      "koranforsendelse-lastes-ut": {
+        "alt": "Four men smile beside a van loaded with boxes of Qurans",
+        "caption": "A new shipment of Qurans has arrived"
+      },
+      "koran-og-litteratur-deles-ut": {
+        "alt": "A volunteer hands a book to a visitor across a table full of Qurans",
+        "caption": "Qurans and literature are handed out free at the table"
+      },
+      "boker-gis-bort-ved-standen": {
+        "alt": "A smiling volunteer gives a book to a visitor at a table of Qurans",
+        "caption": "A book given away at the stand"
+      },
+      "undervisning-fullsatt-sal": {
+        "alt": "A full room of men listening to a lesson",
+        "caption": "A full evening of learning"
+      },
+      "foredrag-og-sporsmal-kveld": {
+        "alt": "Two men sit at a table in front of a screen and a Dawah Norge banner",
+        "caption": "A talk followed by questions"
+      },
+      "mote-i-dawah-lokalet": {
+        "alt": "Several people gathered for a conversation around a table in an office",
+        "caption": "Conversations and guidance indoors"
+      },
+      "informasjonsstand-i-solskinn": {
+        "alt": "Dawah Norway's tent on a sunny square with visitors around the table",
+        "caption": "The stand draws people on a sunny afternoon"
+      },
+      "frivillige-ved-standen": {
+        "alt": "Three volunteers in high-visibility vests stand in front of the free Quran tent",
+        "caption": "Volunteers ready at the stand"
+      },
+      "standen-med-den-hellige-koranen": {
+        "alt": "Two volunteers behind a table of Qurans under Dawah Norway's tent",
+        "caption": "The Holy Quran, free to anyone who wants one"
+      },
+      "telt-med-gratis-koraner": {
+        "alt": "Dawah Norway's tent with Qurans on the table between tall buildings",
+        "caption": "The tent with free Qurans"
+      },
+      "stand-i-bygaten": {
+        "alt": "Two volunteers behind a table under the tent on a city street",
+        "caption": "The stand on a city street"
+      },
+      "samtaler-ved-teltet": {
+        "alt": "Visitors talking with volunteers at the tent",
+        "caption": "Conversations at the tent"
+      },
+      "stand-pa-torget": {
+        "alt": "Young visitors at Dawah Norway's tent on a square",
+        "caption": "Young visitors stop by the stand"
+      },
+      "litteraturbord-og-besokende": {
+        "alt": "Volunteers and visitors around a table full of books and Qurans",
+        "caption": "The table of literature and Qurans"
+      },
+      "samtale-foran-jesus-banneret": {
+        "alt": "Two men hold books in front of a banner about Jesus in Islam",
+        "caption": "A conversation about Jesus in Islam"
+      },
+      "jesus-er-en-muslim-banner": {
+        "alt": "The tent with the banner “Jesus is a Muslim” on a square",
+        "caption": "The banner about Jesus sparks curiosity"
+      },
+      "teltet-pa-plassen": {
+        "alt": "Dawah Norway's tent on a busy square with people walking past",
+        "caption": "The tent in the middle of city life"
+      },
+      "folk-samlet-ved-teltet": {
+        "alt": "A group of people gathered in front of Dawah Norway's tent",
+        "caption": "Many gathered at the tent"
+      },
+      "besokende-ved-standen": {
+        "alt": "Visitors talk with volunteers at the stand in afternoon sun",
+        "caption": "Visitors in conversation at the stand"
+      },
+      "samtale-ved-standen": {
+        "alt": "Two men in conversation in front of the tent",
+        "caption": "A calm conversation at the stand"
+      },
+      "telt-pa-gaten": {
+        "alt": "The tent with a message about Jesus on a pedestrian street",
+        "caption": "The stand on a pedestrian street"
+      },
+      "stand-ved-hoyhusene": {
+        "alt": "People gathered at the tent with high-rises behind",
+        "caption": "The stand by the high-rises"
+      },
+      "kveld-ved-standen": {
+        "alt": "The tent on a square in evening light",
+        "caption": "The stand in the evening light"
+      },
+      "gruppe-foran-standen": {
+        "alt": "A group of young men gathered in front of the tent",
+        "caption": "A community gathered in front of the stand"
+      },
+      "samtaler-i-sentrum": {
+        "alt": "Small groups in conversation at the tent in the city centre",
+        "caption": "Conversations in the city centre"
+      },
+      "litteraturbordet-i-bruk": {
+        "alt": "Visitors at the table with the Holy Quran",
+        "caption": "The literature table in use"
+      },
+      "ko-ved-standen": {
+        "alt": "Many visitors standing around the tent",
+        "caption": "Many want to talk with us"
+      },
+      "glede-ved-standen": {
+        "alt": "Two smiling men hold a Quran together at the stand",
+        "caption": "Joy at the stand"
+      },
+      "tre-venner-ved-standen": {
+        "alt": "Three smiling people stand together outdoors",
+        "caption": "Three friends from the street"
+      },
+      "mote-pa-gaten": {
+        "alt": "Three men stand together smiling on a square",
+        "caption": "A meeting on the street"
+      },
+      "fire-frivillige-pa-plassen": {
+        "alt": "Four men holding books stand together on a square",
+        "caption": "Volunteers on the square"
+      },
+      "to-venner-ved-standen": {
+        "alt": "Two men stand by the tent with index fingers raised",
+        "caption": "Two friends at the stand"
+      },
+      "gjeng-pa-plassen": {
+        "alt": "Four smiling men on a square in front of a large building",
+        "caption": "Together on the square"
+      },
+      "fem-frivillige-ved-porten": {
+        "alt": "Five men stand together in sunshine in front of an arched gate",
+        "caption": "Five volunteers in the sun"
+      },
+      "fire-pa-plassen": {
+        "alt": "Four men stand in front of the tent on a square",
+        "caption": "Four at the tent"
+      },
+      "besokende-med-koran": {
+        "alt": "A man holds a Quran on a busy square",
+        "caption": "A Quran on its way home"
+      },
+      "umrah-reise-fellesskap": {
+        "alt": "A group of men in ihram and women in hijab gathered at an airport",
+        "caption": "Together on the way to Umrah"
       }
-    }
+    },
+    "quranJourneyTitle": "From our shelves to your mailbox",
+    "quranJourneyText": "Volunteers pack, post and hand out every Quran, at no cost to you.",
+    "communityPhotoTitle": "You are not on your own",
+    "communityPhotoText": "Classes, conversations and time together give new Muslims a community to grow in."
   },
   "refreshFlows": {
     "quran": {
@@ -1175,5 +1344,17 @@
       "description": "Learn about the plans for an Islamic centre in Oslo, its community projects and membership.",
       "link": "Explore Den Norske Moskeen"
     }
+  },
+  "welcome": {
+    "eyebrow": "Welcome to Dawah Norway",
+    "title": "We are not asking you for anything.",
+    "text": "No cost, no strings attached. Our reward is with the One who created us — our task is only to pass on the message. What you do with it is your choice.",
+    "verse": "I ask you no reward for this. My reward is only with the Lord of the worlds.",
+    "verseRef": "Ash-Shu'ara 26:109",
+    "primary": "Talk to us",
+    "secondary": "Get a free Quran",
+    "later": "Maybe later",
+    "close": "Close",
+    "verseArabic": "وَمَا أَسْأَلُكُمْ عَلَيْهِ مِنْ أَجْرٍ ۖ إِنْ أَجْرِيَ إِلَّا عَلَىٰ رَبِّ الْعَالَمِينَ"
   }
 }

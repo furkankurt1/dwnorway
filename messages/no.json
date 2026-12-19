@@ -868,7 +868,16 @@
     "languageShort": "EN",
     "languageGroup": "Språk på nettstedet",
     "languageEnglish": "English",
-    "languageNorwegian": "Norwegian"
+    "languageNorwegian": "Norwegian",
+    "heroLead": "Utforsk islam.\nFinn ",
+    "heroWords": [
+      "ditt fellesskap.",
+      "dine svar.",
+      "din indre ro.",
+      "ditt neste steg.",
+      "veien hjem."
+    ],
+    "slogan": "Vi inviterer mennesker til islam"
   },
   "refreshMedia": {
     "galleryEyebrow": "Mennesker, steder og samtaler",
@@ -880,7 +889,11 @@
       "fredrikstad": "Fredrikstad · Østfold",
       "stavanger": "Stavanger",
       "tromso": "Tromsø",
-      "trondheim": "Trondheim"
+      "trondheim": "Trondheim",
+      "stands": "På standen",
+      "people": "Menneskene",
+      "learning": "Undervisning og fellesskap",
+      "quran": "Gratis koraner"
     },
     "photoCount": "{count, plural, one {# bilde} other {# bilder}}",
     "photoPosition": "{current} av {total}",
@@ -968,8 +981,164 @@
       "dawah-community-square-memory": {
         "alt": "Fire personer står sammen på en offentlig plass, med bildets opprinnelige norske tekst",
         "caption": "Et felles øyeblikk fra bildearkivet"
+      },
+      "gratis-koran-sendes-med-posten": {
+        "alt": "En frivillig fra Dawah Norway holder en koran ved skranken på et postkontor",
+        "caption": "Gratis koraner sendes med posten til hele Norge"
+      },
+      "koranforsendelse-lastes-ut": {
+        "alt": "Fire menn smiler ved en varebil lastet med esker med koraner",
+        "caption": "En ny forsendelse med koraner er kommet fram"
+      },
+      "koran-og-litteratur-deles-ut": {
+        "alt": "En frivillig rekker en bok til en besøkende over et bord fullt av koraner",
+        "caption": "Koraner og litteratur deles ut gratis ved bordet"
+      },
+      "boker-gis-bort-ved-standen": {
+        "alt": "En smilende frivillig gir en bok til en besøkende ved et bord med koraner",
+        "caption": "En bok gis bort ved standen"
+      },
+      "undervisning-fullsatt-sal": {
+        "alt": "En fullsatt sal med menn som lytter til undervisning",
+        "caption": "En fullsatt kveld med undervisning"
+      },
+      "foredrag-og-sporsmal-kveld": {
+        "alt": "To menn sitter ved et bord foran en skjerm og et Dawah Norge-banner",
+        "caption": "Foredrag og spørsmål i lokalet"
+      },
+      "mote-i-dawah-lokalet": {
+        "alt": "Flere personer samlet til samtale rundt et bord i et kontorlokale",
+        "caption": "Samtaler og veiledning innendørs"
+      },
+      "informasjonsstand-i-solskinn": {
+        "alt": "Dawah Norways telt på en solfylt plass med mange besøkende rundt bordet",
+        "caption": "Standen samler folk en solrik ettermiddag"
+      },
+      "frivillige-ved-standen": {
+        "alt": "Tre frivillige i refleksvest står foran teltet med gratis koraner",
+        "caption": "Frivillige klare ved standen"
+      },
+      "standen-med-den-hellige-koranen": {
+        "alt": "To frivillige bak et bord med koraner under Dawah Norways telt",
+        "caption": "Den hellige Koranen, gratis til alle som ønsker"
+      },
+      "telt-med-gratis-koraner": {
+        "alt": "Dawah Norways telt med koraner på bordet mellom høye bygninger",
+        "caption": "Teltet med gratis koraner"
+      },
+      "stand-i-bygaten": {
+        "alt": "To frivillige bak et bord under teltet i en bygate",
+        "caption": "Standen i en bygate"
+      },
+      "samtaler-ved-teltet": {
+        "alt": "Besøkende i samtale med frivillige ved teltet",
+        "caption": "Samtaler ved teltet"
+      },
+      "stand-pa-torget": {
+        "alt": "Unge besøkende ved Dawah Norways telt på et torg",
+        "caption": "Unge besøkende stopper ved standen"
+      },
+      "litteraturbord-og-besokende": {
+        "alt": "Frivillige og besøkende rundt et bord fullt av bøker og koraner",
+        "caption": "Bordet med litteratur og koraner"
+      },
+      "samtale-foran-jesus-banneret": {
+        "alt": "To menn holder bøker foran et banner om Jesus i islam",
+        "caption": "En samtale om Jesus i islam"
+      },
+      "jesus-er-en-muslim-banner": {
+        "alt": "Teltet med banneret «Jesus er en muslim» på en plass",
+        "caption": "Banneret om Jesus vekker nysgjerrighet"
+      },
+      "teltet-pa-plassen": {
+        "alt": "Dawah Norways telt på en travel plass med folk som går forbi",
+        "caption": "Teltet midt i byens liv"
+      },
+      "folk-samlet-ved-teltet": {
+        "alt": "En gruppe mennesker samlet foran Dawah Norways telt",
+        "caption": "Mange samlet ved teltet"
+      },
+      "besokende-ved-standen": {
+        "alt": "Besøkende snakker med frivillige ved standen i ettermiddagssol",
+        "caption": "Besøkende i samtale ved standen"
+      },
+      "samtale-ved-standen": {
+        "alt": "To menn i samtale foran teltet",
+        "caption": "En rolig samtale ved standen"
+      },
+      "telt-pa-gaten": {
+        "alt": "Teltet med budskap om Jesus på en gågate",
+        "caption": "Standen på gågaten"
+      },
+      "stand-ved-hoyhusene": {
+        "alt": "Folk samlet ved teltet med høyhus i bakgrunnen",
+        "caption": "Standen ved høyhusene"
+      },
+      "kveld-ved-standen": {
+        "alt": "Teltet på en plass i kveldslys",
+        "caption": "Standen i kveldslyset"
+      },
+      "gruppe-foran-standen": {
+        "alt": "En gruppe unge menn samlet foran teltet",
+        "caption": "Et fellesskap samlet foran standen"
+      },
+      "samtaler-i-sentrum": {
+        "alt": "Små grupper i samtale ved teltet i sentrum",
+        "caption": "Samtaler i sentrum"
+      },
+      "litteraturbordet-i-bruk": {
+        "alt": "Besøkende ved bordet med Den hellige Koranen",
+        "caption": "Litteraturbordet i bruk"
+      },
+      "ko-ved-standen": {
+        "alt": "Mange besøkende står rundt teltet",
+        "caption": "Mange vil snakke med oss"
+      },
+      "glede-ved-standen": {
+        "alt": "To smilende menn holder en koran sammen ved standen",
+        "caption": "Glede ved standen"
+      },
+      "tre-venner-ved-standen": {
+        "alt": "Tre smilende personer står sammen utendørs",
+        "caption": "Tre venner fra gaten"
+      },
+      "mote-pa-gaten": {
+        "alt": "Tre menn står sammen og smiler på en plass",
+        "caption": "Et møte på gaten"
+      },
+      "fire-frivillige-pa-plassen": {
+        "alt": "Fire menn med bøker står sammen på en plass",
+        "caption": "Frivillige på plassen"
+      },
+      "to-venner-ved-standen": {
+        "alt": "To menn står ved teltet og hever pekefingeren",
+        "caption": "To venner ved standen"
+      },
+      "gjeng-pa-plassen": {
+        "alt": "Fire smilende menn på en plass foran en stor bygning",
+        "caption": "Sammen på plassen"
+      },
+      "fem-frivillige-ved-porten": {
+        "alt": "Fem menn står sammen i solskinn foran en buet port",
+        "caption": "Fem frivillige i solen"
+      },
+      "fire-pa-plassen": {
+        "alt": "Fire menn står foran teltet på en plass",
+        "caption": "Fire ved teltet"
+      },
+      "besokende-med-koran": {
+        "alt": "En mann holder en koran på en travel plass",
+        "caption": "En koran på vei hjem"
+      },
+      "umrah-reise-fellesskap": {
+        "alt": "En gruppe menn i ihram og kvinner i hijab samlet på en flyplass",
+        "caption": "Sammen på vei til umrah"
       }
-    }
+    },
+    "quranJourneyTitle": "Fra lageret til postkassen din",
+    "quranJourneyText": "Koranene pakkes, sendes og deles ut av frivillige, uten kostnad for deg.",
+    "communityPhotoTitle": "Du står ikke alene",
+    "communityPhotoText": "Undervisning, samtaler og tid sammen gir nye muslimer et fellesskap å vokse i."
   },
   "refreshFlows": {
     "quran": {
@@ -1175,5 +1344,17 @@
       "description": "Les om planene for et islamsk senter i Oslo, fellesskapsprosjektene og medlemskap.",
       "link": "Utforsk Den Norske Moskeen"
     }
+  },
+  "welcome": {
+    "eyebrow": "Velkommen til Dawah Norway",
+    "title": "Vi ber deg ikke om noe.",
+    "text": "Ingen kostnad, ingen forpliktelser. Lønnen vår er hos Ham som skapte oss – vår oppgave er bare å bringe budskapet videre. Hva du gjør med det, er ditt valg.",
+    "verse": "Jeg ber dere ikke om noen lønn for dette. Min lønn er bare hos verdenenes Herre.",
+    "verseRef": "Ash-Shu'ara 26:109",
+    "primary": "Snakk med oss",
+    "secondary": "Få en gratis Koran",
+    "later": "Kanskje senere",
+    "close": "Lukk",
+    "verseArabic": "وَمَا أَسْأَلُكُمْ عَلَيْهِ مِنْ أَجْرٍ ۖ إِنْ أَجْرِيَ إِلَّا عَلَىٰ رَبِّ الْعَالَمِينَ"
   }
 }

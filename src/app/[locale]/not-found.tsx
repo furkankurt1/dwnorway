@@ -22,7 +22,7 @@ export default async function NotFound() {
 
   return (
     <div className="min-h-[60vh] flex flex-col items-center justify-center text-center px-4 py-16">
-      <h1 className="text-6xl font-[family-name:var(--font-heading)] font-bold text-[var(--color-gold-text)] mb-4">
+      <h1 className="text-6xl font-[family-name:var(--font-heading)] font-medium text-[var(--color-gold-text)] mb-4">
         404
       </h1>
       <p className="text-xl text-[var(--color-gray)] mb-8">{t("message")}</p>
@@ -33,7 +33,7 @@ export default async function NotFound() {
         {t("home")}
       </Link>
       <div className="max-w-2xl w-full">
-        <h2 className="text-base font-[family-name:var(--font-heading)] font-semibold uppercase tracking-[0.18em] text-[var(--color-gray)] mb-5">
+        <h2 className="text-base font-[family-name:var(--font-heading)] font-medium text-[var(--color-gray)] mb-5">
           {t("exploreTitle")}
         </h2>
         <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-left">
@@ -43,7 +43,7 @@ export default async function NotFound() {
                 href={item.href}
                 className="motion-card block bg-white border border-gray-100 rounded-xl px-5 py-4"
               >
-                <span className="font-[family-name:var(--font-heading)] font-semibold text-[var(--color-dark)]">
+                <span className="font-[family-name:var(--font-heading)] font-medium text-[var(--color-dark)]">
                   {t(item.key)}
                 </span>
                 <span aria-hidden="true" className="motion-card-arrow float-right text-[var(--color-gold)]">

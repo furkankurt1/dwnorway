@@ -11,6 +11,7 @@ const photos = [
   dawahMedia.cities.stavanger[0],
   dawahMedia.cities.tromso[0],
   dawahMedia.cities.trondheim[0],
+  ...dawahMedia.heroExtra,
 ];
 
 function subscribeMotion(callback: () => void) {
@@ -32,6 +33,12 @@ export default function HeroPhotoSlideshow() {
   const requested = useRef(0);
   const swipe = useRef<{ id: number; x: number; y: number } | null>(null);
   const [active, setActive] = useState(0);
+  // The outgoing photo stays fully visible underneath while the next one fades in,
+  // so the crossfade never dips through the background.
+  const [previous, setPrevious] = useState<number | null>(null);
+  const show = useCallback((index: number) => {
+    setActive((current) => { if (current !== index) setPrevious(current); return index; });
+  }, []);
   const [requestedIndex, setRequestedIndex] = useState(0);
   const [mounted, setMounted] = useState([0]);
   const [inView, setInView] = useState(false);
@@ -51,12 +58,12 @@ export default function HeroPhotoSlideshow() {
     setRequestedIndex(next);
     setMounted(current => current.includes(next) ? current : [...current, next]);
     // Keep the current photograph visible until the next image has loaded.
-    if (ready.current.has(next)) setActive(next);
-  }, []);
+    if (ready.current.has(next)) show(next);
+  }, [show]);
 
   useEffect(() => {
     if (!rotating) return;
-    const timer = window.setTimeout(() => change(1), 6000);
+    const timer = window.setTimeout(() => change(1), 6500);
     return () => window.clearTimeout(timer);
   }, [active, requestedIndex, rotating, change]);
 
@@ -79,7 +86,7 @@ export default function HeroPhotoSlideshow() {
       data-hero-slideshow
     >
       <div
-        className="hero-photo-frame relative aspect-[5/4] w-full cursor-default overflow-hidden rounded-lg bg-[var(--color-light)] md:aspect-auto md:h-[min(42vw,570px)]"
+        className="hero-photo-frame relative aspect-[5/4] w-full cursor-default overflow-hidden rounded-lg bg-[var(--color-light)] md:aspect-auto md:h-[max(18rem,min(42vw,570px,calc(100svh-13rem)))]"
         style={{ touchAction: "pan-y pinch-zoom" }}
         onPointerDown={event => {
           if (event.pointerType !== "touch" || !event.isPrimary) return;
@@ -101,8 +108,12 @@ export default function HeroPhotoSlideshow() {
           <div
             key={photo.id}
             aria-hidden={index !== active}
-            className="absolute inset-0"
-            style={{ opacity: index === active ? 1 : 0, zIndex: index === active ? 1 : 0, transition: reducedMotion ? "none" : "opacity 300ms cubic-bezier(0.23, 1, 0.32, 1)" }}
+            className={`absolute inset-0 ${!reducedMotion && (index === active || index === previous) ? "hero-zoom" : ""}`}
+            style={{
+              opacity: index === active || index === previous ? 1 : 0,
+              zIndex: index === active ? 2 : index === previous ? 1 : 0,
+              transition: reducedMotion || index !== active ? "none" : "opacity 1400ms cubic-bezier(0.4, 0, 0.2, 1)",
+            }}
           >
             <Image
               src={photo.src}
@@ -114,7 +125,7 @@ export default function HeroPhotoSlideshow() {
               style={{ objectPosition: photo.objectPosition }}
               onLoad={() => {
                 ready.current.add(index);
-                if (requested.current === index) setActive(index);
+                if (requested.current === index) show(index);
               }}
             />
           </div>

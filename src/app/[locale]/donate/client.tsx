@@ -10,8 +10,10 @@ import FadeIn from "@/components/animations/FadeIn";
 import PageIntro from "@/components/ui/PageIntro";
 import StaggerChildren, { StaggerItem } from "@/components/animations/StaggerChildren";
 import { Link } from "@/i18n/navigation";
+import { dawahMedia } from "@/config/media";
 import { parseDonationAmount, isValidDonationAmount } from "@/lib/donation-amount";
-import { FaCreditCard, FaArrowLeft, FaArrowRight, FaPaypal } from "react-icons/fa";
+import { FaPaypal } from "react-icons/fa";
+import { HiArrowLeft, HiArrowRight, HiOutlineCreditCard } from "react-icons/hi";
 import { SiVisa, SiMastercard } from "react-icons/si";
 import Spinner from "@/components/Spinner";
 import Breadcrumb from "@/components/Breadcrumb";
@@ -34,8 +36,9 @@ const paypalEnabled = !!process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID;
 const vippsEnabled = process.env.NEXT_PUBLIC_VIPPS_ENABLED === "true";
 
 /** Use the official payment badge unchanged, including its built-in clear space. */
-function VippsLogo({ alt }: { alt: string }) {
-  return <Image src="/images/brands/vipps-payment-badge.svg" alt={alt} width={144} height={91} sizes="144px" className="h-auto w-36 shrink-0" />;
+function VippsLogo({ alt, size = "default" }: { alt: string; size?: "default" | "card" | "small" }) {
+  const width = size === "small" ? "w-24" : size === "card" ? "w-28 md:w-36" : "w-36";
+  return <Image src="/images/brands/vipps-payment-badge.svg" alt={alt} width={144} height={91} sizes="144px" className={`h-auto shrink-0 ${width}`} />;
 }
 
 function PaymentMethodCard({ method, brand, title, description, buttonLabel, disabled, onClick }: {
@@ -48,13 +51,18 @@ function PaymentMethodCard({ method, brand, title, description, buttonLabel, dis
   onClick: () => void;
 }) {
   return (
-    <div className="h-full rounded-2xl border border-[var(--color-border)] bg-white p-5 sm:p-6 flex flex-col">
-      <div className="flex min-h-24 items-center mb-4">{brand}</div>
+    <div className="motion-card group relative flex h-full flex-col rounded-2xl border border-[var(--color-border)] bg-white p-5 has-[button:disabled]:opacity-60 sm:p-6">
+      <div className="mb-3 flex min-h-16 items-center justify-between gap-4 md:mb-4 md:min-h-24">
+        {brand}
+        <span aria-hidden="true" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--color-light)] text-[var(--color-primary)] transition-colors duration-150 group-hover:bg-[var(--color-primary)] group-hover:text-white md:hidden"><HiArrowRight size={13} /></span>
+      </div>
       <h3 className="sr-only">{title}</h3>
-      <p className="text-[var(--color-gray)] text-sm leading-relaxed grow mb-6">{description}</p>
-      <button id={`donation-method-${method}`} type="button" disabled={disabled} onClick={onClick} data-press className="w-full min-h-12 py-3 px-4 bg-[var(--color-primary)] text-white rounded-lg font-semibold text-sm flex items-center justify-between gap-3 transition-colors hover:bg-[var(--color-dark)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-primary)] disabled:cursor-not-allowed disabled:opacity-60">
+      <p className="grow text-[0.9375rem] leading-relaxed text-[var(--color-gray)]">{description}</p>
+      {/* The button stretches over the whole card so the full surface is one
+          large tap target on phones; its label stays the accessible name. */}
+      <button id={`donation-method-${method}`} type="button" disabled={disabled} onClick={onClick} className="mt-4 flex min-h-11 w-full items-center justify-between gap-3 rounded-full text-left text-[0.9375rem] font-semibold text-[var(--color-primary)] after:absolute after:inset-0 after:rounded-2xl after:content-[''] focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-[var(--color-gold-dark)] disabled:cursor-not-allowed md:mt-6 md:bg-[var(--color-primary)] md:px-5 md:text-white md:group-hover:bg-[var(--color-primary-hover)]">
         <span>{buttonLabel}</span>
-        <FaArrowRight size={12} className="shrink-0" aria-hidden="true" />
+        <HiArrowRight size={12} className="hidden shrink-0 md:block" aria-hidden="true" />
       </button>
     </div>
   );
@@ -65,6 +73,7 @@ export default function DonatePage() {
   const ui = useTranslations("donationUi");
   const mobile = useTranslations("mobileDonation");
   const nav = useTranslations("nav");
+  const photoAlt = useTranslations("refreshMedia");
   const locale = useLocale();
   const searchParams = useSearchParams();
 
@@ -247,7 +256,7 @@ export default function DonatePage() {
     },
     card: {
       name: mobile("card"),
-      icon: <FaCreditCard size={18} style={{ color: "#183d35" }} aria-hidden="true" />,
+      icon: <HiOutlineCreditCard size={18} className="text-[var(--color-primary)]" aria-hidden="true" />,
       payLabel: t("card"),
       loading: stripeLoading,
       handler: handleStripe,
@@ -259,10 +268,10 @@ export default function DonatePage() {
     <>
       <Breadcrumb items={[{ label: nav("donate") }]} />
 
-      <PageIntro eyebrow={nav("donate")} title={t("title")} description={t("intro")} />
+      <PageIntro compact eyebrow={nav("donate")} title={t("title")} description={t("intro")} />
 
-      <section className="section-py">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="pb-14 pt-6 md:pb-20 md:pt-14">
+        <div className="site-container max-w-[60rem]">
           <FadeIn>
             <AnimatePresence>
               {failedStatus && (
@@ -271,7 +280,7 @@ export default function DonatePage() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0 }}
                   transition={{ duration: 0.25, ease: STRONG_OUT }}
-                  className="mb-8 p-4 bg-red-50 border border-red-200 rounded-xl text-red-700 text-center"
+                  role="alert" className="mb-8 rounded-2xl border border-red-200 bg-red-50 p-4 text-center text-red-800"
                 >
                   {t("paymentFailed")}
                 </motion.div>
@@ -292,16 +301,16 @@ export default function DonatePage() {
                       type="button"
                       onClick={cancelStripe}
                       data-press
-                      className="link-animated flex items-center gap-2 text-sm text-[var(--color-gray)] hover:text-[var(--color-gold-text)]"
+                      className="flex min-h-11 items-center gap-2 rounded-full pr-3 text-sm font-semibold text-[var(--color-primary)]"
                     >
-                      <FaArrowLeft size={12} aria-hidden="true" />
+                      <HiArrowLeft size={12} aria-hidden="true" />
                       {t("backToOptions")}
                     </button>
                     <span className="text-sm font-semibold text-[var(--color-dark)] tabular-nums">
                       {effectiveAmount} kr{amountSuffix}
                     </span>
                   </div>
-                  <div className="bg-white rounded-2xl border-2 border-gray-100 overflow-hidden -mx-4 sm:mx-0">
+                  <div className="-mx-4 overflow-hidden border-y border-[var(--color-border)] bg-white sm:mx-0 sm:rounded-3xl sm:border">
                     {/* -mx-4 on mobile lets Stripe Checkout iframe go edge-to-edge
                        on narrow screens where its internal layout already has
                        padding. Saves ~32px of cramped content. */}
@@ -330,21 +339,21 @@ export default function DonatePage() {
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
                 >
-                  <div className="text-center mb-8">
-                    <h2 className="text-2xl md:text-3xl font-[family-name:var(--font-heading)] font-semibold text-[var(--color-dark)] mb-2">
+                  <div className="mb-6 md:mb-8 md:text-center">
+                    <h2 className="mb-2 text-[clamp(1.75rem,3.2vw,2.5rem)] leading-tight text-[var(--color-primary)]">
                       {t("chooseMethodTitle")}
                     </h2>
-                    <p className="text-[var(--color-gray)] text-sm md:text-base max-w-xl mx-auto">
+                    <p className="max-w-xl text-[var(--color-gray)] md:mx-auto">
                       {t("chooseMethodIntro")}
                     </p>
                   </div>
 
-                  <StaggerChildren className="grid grid-cols-1 md:grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-4">
+                  <StaggerChildren className="grid grid-cols-1 gap-3 md:grid-cols-[repeat(auto-fit,minmax(220px,1fr))] md:gap-4">
                     {!vippsDisabled && (
                       <StaggerItem>
                         <PaymentMethodCard
                           method="vipps"
-                          brand={<VippsLogo alt={mobile("vippsLogoAlt")} />}
+                          brand={<VippsLogo alt={mobile("vippsLogoAlt")} size="card" />}
                           title="Vipps"
                           description={t("vippsDesc")}
                           buttonLabel={mobile("continueVipps")}
@@ -360,12 +369,12 @@ export default function DonatePage() {
                           brand={
                             <div>
                               <div className="flex items-center gap-3 text-[var(--color-primary)]">
-                                <FaCreditCard size={25} aria-hidden="true" />
-                                <span className="text-2xl font-[family-name:var(--font-heading)] font-semibold">{mobile("card")}</span>
+                                <HiOutlineCreditCard size={22} aria-hidden="true" />
+                                <span className="font-[family-name:var(--font-heading)] text-[1.625rem] leading-none">{mobile("card")}</span>
                               </div>
-                              <div className="flex items-center gap-4 mt-3 text-[var(--color-dark)]">
-                                <SiVisa size={36} aria-label="Visa" />
-                                <SiMastercard size={30} aria-label="Mastercard" />
+                              <div className="mt-2.5 flex items-center gap-4 text-[var(--color-dark)] md:mt-3">
+                                <SiVisa size={34} aria-label="Visa" />
+                                <SiMastercard size={28} aria-label="Mastercard" />
                               </div>
                             </div>
                           }
@@ -381,7 +390,7 @@ export default function DonatePage() {
                       <StaggerItem>
                         <PaymentMethodCard
                           method="paypal"
-                          brand={<div className="flex items-center gap-3 text-[#003087]"><FaPaypal size={30} aria-hidden="true" /><span className="text-2xl font-semibold">PayPal</span></div>}
+                          brand={<div className="flex items-center gap-3 text-[#003087]"><FaPaypal size={26} aria-hidden="true" /><span className="text-[1.625rem] font-semibold leading-none">PayPal</span></div>}
                           title="PayPal"
                           description={t("paypalDesc")}
                           buttonLabel={mobile("continuePaypal")}
@@ -391,12 +400,12 @@ export default function DonatePage() {
                       </StaggerItem>
                     )}
                   </StaggerChildren>
-                  {(vippsEnabled || stripeEnabled || paypalEnabled) && <p className="mt-4 text-sm text-center text-[var(--color-gray)]">{mobile("nextStep")}</p>}
+                  {(vippsEnabled || stripeEnabled || paypalEnabled) && <p className="mt-4 text-sm text-[var(--color-gray)] md:text-center">{mobile("nextStep")}</p>}
                   {(!vippsEnabled || !paypalEnabled) && (
-                    <div className="mt-6 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] divide-y divide-[var(--color-border)]">
+                    <div className="mt-6 divide-y divide-[var(--color-border)] rounded-2xl border border-dashed border-[var(--color-border)]">
                       {!vippsEnabled && (
                         <div className="flex flex-wrap items-center gap-x-5 gap-y-2 p-4 sm:px-5">
-                          <VippsLogo alt={mobile("vippsLogoAlt")} />
+                          <VippsLogo alt={mobile("vippsLogoAlt")} size="small" />
                           <div className="min-w-0 flex-1 basis-40"><p className="text-sm font-semibold text-[var(--color-dark)]">Vipps <span className="font-normal text-[var(--color-gray)]">&middot; {ui("unavailable")}</span></p><p className="text-sm text-[var(--color-gray)] mt-1">{ui("vippsUnavailable")}</p></div>
                         </div>
                       )}
@@ -415,11 +424,11 @@ export default function DonatePage() {
                     </div>
                   )}
 
-                  <p className="text-center text-sm text-[var(--color-gray)] mt-8">
+                  <p className="mt-8 text-sm text-[var(--color-gray)] md:text-center">
                     {ui("donationHelp")}{" "}
                     <Link
                       href="/contact-us"
-                      className="link-animated text-[var(--color-gold-text)] font-medium"
+                      className="text-link"
                     >
                       {nav("contactUs")}
                     </Link>
@@ -439,13 +448,13 @@ export default function DonatePage() {
                   exit={{ opacity: 0 }}
                   transition={{ duration: 0.3, ease: STRONG_OUT }}
                 >
-                  <div className="flex flex-wrap items-center justify-between gap-x-5 gap-y-2 rounded-2xl px-4 sm:px-5 py-3 mb-6 border border-[var(--color-border)] bg-white">
-                    <div className="flex flex-wrap items-center gap-x-4 gap-y-1 min-w-0">
-                      <span className={selectedMethod === "vipps" ? "shrink-0" : "w-11 h-11 rounded-xl bg-[var(--color-surface)] flex items-center justify-center shrink-0"}>
+                  <div className="mb-3 flex items-center justify-between gap-3 rounded-2xl border border-[var(--color-border)] bg-white py-1.5 pl-3 pr-1.5 sm:pl-5">
+                    <div className="flex min-w-0 items-center gap-3">
+                      <span className={selectedMethod === "vipps" ? "shrink-0 [&_img]:w-14 sm:[&_img]:w-20" : "flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--color-light)]"}>
                         {currentMethod!.icon}
                       </span>
-                      <span className="text-sm text-[var(--color-gray)]">
-                        {t("selectedMethod")}{" "}
+                      <span className="truncate text-sm text-[var(--color-gray)]">
+                        <span className="sr-only sm:not-sr-only">{t("selectedMethod")}{" "}</span>
                         <span className="font-semibold text-[var(--color-dark)]">{currentMethod!.name}</span>
                       </span>
                     </div>
@@ -457,19 +466,19 @@ export default function DonatePage() {
                         setSelectedMethod(null);
                       }}
                       data-press
-                      className="flex min-h-11 items-center gap-2 text-sm text-[var(--color-primary)] hover:underline underline-offset-4 shrink-0 disabled:cursor-not-allowed disabled:opacity-60"
+                      className="flex min-h-11 shrink-0 items-center gap-2 rounded-full px-3 text-sm font-semibold text-[var(--color-primary)] hover:bg-[var(--color-light)] disabled:cursor-not-allowed disabled:opacity-60"
                     >
-                      <FaArrowLeft size={11} aria-hidden="true" />
+                      <HiArrowLeft size={11} aria-hidden="true" />
                       {t("changeMethod")}
                     </button>
                   </div>
 
-                  <div className="bg-white rounded-2xl border border-[var(--color-primary)]/15 p-5 sm:p-8 mb-6">
+                  <div className="mb-4 rounded-3xl border border-[var(--color-border)] bg-white p-4 sm:p-8">
                     <div className="mb-6">
-                      <div className="text-center text-sm text-[var(--color-gray)] mb-3">
+                      <div className="mb-3 text-sm font-semibold text-[var(--color-dark)] sm:text-center">
                         {t("selectFrequency")}
                       </div>
-                      <div className="relative grid grid-cols-2 gap-0 bg-[var(--color-light)] rounded-full p-1 max-w-sm mx-auto">
+                      <div className="relative grid grid-cols-2 gap-0 rounded-full bg-[var(--color-light)] p-1 sm:mx-auto sm:max-w-sm">
                         {(["once", "monthly"] as Frequency[]).map((f) => {
                           const active = frequency === f;
                           return (
@@ -480,7 +489,7 @@ export default function DonatePage() {
                               onClick={() => setFrequency(f)}
                               aria-pressed={active}
                               data-press
-                              className={`relative z-10 py-3 rounded-full text-sm font-semibold transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-60 ${
+                              className={`relative z-10 min-h-12 rounded-full text-[0.9375rem] font-semibold transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-60 ${
                                 active
                                   ? "bg-[var(--color-primary)] text-white"
                                   : "text-[var(--color-gray)] hover:text-[var(--color-dark)]"
@@ -493,11 +502,11 @@ export default function DonatePage() {
                       </div>
                     </div>
 
-                    <h2 ref={amountHeadingRef} tabIndex={-1} className="text-2xl font-[family-name:var(--font-heading)] font-semibold mb-6 text-center">
+                    <h2 ref={amountHeadingRef} tabIndex={-1} className="mb-3 mt-6 text-[1.5rem] sm:mb-4 sm:mt-8 sm:text-[1.75rem] leading-tight text-[var(--color-primary)] focus:outline-none sm:mb-6 sm:text-center">
                       {t("selectAmount")}
                     </h2>
 
-                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
+                    <div className="mb-6 grid grid-cols-2 gap-2.5 sm:grid-cols-4 sm:gap-3">
                       {PRESET_AMOUNTS.map((preset) => {
                         const active = !useCustom && amount === preset;
                         return (
@@ -519,10 +528,10 @@ export default function DonatePage() {
                             }}
                             aria-pressed={active}
                             data-press
-                            className={`py-3 rounded-xl font-semibold text-base sm:text-lg border-2 transition-[background-color,border-color,color] duration-300 ease-out tabular-nums disabled:cursor-not-allowed disabled:opacity-60 ${
+                            className={`min-h-14 rounded-2xl border text-lg font-semibold sm:min-h-16 tabular-nums transition-[background-color,border-color,color] duration-200 ease-out disabled:cursor-not-allowed disabled:opacity-60 sm:min-h-[4.5rem] sm:text-xl ${
                               active
                                 ? "border-[var(--color-primary)] bg-[var(--color-primary)] text-white"
-                                : "border-gray-200 hover:border-[var(--color-primary)] text-[var(--color-dark)]"
+                                : "border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-dark)] hover:border-[var(--color-primary)]"
                             }`}
                           >
                             {preset} kr{amountSuffix}
@@ -552,10 +561,10 @@ export default function DonatePage() {
                           setErrorMsg("");
                         }}
                         onFocus={() => setUseCustom(true)}
-                        className={`w-full border-2 rounded-xl pl-4 pr-28 py-3 text-lg outline-none transition-colors duration-200 tabular-nums disabled:cursor-not-allowed disabled:opacity-60 ${
+                        className={`min-h-14 w-full rounded-2xl border bg-white py-3 pl-4 pr-24 text-lg tabular-nums outline-none transition-[border-color,box-shadow] duration-200 disabled:cursor-not-allowed disabled:opacity-60 focus:shadow-[0_0_0_3px_rgb(15_59_51/.12)] ${
                           useCustom
                             ? "border-[var(--color-primary)]"
-                            : "border-gray-200 focus:border-[var(--color-primary)]"
+                            : "border-[var(--color-border)] focus:border-[var(--color-primary)]"
                         }`}
                       />
                       <span className="absolute right-4 top-1/2 -translate-y-1/2 text-[var(--color-gray)] font-medium pointer-events-none select-none">
@@ -574,7 +583,7 @@ export default function DonatePage() {
                             animate={{ opacity: 1, y: 0 }}
                             exit={{ opacity: 0 }}
                             transition={{ duration: 0.18, ease: STRONG_OUT }}
-                            className="text-red-700 text-sm text-center"
+                            className="text-sm text-red-700 sm:text-center"
                           >
                             {displayedError}
                           </motion.p>
@@ -583,26 +592,33 @@ export default function DonatePage() {
                     </div>
                   </div>
 
-                  <button
-                    type="button"
-                    onClick={currentMethod!.handler}
-                    disabled={anyLoading || amountInvalid}
-                    data-press
-                    className="w-full py-4 bg-[var(--color-primary)] text-white rounded-xl font-semibold text-base flex items-center justify-center gap-2 transition-colors hover:bg-[var(--color-dark)] disabled:cursor-not-allowed disabled:opacity-60"
-                  >
-                    {currentMethod!.loading ? (
-                      <Spinner size={20} />
-                    ) : (
-                      currentMethod!.payLabel
-                    )}
-                  </button>
+                  {/* On phones the pay action stays pinned above the home bar while
+                      the amount is chosen; on wider screens it sits in flow. */}
+                  <div className="sticky bottom-0 z-10 -mx-4 border-t border-[var(--color-border)] bg-[var(--color-surface)]/90 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur-md sm:static sm:mx-0 sm:border-0 sm:bg-transparent sm:p-0 sm:backdrop-blur-none">
+                    <button
+                      type="button"
+                      onClick={currentMethod!.handler}
+                      disabled={anyLoading || amountInvalid}
+                      data-press
+                      className="action-button flex min-h-14 w-full items-center justify-between gap-3 rounded-full bg-[var(--color-primary)] px-6 text-base font-semibold text-white shadow-[0_16px_32px_-18px_rgb(11_38_33/.7)] hover:bg-[var(--color-primary-hover)] disabled:cursor-not-allowed disabled:opacity-60"
+                    >
+                      {currentMethod!.loading ? (
+                        <span className="flex w-full justify-center"><Spinner size={20} /></span>
+                      ) : (
+                        <>
+                          <span>{currentMethod!.payLabel}</span>
+                          {!amountInvalid && <span className="tabular-nums text-white/80">{effectiveAmount} kr{amountSuffix}</span>}
+                        </>
+                      )}
+                    </button>
+                  </div>
 
-                  <p className="text-center text-sm text-[var(--color-gray)] mt-6">
-                    {selectedMethod === "vipps" && frequency === "monthly" ? <>{t("agreementNotice")}{" "}<Link href="/donation-agreement" className="link-animated text-[var(--color-gold-text)] font-medium">{t("agreementLink")}</Link>.</> : <>
+                  <p className="mt-4 text-sm leading-relaxed text-[var(--color-gray)] sm:mt-6 sm:text-center">
+                    {selectedMethod === "vipps" && frequency === "monthly" ? <>{t("agreementNotice")}{" "}<Link href="/donation-agreement" className="text-link">{t("agreementLink")}</Link>.</> : <>
                     {ui("donationHelp")}{" "}
                     <Link
                       href="/contact-us"
-                      className="link-animated text-[var(--color-gold-text)] font-medium"
+                      className="text-link"
                     >
                       {nav("contactUs")}
                     </Link>
@@ -619,40 +635,41 @@ export default function DonatePage() {
       {/* Where the money goes — content depth + transparency.
           Doubles as topical content for "doner islam norge" / "muslimsk
           veldedighet norge" queries that the form-only page couldn't cover. */}
-      <section className="section-py-sm bg-[var(--color-light)]">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <FadeIn>
-            <h2 className="text-3xl md:text-4xl font-[family-name:var(--font-heading)] font-semibold text-[var(--color-dark)] mb-4 text-center">
+      <section className="section-py bg-[var(--color-light)]">
+        <div className="site-container">
+          <div className="grid gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] md:items-end md:gap-12">
+            <h2 className="text-[clamp(2rem,3.6vw,2.75rem)] leading-[1.1] text-[var(--color-primary)]">
               {t("whyTitle")}
             </h2>
-            <p className="text-[var(--color-gray)] leading-relaxed text-center max-w-3xl mx-auto mb-12">
+            <p className="max-w-2xl leading-relaxed text-[var(--color-gray)]">
               {t("whyIntro")}
             </p>
-          </FadeIn>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-10">
-            {(["whyUse1", "whyUse2", "whyUse3"] as const).map((key, i) => (
-              <FadeIn key={key} delay={i * 0.07}>
-                <div className="motion-card bg-white border border-gray-100 rounded-2xl p-6 h-full">
-                  <h3 className="text-lg font-[family-name:var(--font-heading)] font-semibold mb-3 text-[var(--color-dark)]">
-                    {t(`${key}Title` as "whyUse1Title")}
-                  </h3>
-                  <p className="text-[var(--color-gray)] text-sm leading-relaxed">
-                    {t(`${key}Text` as "whyUse1Text")}
-                  </p>
-                </div>
-              </FadeIn>
-            ))}
           </div>
-          <FadeIn>
-            <div className="motion-card bg-white border border-[var(--color-primary)]/30 rounded-2xl p-6 sm:p-8 max-w-3xl mx-auto">
-              <h3 className="text-lg font-[family-name:var(--font-heading)] font-semibold mb-3 text-[var(--color-dark)]">
-                {t("transparencyTitle")}
-              </h3>
-              <p className="text-[var(--color-gray)] leading-relaxed text-sm">
-                {t("transparencyText")}
-              </p>
-            </div>
-          </FadeIn>
+          <ul className="mt-10 grid grid-cols-1 border-t border-[var(--color-primary)]/15 md:grid-cols-3 md:gap-8 md:border-t-0">
+            {(["whyUse1", "whyUse2", "whyUse3"] as const).map((key, index) => (
+              <li key={key} className="grid grid-cols-[6.5rem_minmax(0,1fr)] gap-4 border-b border-[var(--color-primary)]/15 py-6 sm:grid-cols-[9rem_minmax(0,1fr)] sm:gap-6 md:block md:border-b-0 md:border-t-0 md:py-0">
+                <figure className="relative aspect-[4/5] overflow-hidden rounded-2xl md:mb-5 md:aspect-[4/3]">
+                  <Image src={dawahMedia.donationUses[index].src} alt={photoAlt(dawahMedia.donationUses[index].altKey)} fill sizes="(max-width: 767px) 9rem, 33vw" className="object-cover" style={{ objectPosition: dawahMedia.donationUses[index].objectPosition }} />
+                </figure>
+                <div>
+                <h3 className="mb-2 text-[1.375rem] leading-snug text-[var(--color-primary)]">
+                  {t(`${key}Title` as "whyUse1Title")}
+                </h3>
+                <p className="leading-relaxed text-[var(--color-gray)]">
+                  {t(`${key}Text` as "whyUse1Text")}
+                </p>
+                </div>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-8 rounded-3xl bg-white p-6 sm:p-8 md:mt-12 md:grid md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:gap-12">
+            <h3 className="mb-3 text-[1.375rem] leading-snug text-[var(--color-primary)] md:mb-0">
+              {t("transparencyTitle")}
+            </h3>
+            <p className="leading-relaxed text-[var(--color-gray)]">
+              {t("transparencyText")}
+            </p>
+          </div>
         </div>
       </section>
     </>

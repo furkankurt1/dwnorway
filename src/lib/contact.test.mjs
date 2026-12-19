@@ -115,3 +115,13 @@ test("honeypot never calls CAPTCHA or email delivery", async () => {
   const { handle, sent } = setup({ verifyTurnstile: async () => { throw new Error("Must not verify"); } });
   const response = await handle(request({ website: "spam.example" })); assert.equal(response.status, 200); assert.equal(sent.length, 0);
 });
+
+test("rejects an email whose local part is not ASCII (mail providers refuse it)", async () => {
+  const { handle, sent } = setup(); const response = await handle(request({ ...valid, email: "aaşb@example.com" }));
+  assert.equal(response.status, 400); assert.deepEqual(await response.json(), { error: "invalid_email", field: "email" }); assert.equal(sent.length, 0);
+});
+
+test("converts an internationalised domain to punycode for reply-to", async () => {
+  const { handle, sent } = setup(); const response = await handle(request({ ...valid, email: "ola@blåbær.no" }));
+  assert.equal(response.status, 200); assert.equal(sent[0].mail.replyTo, `ola@${new URL("http://blåbær.no").hostname}`); assert.match(sent[0].mail.replyTo, /^ola@xn--[a-z0-9-]+\.no$/);
+});

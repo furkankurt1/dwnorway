@@ -40,7 +40,7 @@ export async function POST(request: Request) {
       const flow = messages.refreshFlows.contact;
       return { subject: contact.formTitle, name: contact.name, email: contact.email, country: contact.country, phone: contact.phoneLabel, message: contact.message, language: flow.language, address: flow.deliveryAddress, city: flow.city, topic: flow.topic, topics: flow.topics };
     },
-    log: (code) => console.error(code),
+    log: (code, detail) => console.error(detail ? `${code}: ${detail}` : code),
   });
   return handler(request);
 }

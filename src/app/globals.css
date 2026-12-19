@@ -1,41 +1,40 @@
 @import "tailwindcss";
 
 @theme {
-  /* Brand palette */
-  --color-gold: #d5ac64;
-  --color-gold-dark: #876020;
-  --color-gold-text: #765016;
-  --color-dark: #1a2421;
-  --color-gray: #52605a;
-  --color-light: #f1f3ec;
-  --color-primary: #183d35;
-  --color-primary-hover: #102f28;
-  --color-surface: #faf8f3;
-  --color-muted: #52605a;
-  --color-border: #dbe1d8;
+  /* Brand palette: north light + spruce, with a brass accent.
+     Legacy token names are kept so every page picks up the new palette. */
+  --color-gold: #c99a48;          /* brass, decorative / on dark */
+  --color-gold-dark: #9a7128;
+  --color-gold-text: #80591a;     /* brass for text on light (AA) */
+  --color-dark: #13221f;          /* ink */
+  --color-gray: #4d5c57;
+  --color-muted: #4d5c57;
+  --color-light: #e7eeea;         /* fjord mist sections */
+  --color-primary: #0f3b33;       /* spruce */
+  --color-primary-hover: #0b2621;
+  --color-surface: #f6f7f4;       /* snow */
+  --color-border: #d6dfda;
 
-  /* Secondary accent — deeper navy used in hero overlays + select sections */
-  --color-deep: #16362f;
-  --color-deep-soft: #234b41;
+  --color-deep: #0b2621;          /* night: dark bands */
+  --color-deep-soft: #17443a;
 
-  /* Type */
-  --font-heading: "Poppins", sans-serif;
-  --font-body: "Source Sans 3", sans-serif;
+  /* Type: Newsreader for headings, Hanken Grotesk for reading + UI */
+  --font-heading: var(--font-serif-src), Georgia, serif;
+  --font-display: var(--font-serif-src), Georgia, serif;
+  --font-body: var(--font-sans-src), system-ui, sans-serif;
+  --font-arabic: var(--font-arabic-src), "Amiri", "Noto Naskh Arabic", serif;
 
-  /* Easings — Emil Kowalski recommended curves (built-in easings lack punch) */
   --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out-strong: cubic-bezier(0.77, 0, 0.175, 1);
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
 
-  /* Radii */
   --radius-sm: 0.5rem;
-  --radius-md: 1rem;
+  --radius-md: 0.875rem;
 
-  /* Section padding scale — replaces ad-hoc py-24 everywhere */
-  --section-py-hero: 5rem;
-  --section-py-primary: 4.5rem;
-  --section-py-secondary: 3.5rem;
-  --section-py-tight: 2.5rem;    /* 40px */
+  --section-py-hero: 6rem;
+  --section-py-primary: 5.5rem;
+  --section-py-secondary: 4rem;
+  --section-py-tight: 2.5rem;
 }
 
 html {
@@ -138,15 +137,21 @@ textarea {
   }
 }
 
+/* Element defaults live in the base layer so utility classes can override them. */
+@layer base {
 body {
   font-family: var(--font-body);
   color: var(--color-dark);
   background: var(--color-surface);
+  font-size: 1.0625rem;
+  line-height: 1.6;
 }
 
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-heading);
-  font-weight: 600;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  font-optical-sizing: auto;
   /*
    * Long Norwegian compound words (e.g. "Personvernerklæring") have no
    * spaces, so text-wrap: balance can't break them and they clip at the
@@ -155,6 +160,9 @@ h1, h2, h3, h4, h5, h6 {
    * so normal headings are untouched.
    */
   overflow-wrap: anywhere;
+}
+
+h1 { letter-spacing: -0.025em; }
 }
 
 /*
@@ -278,26 +286,61 @@ select {
 
 /* Mobile section padding: reduce by ~25% so content breathes on small screens */
 @media (max-width: 768px) {
-  .section-py-hero { padding-top: 3rem; padding-bottom: 3rem; }
-  .section-py { padding-top: 3rem; padding-bottom: 3rem; }
+  .section-py-hero { padding-top: 3.5rem; padding-bottom: 3.5rem; }
+  .section-py { padding-top: 3.5rem; padding-bottom: 3.5rem; }
   .section-py-sm { padding-top: 3rem; padding-bottom: 3rem; }
 }
 
-.site-container { width: min(100% - 3rem, 1248px); margin-inline: auto; }
-.eyebrow { color: var(--color-gold-text); font-size: .75rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
-.page-intro { background: var(--color-surface); border-bottom: 1px solid var(--color-border); padding-block: clamp(2.5rem, 5vw, 4.5rem); }
+.site-container { width: min(100% - 3rem, 1240px); margin-inline: auto; }
+/* Small label above a heading: sentence case, brass, no tracking. */
+.eyebrow { display: inline-flex; align-items: center; gap: .6rem; color: var(--color-gold-text); font-family: var(--font-body); font-size: .875rem; font-weight: 600; letter-spacing: 0; text-transform: none; }
+.eyebrow::before { content: ""; width: 1.5rem; height: 1px; background: currentColor; opacity: .7; flex-shrink: 0; }
+.text-center .eyebrow, .eyebrow.mx-auto { justify-content: center; }
+.page-intro { position: relative; background: var(--color-surface); border-bottom: 1px solid var(--color-border); padding-block: clamp(2.75rem, 6vw, 5.5rem) clamp(2.5rem, 5vw, 4.5rem); }
+.page-intro h1 { color: var(--color-primary); }
 .intro-description { color: var(--color-gray); }
-.page-intro-dark { background: var(--color-primary); color: white; }
-.page-intro-dark .eyebrow { color: #e4c794; }
-.page-intro-dark .intro-description { color: #e0e9e3; }
-.display-heading { font-family: var(--font-display), Georgia, serif; font-weight: 500; letter-spacing: -.045em; }
-.text-link { display: inline-flex; max-width: 100%; overflow-wrap: anywhere; align-items: center; gap: .5rem; color: var(--color-primary); font-weight: 600; text-underline-offset: .25em; }
-.text-link:hover { text-decoration: underline; }
-.quiet-panel { background: white; border: 1px solid var(--color-border); border-radius: .75rem; }
-.nav-link { display: flex; align-items: center; gap: .35rem; min-height: 44px; padding: .5rem .7rem; border-radius: .4rem; color: var(--color-gray); font-weight: 600; font-size: .9375rem; }
-.nav-link:hover, .nav-link[aria-current="page"], .nav-link[data-active="true"] { background: var(--color-light); color: var(--color-primary); }
-.footer-link { display: inline-flex; max-width: 100%; overflow-wrap: anywhere; min-height: 44px; align-items: center; color: #e0e9e3; text-underline-offset: 4px; }
+.page-intro-dark { background: var(--color-deep); color: white; border-bottom: 0; }
+.page-intro-dark h1 { color: white; }
+.page-intro-dark .eyebrow { color: var(--color-gold); }
+.page-intro-dark .intro-description { color: rgb(255 255 255 / .78); }
+.display-heading { font-family: var(--font-display); font-weight: 400; letter-spacing: -.03em; }
+.text-link { display: inline-flex; max-width: 100%; overflow-wrap: anywhere; align-items: center; gap: .5rem; color: var(--color-primary); font-weight: 600; text-decoration: underline; text-decoration-color: rgb(15 59 51 / .25); text-decoration-thickness: 1.5px; text-underline-offset: .3em; transition: text-decoration-color 200ms ease-out; }
+.text-link:hover { text-decoration-color: currentColor; }
+.quiet-panel { background: white; border: 1px solid var(--color-border); border-radius: var(--radius-md); }
+.nav-link { display: flex; align-items: center; gap: .3rem; min-height: 44px; padding: .5rem .75rem; border-radius: 999px; color: var(--color-dark); font-weight: 500; font-size: .9375rem; white-space: nowrap; transition: background-color 160ms ease-out, color 160ms ease-out; }
+.nav-link:hover { background: var(--color-light); color: var(--color-primary); }
+.nav-link[aria-current="page"], .nav-link[data-active="true"] { color: var(--color-primary); background: var(--color-light); font-weight: 600; }
+.footer-link { display: inline-flex; max-width: 100%; overflow-wrap: anywhere; min-height: 40px; align-items: center; color: rgb(255 255 255 / .74); text-underline-offset: 4px; transition: color 160ms ease-out; }
 .footer-link:hover { color: white; text-decoration: underline; }
+
+/*
+ * Geometric lattice: an eight-point star (two overlapping squares) tiled
+ * with connecting lines. Used only on dark "night" bands so it stays the
+ * one signature element of the site.
+ */
+.lattice { position: relative; isolation: isolate; }
+.lattice::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96' fill='none' stroke='%23ffffff' stroke-width='1'%3E%3Cpath d='M28 28h40v40H28z'/%3E%3Cpath d='M48 19.7 76.3 48 48 76.3 19.7 48z'/%3E%3Cpath d='M48 0v19.7M48 76.3V96M0 48h19.7M76.3 48H96M0 0l28 28M96 0 68 28M0 96l28-28M96 96 68 68'/%3E%3C/svg%3E");
+  background-size: 96px 96px;
+  background-position: center top;
+  opacity: .07;
+  -webkit-mask-image: linear-gradient(105deg, transparent 0%, black 55%, black 100%);
+  mask-image: linear-gradient(105deg, transparent 0%, black 55%, black 100%);
+}
+.lattice-soft::before { opacity: .045; -webkit-mask-image: none; mask-image: none; }
+
+/* Dark band: night background with the lattice. */
+.band-night { background: var(--color-deep); color: white; }
+.band-night .eyebrow { color: var(--color-gold); }
+
+/* FAQ disclosure rows used across content pages. */
+details > summary { list-style: none; }
+details > summary::-webkit-details-marker { display: none; }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .media-hover { transition: transform 220ms var(--ease-out-strong); }
   .group:hover .media-hover { transform: scale(1.015); }
@@ -360,7 +403,7 @@ select {
   z-index: -1;
   border-radius: inherit;
   pointer-events: none;
-  box-shadow: 0 10px 24px -12px rgb(24 61 53 / .18), inset 0 0 0 1px rgb(24 61 53 / .12);
+  box-shadow: 0 18px 40px -24px rgb(11 38 33 / .35), inset 0 0 0 1px rgb(15 59 51 / .18);
   opacity: 0;
 }
 .motion-card[data-card-tone="gold"]::before {
@@ -395,7 +438,7 @@ select {
   z-index: -1;
   border-radius: inherit;
   pointer-events: none;
-  box-shadow: 0 6px 14px -8px rgb(24 61 53 / .2);
+  box-shadow: 0 6px 14px -8px rgb(15 59 51 / .2);
   opacity: 0;
 }
 .action-button:disabled {
@@ -459,14 +502,106 @@ select {
 
 /* Plain FAQ rows get one quiet surface; card FAQs use their outer frame. */
 :where(details:not(.motion-card)) > summary:focus-visible {
-  background-color: rgb(24 61 53 / .03);
+  background-color: rgb(15 59 51 / .03);
 }
 @media (hover: hover) and (pointer: fine) {
   :where(details:not(.motion-card)) > summary:hover {
-    background-color: rgb(24 61 53 / .03);
+    background-color: rgb(15 59 51 / .03);
   }
 }
 .motion-card summary:hover,
 .motion-card summary:focus-visible {
   background-color: transparent;
 }
+
+/* Hero slideshow sits on the night band. */
+.band-night [data-hero-slideshow] figcaption { color: rgb(255 255 255 / .62); }
+.band-night .hero-photo-frame { border-radius: 1.25rem; background: var(--color-deep-soft); box-shadow: 0 40px 80px -40px rgb(0 0 0 / .6); }
+
+/* Typewriter caret for the home headline: thin brass bar, steady blink. */
+.typewriter-caret {
+  display: inline-block;
+  width: 0.06em;
+  height: 0.9em;
+  margin-left: 0.06em;
+  vertical-align: -0.08em;
+  background: var(--color-gold);
+  animation: caret-blink 1s steps(1) infinite;
+}
+@keyframes caret-blink { 50% { opacity: 0; } }
+
+/*
+ * Home hero on phones: the photograph fills the section behind the text,
+ * darkened towards the bottom where the copy sits. Unlayered rules here
+ * intentionally override the slideshow's utility classes below md.
+ */
+@media (max-width: 767px) {
+  .hero-home .hero-media { position: absolute; inset: 0; z-index: -2; }
+  .hero-home .hero-media [data-hero-slideshow] { height: 100%; }
+  .hero-home .hero-media .hero-photo-frame { aspect-ratio: auto; height: 100%; border-radius: 0; box-shadow: none; }
+  .hero-home .hero-media figcaption { display: none; }
+  .hero-home::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+    background: linear-gradient(to top, var(--color-deep) 0%, var(--color-deep) 48%, rgb(11 38 33 / .72) 66%, rgb(11 38 33 / .2) 100%);
+  }
+  .hero-home .hero-media ~ * { position: relative; }
+}
+
+/* Scroll reveal (see ScrollReveal.tsx): rise and fade in; photographs settle from a slight zoom. */
+[data-reveal] {
+  transition: opacity 700ms cubic-bezier(0.22, 0.61, 0.36, 1), transform 850ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+[data-reveal="pending"] { opacity: 0; transform: translate3d(0, 32px, 0); }
+[data-reveal="in"] { opacity: 1; transform: none; }
+[data-reveal] img { transition: transform 1200ms cubic-bezier(0.16, 1, 0.3, 1); }
+[data-reveal="pending"] img { transform: scale(1.08); }
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] { opacity: 1 !important; transform: none !important; transition: none !important; }
+  [data-reveal] img { transform: none !important; }
+}
+
+/* Hero slideshow: each photograph drifts in slowly while it is on screen. */
+@keyframes hero-zoom { from { transform: scale(1); } to { transform: scale(1.08); } }
+.hero-zoom { animation: hero-zoom 9s cubic-bezier(0.33, 0, 0.67, 1) forwards; will-change: transform; }
+@media (prefers-reduced-motion: reduce) { .hero-zoom { animation: none; } }
+
+/* Task pages (donate): the intro steps aside so the form starts high on phones. */
+.page-intro-compact { padding-block: 1.25rem 1.75rem; }
+@media (min-width: 768px) { .page-intro-compact { padding-block: 3rem 3rem; } }
+
+/*
+ * First-visit welcome (WelcomeSheet.tsx). Phones: sheet slides up from the
+ * bottom. Larger screens: a centred card that rises and fades in.
+ */
+.welcome-dialog { background-color: rgb(11 38 33 / 0); transition: background-color 320ms ease; }
+.welcome-dialog[data-open="true"] { background-color: rgb(11 38 33 / .55); }
+.welcome-sheet { transform: translateY(100%); transition: transform 460ms cubic-bezier(0.32, 0.72, 0, 1); }
+.welcome-dialog[data-open="true"] .welcome-sheet { transform: none; }
+@media (min-width: 640px) {
+  .welcome-sheet { opacity: 0; transform: translateY(18px) scale(.97); transition: transform 360ms cubic-bezier(0.16, 1, 0.3, 1), opacity 260ms ease; }
+  .welcome-dialog[data-open="true"] .welcome-sheet { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .welcome-dialog, .welcome-sheet { transition: none; }
+}
+
+/* Welcome dialog: words arrive one after another once the dialog is open. */
+.welcome-word { display: inline-block; opacity: 0; transform: translateY(0.35em); filter: blur(6px); }
+.welcome-fade { opacity: 0; transform: translateY(12px); filter: blur(6px); }
+.welcome-dialog[data-open="true"] .welcome-word,
+.welcome-dialog[data-open="true"] .welcome-fade {
+  animation: welcome-word-in 700ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation-delay: var(--d, 0ms);
+}
+@keyframes welcome-word-in { to { opacity: 1; transform: none; filter: blur(0); } }
+@media (prefers-reduced-motion: reduce) {
+  .welcome-word, .welcome-fade { opacity: 1; transform: none; filter: none; }
+  .welcome-dialog[data-open="true"] :is(.welcome-word, .welcome-fade) { animation: none; }
+}
+
+/* The welcome card receives focus on open only as a starting point; no ring on the card itself. */
+.welcome-sheet:focus, .welcome-sheet:focus-visible { outline: none; }

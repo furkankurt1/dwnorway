@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { FaCheckCircle, FaTimesCircle, FaHeart } from "react-icons/fa";
+import { HiCheck, HiX } from "react-icons/hi";
 import Spinner from "@/components/Spinner";
 import { ButtonLink } from "@/components/ui/Button";
 type Status = "loading" | "success" | "failed";
@@ -55,11 +55,11 @@ export default function DonateCompleteClient() {
       <section className="min-h-[80vh] flex items-center justify-center px-4 py-24">
         <div className="max-w-lg w-full text-center">
           <div
-            className="w-24 h-24 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-8"
+            className="mx-auto mb-8 flex h-16 w-16 items-center justify-center rounded-full bg-red-700 text-white"
           >
-            <FaTimesCircle size={48} className="text-red-500" aria-hidden="true" />
+            <HiX size={30} aria-hidden="true" />
           </div>
-          <h1 className="text-3xl md:text-4xl font-[family-name:var(--font-heading)] font-bold mb-4 text-[var(--color-dark)] tracking-tight">
+          <h1 className="text-3xl md:text-4xl font-[family-name:var(--font-heading)] font-medium mb-4 text-[var(--color-dark)] tracking-tight">
             {t("completeFailedTitle")}
           </h1>
           <p className="text-[var(--color-gray)] text-base md:text-lg mb-10 leading-relaxed">
@@ -77,20 +77,20 @@ export default function DonateCompleteClient() {
     <section className="min-h-[80vh] flex items-center justify-center px-4 py-24">
       <div className="max-w-lg w-full text-center">
         <div
-          className="w-24 h-24 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-8"
+          className="mx-auto mb-8 flex h-16 w-16 items-center justify-center rounded-full bg-[var(--color-primary)] text-white"
         >
-          <FaCheckCircle size={48} className="text-green-500" aria-hidden="true" />
+          <HiCheck size={30} aria-hidden="true" />
         </div>
 
         <h1
-          className="text-3xl md:text-4xl font-[family-name:var(--font-heading)] font-bold mb-4 text-[var(--color-dark)] tracking-tight"
+          className="text-3xl md:text-4xl font-[family-name:var(--font-heading)] font-medium mb-4 text-[var(--color-dark)] tracking-tight"
         >
           {t("successTitle")}
         </h1>
 
         {amount !== null && (
           <p
-            className="text-2xl font-[family-name:var(--font-heading)] font-semibold text-[var(--color-gold-text)] mb-4 tabular-nums"
+            className="text-2xl font-[family-name:var(--font-heading)] font-medium text-[var(--color-gold-text)] mb-4 tabular-nums"
           >
             {amount} kr
           </p>
@@ -114,7 +114,6 @@ export default function DonateCompleteClient() {
           className="flex flex-col sm:flex-row gap-3 justify-center"
         >
           <ButtonLink href="/donate" variant="primary">
-            <FaHeart size={14} aria-hidden="true" />
             {t("successBack")}
           </ButtonLink>
           <ButtonLink href="/" variant="secondary">

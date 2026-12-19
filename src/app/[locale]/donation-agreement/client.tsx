@@ -141,7 +141,7 @@ export default function DonationAgreementPage() {
       <section className="py-16 md:py-24">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <FadeIn>
-            <h1 className="text-4xl md:text-5xl font-[family-name:var(--font-heading)] font-bold mb-3">
+            <h1 className="text-4xl md:text-5xl font-[family-name:var(--font-heading)] font-medium mb-3">
               {t("title")}
             </h1>
             <p className="text-sm text-[var(--color-gray)] mb-8">
@@ -155,7 +155,7 @@ export default function DonationAgreementPage() {
           {sections.map((section) => (
             <FadeIn key={section.key} delay={0.1}>
               <section className="mb-10">
-                <h2 className="text-2xl font-[family-name:var(--font-heading)] font-semibold mb-3 text-[var(--color-dark)]">
+                <h2 className="text-2xl font-[family-name:var(--font-heading)] font-medium mb-3 text-[var(--color-dark)]">
                   {t(section.titleKey)}
                 </h2>
 

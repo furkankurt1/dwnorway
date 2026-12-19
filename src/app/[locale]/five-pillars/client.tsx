@@ -8,18 +8,17 @@ import Breadcrumb from "@/components/Breadcrumb";
 import ArticleMeta from "@/components/ArticleMeta";
 import { CONTENT_LAST_UPDATED } from "@/config/content-dates";
 import PageIntro from "@/components/ui/PageIntro";
-import { FaHandsHelping, FaPrayingHands, FaMoon, FaKaaba, FaStar } from "react-icons/fa";
 
 export default function FivePillarsPage() {
   const t = useTranslations("fivePillars");
   const nav = useTranslations("nav");
 
   const pillars = [
-    { icon: FaStar, title: t("shahadaTitle"), text: t("shahadaText") },
-    { icon: FaPrayingHands, title: t("salahTitle"), text: t("salahText") },
-    { icon: FaHandsHelping, title: t("zakatTitle"), text: t("zakatText") },
-    { icon: FaMoon, title: t("sawmTitle"), text: t("sawmText") },
-    { icon: FaKaaba, title: t("hajjTitle"), text: t("hajjText") },
+    { title: t("shahadaTitle"), text: t("shahadaText") },
+    { title: t("salahTitle"), text: t("salahText") },
+    { title: t("zakatTitle"), text: t("zakatText") },
+    { title: t("sawmTitle"), text: t("sawmText") },
+    { title: t("hajjTitle"), text: t("hajjText") },
   ];
 
   const faqs = [
@@ -56,32 +55,25 @@ export default function FivePillarsPage() {
 
       {/* Pillars */}
       <section className="section-py">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-          {pillars.map((p) => {
-            const Icon = p.icon;
+        <div className="site-container"><ol className="max-w-4xl divide-y divide-[var(--color-border)] border-y border-[var(--color-border)]">
+          {pillars.map((p, index) => {
             return (
-              <FadeIn key={p.title}>
-                <article className="motion-card bg-white border border-gray-100 rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row gap-5">
-                  <div className="motion-card-icon shrink-0 w-12 h-12 rounded-full bg-[var(--color-gold)]/10 flex items-center justify-center">
-                    <Icon
-                      className="text-[var(--color-gold-text)]"
-                      size={22}
-                      aria-hidden="true"
-                    />
-                  </div>
+              <FadeIn key={p.title.replace(/^\d+\.\s*/, "")}>
+                <li className="grid grid-cols-[3rem_minmax(0,1fr)] gap-4 py-8 sm:grid-cols-[5rem_minmax(0,1fr)] sm:gap-6 sm:py-10">
+                  <span aria-hidden="true" className="font-[family-name:var(--font-heading)] text-[2.75rem] leading-none text-[var(--color-gold)] tabular-nums sm:text-[3.5rem]">{index + 1}</span>
                   <div>
-                    <h2 className="text-xl md:text-2xl font-[family-name:var(--font-heading)] font-semibold text-[var(--color-dark)] mb-2">
-                      {p.title}
+                    <h2 className="mb-3 text-[1.75rem] leading-tight text-[var(--color-primary)] sm:text-[2rem]">
+                      {p.title.replace(/^\d+\.\s*/, "")}
                     </h2>
-                    <p className="text-[var(--color-gray)] leading-relaxed">
+                    <p className="max-w-2xl text-[1.0625rem] leading-relaxed text-[var(--color-gray)]">
                       {p.text}
                     </p>
                   </div>
-                </article>
+                </li>
               </FadeIn>
             );
           })}
-        </div>
+        </ol></div>
       </section>
 
       {/* FAQ */}
@@ -95,7 +87,7 @@ export default function FivePillarsPage() {
                 open={i === 0}
                 className="motion-card bg-white rounded-2xl p-5 sm:p-6 border border-[var(--color-primary)]/10 group"
               >
-                <summary className="flex items-center justify-between gap-4 cursor-pointer list-none font-[family-name:var(--font-heading)] font-semibold text-[var(--color-dark)]">
+                <summary className="flex items-center justify-between gap-4 cursor-pointer list-none font-[family-name:var(--font-heading)] font-medium text-[var(--color-dark)]">
                   {f.q}
                   <span
                     className="text-[var(--color-gold-text)] text-xl leading-none shrink-0 group-open:rotate-45"
@@ -122,7 +114,7 @@ export default function FivePillarsPage() {
             </p>
             <Link
               href="/new-muslims"
-              className="inline-block px-8 py-3 bg-[var(--color-primary)] text-white font-semibold rounded-xl hover:bg-[var(--color-dark)] transition-colors duration-200"
+              className="inline-block px-8 py-3 bg-[var(--color-primary)] text-white font-semibold rounded-full hover:bg-[var(--color-dark)] transition-colors duration-200"
             >
               {t("ctaBtn")}
             </Link>
@@ -134,7 +126,7 @@ export default function FivePillarsPage() {
       <section className="section-py-sm bg-[var(--color-light)]">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <FadeIn>
-            <h2 className="text-2xl md:text-3xl font-[family-name:var(--font-heading)] font-semibold text-[var(--color-dark)] mb-8 text-center">
+            <h2 className="text-2xl md:text-3xl font-[family-name:var(--font-heading)] font-medium text-[var(--color-dark)] mb-8 text-center">
               {t("exploreTitle")}
             </h2>
           </FadeIn>
@@ -142,7 +134,7 @@ export default function FivePillarsPage() {
             {explore.map((card) => (
               <Link key={card.href} href={card.href} className="block h-full">
                 <div className="motion-card bg-white border border-gray-100 rounded-2xl p-6 h-full">
-                  <h3 className="text-lg font-[family-name:var(--font-heading)] font-semibold mb-2 text-[var(--color-dark)]">
+                  <h3 className="text-lg font-[family-name:var(--font-heading)] font-medium mb-2 text-[var(--color-dark)]">
                     {card.title}
                   </h3>
                   <p className="text-[var(--color-gray)] text-sm leading-relaxed">

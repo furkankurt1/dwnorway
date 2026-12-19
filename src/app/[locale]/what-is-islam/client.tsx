@@ -61,7 +61,7 @@ export default function WhatIsIslamPage() {
           {sections.map((s) => (
             <FadeIn key={s.title}>
               <article>
-                <h2 className="text-2xl md:text-3xl font-[family-name:var(--font-heading)] font-semibold text-[var(--color-dark)] mb-3">
+                <h2 className="text-2xl md:text-3xl font-[family-name:var(--font-heading)] font-medium text-[var(--color-dark)] mb-3">
                   {s.title}
                 </h2>
                 <p className="text-[var(--color-gray)] leading-relaxed text-lg">
@@ -93,7 +93,7 @@ export default function WhatIsIslamPage() {
                 open={i === 0}
                 className="motion-card bg-white rounded-2xl p-5 sm:p-6 border border-[var(--color-primary)]/10 group"
               >
-                <summary className="flex items-center justify-between gap-4 cursor-pointer list-none font-[family-name:var(--font-heading)] font-semibold text-[var(--color-dark)]">
+                <summary className="flex items-center justify-between gap-4 cursor-pointer list-none font-[family-name:var(--font-heading)] font-medium text-[var(--color-dark)]">
                   {f.q}
                   <span
                     className="text-[var(--color-gold-text)] text-xl leading-none shrink-0 group-open:rotate-45"
@@ -120,7 +120,7 @@ export default function WhatIsIslamPage() {
             </p>
             <Link
               href="/contact-us"
-              className="inline-block px-8 py-3 bg-[var(--color-primary)] text-white font-semibold rounded-xl hover:bg-[var(--color-dark)] transition-colors duration-200"
+              className="inline-block px-8 py-3 bg-[var(--color-primary)] text-white font-semibold rounded-full hover:bg-[var(--color-dark)] transition-colors duration-200"
             >
               {t("ctaBtn")}
             </Link>
@@ -132,7 +132,7 @@ export default function WhatIsIslamPage() {
       <section className="section-py-sm bg-[var(--color-light)]">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <FadeIn>
-            <h2 className="text-2xl md:text-3xl font-[family-name:var(--font-heading)] font-semibold text-[var(--color-dark)] mb-8 text-center">
+            <h2 className="text-2xl md:text-3xl font-[family-name:var(--font-heading)] font-medium text-[var(--color-dark)] mb-8 text-center">
               {t("exploreTitle")}
             </h2>
           </FadeIn>
@@ -140,7 +140,7 @@ export default function WhatIsIslamPage() {
             {explore.map((card) => (
               <Link key={card.href} href={card.href} className="block h-full">
                 <div className="motion-card bg-white border border-gray-100 rounded-2xl p-6 h-full">
-                  <h3 className="text-lg font-[family-name:var(--font-heading)] font-semibold mb-2 text-[var(--color-dark)]">
+                  <h3 className="text-lg font-[family-name:var(--font-heading)] font-medium mb-2 text-[var(--color-dark)]">
                     {card.title}
                   </h3>
                   <p className="text-[var(--color-gray)] text-sm leading-relaxed">

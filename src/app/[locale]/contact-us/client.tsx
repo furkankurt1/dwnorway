@@ -50,7 +50,7 @@ function ContactTopic({ onTopic }: { onTopic: (topic: Topic) => void }) {
   return null;
 }
 
-const inputClass = "w-full min-w-0 max-w-full rounded-xl border border-[var(--color-border)] bg-white px-4 py-3 text-[var(--color-dark)] outline-none transition-colors focus:border-[var(--color-primary)] focus:ring-2 focus:ring-[var(--color-primary)]/20 aria-invalid:border-red-600";
+const inputClass = "min-h-[52px] w-full min-w-0 max-w-full rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-3 focus:bg-white text-[var(--color-dark)] outline-none transition-colors focus:border-[var(--color-primary)] focus:ring-2 focus:ring-[var(--color-primary)]/20 aria-invalid:border-red-600";
 
 function focusFeedback(element: Pick<HTMLElement, "focus" | "getBoundingClientRect" | "scrollIntoView"> | null) {
   if (!element) return;
@@ -162,7 +162,8 @@ export default function ContactUsPage() {
     const labels: Record<string, string> = { name: t("name"), email: t("email"), message: t("message"), language: r("language"), address: r("deliveryAddress") };
     const required = topic === "quran" ? ["name", "email", "language", "address", "message"] : ["name", "email", "message"];
     required.forEach((name) => { if (!value(name)) errors[name] = r("requiredField", { label: labels[name] }); });
-    if (value("email") && !/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]{2,}$/.test(value("email"))) errors.email = t("errorInvalidEmail");
+    // Same rule as the server: ASCII before "@" (mail providers reject anything else).
+    if (value("email") && (!/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]{2,}$/.test(value("email")) || !/^[\x21-\x7E]+@/.test(value("email")))) errors.email = t("errorInvalidEmail");
     if (value("phone") && !/^[0-9 +()\-]{1,15}$/.test(value("phone"))) errors.phone = r("invalidPhone");
     if (value("message").length > 1500) errors.message = r("messageTooLong");
     setFieldErrors(errors);
@@ -260,22 +261,22 @@ export default function ContactUsPage() {
 
       <section className="px-4 sm:px-6 pt-8 pb-14 md:pb-20 [overflow-wrap:anywhere]">
         <div className="max-w-6xl mx-auto grid lg:grid-cols-[1.4fr_0.8fr] gap-10 lg:gap-16 items-start">
-          <div id="contact-form" className="min-w-0 max-w-full scroll-mt-28 bg-[var(--color-light)] rounded-2xl p-5 sm:p-8">
+          <div id="contact-form" className="min-w-0 max-w-full scroll-mt-28 rounded-3xl border border-[var(--color-border)] bg-white p-5 shadow-[0_24px_48px_-36px_rgb(11_38_33/.35)] sm:p-8">
             {status === "sent" ? <div role="status" aria-live="polite" aria-atomic="true" data-contact-success className="py-5 sm:py-8">
               <span aria-hidden="true" className="mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-[var(--color-primary)] text-white"><HiCheck size={36} /></span>
-              <h2 ref={successHeadingRef} tabIndex={-1} className="text-3xl font-[family-name:var(--font-heading)] font-semibold leading-tight text-[var(--color-primary)] outline-none">{r("successTitle")}</h2>
+              <h2 ref={successHeadingRef} tabIndex={-1} className="text-3xl font-[family-name:var(--font-heading)] font-medium leading-tight text-[var(--color-primary)] outline-none">{r("successTitle")}</h2>
               <p className="mt-4 max-w-xl text-lg leading-relaxed text-[var(--color-dark)]">{r("successText")}</p>
-              <div className="mt-7 rounded-xl border border-[var(--color-border)] bg-white p-5">
-                <h3 className="font-semibold text-[var(--color-dark)]">{r("successReplyTitle")}</h3>
+              <div className="mt-7 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-5">
+                <h3 className="font-medium text-[var(--color-dark)]">{r("successReplyTitle")}</h3>
                 <p className="mt-2 text-[var(--color-gray)] leading-relaxed">{r("successReplyText")}</p>
                 <p className="mt-2 break-all font-semibold text-[var(--color-primary)]">{submittedEmail}</p>
               </div>
               <button type="button" onClick={startNewMessage} className="mt-7 inline-flex min-h-12 items-center justify-center rounded-full border border-[var(--color-primary)] px-6 py-3 font-semibold text-[var(--color-primary)] transition-colors hover:bg-white">{r("newMessage")}</button>
             </div> : <>
-            <h2 ref={formHeadingRef} tabIndex={-1} className="text-2xl font-[family-name:var(--font-heading)] font-semibold text-[var(--color-dark)] mb-2 outline-none">{t("formTitle")}</h2>
+            <h2 ref={formHeadingRef} tabIndex={-1} className="text-2xl font-[family-name:var(--font-heading)] font-medium text-[var(--color-dark)] mb-2 outline-none">{t("formTitle")}</h2>
             <p className="text-sm text-[var(--color-gray)] mb-6">{r("requiredNote")}</p>
             {!availability && <p role="status" className="text-sm text-[var(--color-gray)] mb-5">{r("checkingForm")}</p>}
-            {availability && !availability.available && <div role="status" className="rounded-xl border border-[var(--color-border)] bg-white p-4 mb-6"><p className="text-[var(--color-dark)] leading-relaxed">{r("formUnavailable")}</p><div className="flex flex-wrap gap-x-5 gap-y-2 mt-3 [&_a]:inline-flex [&_a]:min-h-[44px] [&_a]:items-center"><a href={`mailto:${siteConfig.email}`} className="font-semibold text-[var(--color-primary)] underline underline-offset-4">{r("emailInstead")}</a><a href={`tel:${siteConfig.phone}`} className="font-semibold text-[var(--color-primary)] underline underline-offset-4">{r("callInstead")}</a><button type="button" className="min-h-[44px] text-sm font-semibold text-[var(--color-primary)] underline underline-offset-4" onClick={() => { setAvailability(null); setReadinessAttempt((current) => current + 1); }}>{r("retryAvailability")}</button></div></div>}
+            {availability && !availability.available && <div role="status" className="mb-6 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-4"><p className="text-[var(--color-dark)] leading-relaxed">{r("formUnavailable")}</p><div className="flex flex-wrap gap-x-5 gap-y-2 mt-3 [&_a]:inline-flex [&_a]:min-h-[44px] [&_a]:items-center"><a href={`mailto:${siteConfig.email}`} className="font-semibold text-[var(--color-primary)] underline underline-offset-4">{r("emailInstead")}</a><a href={`tel:${siteConfig.phone}`} className="font-semibold text-[var(--color-primary)] underline underline-offset-4">{r("callInstead")}</a><button type="button" className="min-h-[44px] text-sm font-semibold text-[var(--color-primary)] underline underline-offset-4" onClick={() => { setAvailability(null); setReadinessAttempt((current) => current + 1); }}>{r("retryAvailability")}</button></div></div>}
             <form ref={formRef} className="min-w-0 space-y-5" onSubmit={onSubmit} noValidate onChange={(event) => {
               const target = event.target;
               if (!(target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement || target instanceof HTMLSelectElement)) return;
@@ -317,7 +318,7 @@ export default function ContactUsPage() {
           </div>
 
           <aside className="min-w-0 lg:pt-4 [&_button]:min-h-[44px] [&_button]:min-w-[44px] [&_button]:shrink-0 [&_dd_a]:inline-flex [&_dd_a]:min-h-[44px] [&_dd_a]:items-center [&_dd_a]:min-w-0">
-            <h2 className="text-2xl font-[family-name:var(--font-heading)] font-semibold text-[var(--color-dark)] mb-6">{r("directContact")}</h2>
+            <h2 className="text-2xl font-[family-name:var(--font-heading)] font-medium text-[var(--color-dark)] mb-6">{r("directContact")}</h2>
             <p className="text-[var(--color-gray)] leading-relaxed mb-7">{t("faqA2")}</p>
             <dl className="space-y-6 mb-8">
               <div><dt className="text-sm font-semibold text-[var(--color-dark)] mb-2">{t("generalEmail")}</dt><dd className="flex items-center gap-2"><a href={`mailto:${siteConfig.email}`} className="text-[var(--color-primary)] underline underline-offset-4 break-all">{siteConfig.email}</a><CopyButton value={siteConfig.email} /></dd></div>
@@ -326,14 +327,14 @@ export default function ContactUsPage() {
             </dl>
             <p className="text-sm font-semibold text-[var(--color-dark)] mb-3">{r("social")}</p>
             <div className="flex flex-wrap gap-3">{socialLinks.map(({ icon: Icon, href, label }) => <a key={href} href={href} target="_blank" rel="noopener noreferrer" aria-label={label} className="w-11 h-11 rounded-full border border-[var(--color-border)] flex items-center justify-center text-[var(--color-primary)] hover:bg-[var(--color-light)] transition-colors"><Icon size={18} aria-hidden="true" /></a>)}</div>
-            <figure className="mt-8"><PhotoFrame className="overflow-hidden rounded-xl"><Image src={dawahMedia.general[4].src} alt={media(dawahMedia.general[4].altKey)} width={dawahMedia.general[4].width} height={dawahMedia.general[4].height} sizes="(max-width: 1023px) 90vw, 420px" className="photo-image w-full aspect-[4/5] object-cover rounded-xl" style={{ objectPosition: dawahMedia.general[4].objectPosition }} /></PhotoFrame><figcaption className="text-sm text-[var(--color-gray)] mt-3">{media(dawahMedia.general[4].captionKey)}</figcaption></figure>
+            <figure className="mt-8"><PhotoFrame className="overflow-hidden rounded-2xl"><Image src={dawahMedia.general[4].src} alt={media(dawahMedia.general[4].altKey)} width={dawahMedia.general[4].width} height={dawahMedia.general[4].height} sizes="(max-width: 1023px) 90vw, 420px" className="photo-image w-full aspect-[4/5] object-cover rounded-2xl" style={{ objectPosition: dawahMedia.general[4].objectPosition }} /></PhotoFrame><figcaption className="text-sm text-[var(--color-gray)] mt-3">{media(dawahMedia.general[4].captionKey)}</figcaption></figure>
           </aside>
         </div>
       </section>
 
       <section className="bg-[var(--color-light)] px-4 sm:px-6 py-14">
         <div className="max-w-3xl mx-auto">
-          <h2 className="text-3xl font-[family-name:var(--font-heading)] font-semibold text-[var(--color-dark)] mb-7">{t("faqTitle")}</h2>
+          <h2 className="text-3xl font-[family-name:var(--font-heading)] font-medium text-[var(--color-dark)] mb-7">{t("faqTitle")}</h2>
           <div className="divide-y divide-[var(--color-border)] border-y border-[var(--color-border)]">
             {[1, 2, 3, 4, 5].map((item) => <details key={item} className="group py-5"><summary className="min-h-[44px] cursor-pointer font-semibold text-[var(--color-dark)] list-none flex items-center justify-between gap-4"><span>{t(`faqQ${item}`)}</span><span aria-hidden="true" className="text-[var(--color-primary)] group-open:rotate-45 transition-transform text-xl">+</span></summary><p className="text-[var(--color-gray)] leading-relaxed mt-3">{t(`faqA${item}`)}</p></details>)}
           </div>

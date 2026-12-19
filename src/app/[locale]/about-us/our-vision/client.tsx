@@ -36,7 +36,7 @@ export default function OurVisionPage() {
       <section className="section-py-sm bg-[var(--color-light)]">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <FadeIn>
-            <h2 className="text-3xl md:text-4xl font-[family-name:var(--font-heading)] font-semibold mb-6">
+            <h2 className="text-3xl md:text-4xl font-[family-name:var(--font-heading)] font-medium mb-6">
               {t("impactTitle")}
             </h2>
           </FadeIn>
@@ -52,7 +52,7 @@ export default function OurVisionPage() {
       <section className="section-py">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <FadeIn>
-            <h2 className="text-3xl md:text-4xl font-[family-name:var(--font-heading)] font-semibold mb-10">
+            <h2 className="text-3xl md:text-4xl font-[family-name:var(--font-heading)] font-medium mb-10">
               {t("prioritiesTitle")}
             </h2>
           </FadeIn>

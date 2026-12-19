@@ -3,6 +3,24 @@ export type ContactTopic = (typeof CONTACT_TOPICS)[number];
 export const CONTACT_LIMITS = { name: 80, email: 100, country: 50, phone: 15, message: 1500, language: 50, address: 300, city: 80 } as const;
 const MAX_BODY_BYTES = 16_384;
 const EMAIL_RE = /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]{2,}$/;
+
+/**
+ * Mail providers (Resend) reject non-ASCII addresses. The local part must be
+ * ASCII; an internationalised domain (e.g. blåbær.no) is converted to its
+ * punycode form, which every provider accepts. Returns null when unusable.
+ */
+export function normalizeEmail(email: string): string | null {
+  if (!EMAIL_RE.test(email)) return null;
+  const at = email.lastIndexOf("@");
+  const local = email.slice(0, at), domain = email.slice(at + 1);
+  if (!/^[\x21-\x7E]+$/.test(local)) return null;
+  try {
+    const ascii = new URL(`http://${domain}`).hostname;
+    return /^[\x21-\x7E]+$/.test(ascii) && ascii.includes(".") ? `${local}@${ascii}` : null;
+  } catch {
+    return null;
+  }
+}
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 type ContactField = keyof typeof CONTACT_LIMITS;
 type ContactData = Record<ContactField, string> & { topic: ContactTopic; locale: "en" | "no" };
@@ -14,9 +32,10 @@ export type ContactDependencies = {
   turnstileConfigured: boolean;
   checkRateLimit: (ip: string) => Promise<{ allowed: boolean; retryAfter: number }>;
   verifyTurnstile: (token: string, ip: string, signal: AbortSignal) => Promise<{ success?: boolean; hostname?: string; action?: string }>;
-  sendEmail: (mail: ContactMail, options: { idempotencyKey: string; signal: AbortSignal }) => Promise<{ data?: { id?: string } | null; error?: { name?: string; statusCode?: number | null } | null }>;
+  sendEmail: (mail: ContactMail, options: { idempotencyKey: string; signal: AbortSignal }) => Promise<{ data?: { id?: string } | null; error?: { name?: string; message?: string; statusCode?: number | null } | null }>;
   copy: (locale: "en" | "no") => MailCopy;
-  log: (code: string) => void;
+  /** `detail` carries the provider's reason (e.g. an unverified sender domain) for server logs. */
+  log: (code: string, detail?: string) => void;
   timeoutMs?: number;
 };
 
@@ -98,7 +117,8 @@ export function createContactHandler(deps: ContactDependencies) {
     for (const field of ["name", "email", "message", ...(data.topic === "quran" ? ["language", "address"] : [])]) {
       if (!data[field as ContactField]) return reply({ error: "missing_fields", field }, 400);
     }
-    if (!EMAIL_RE.test(data.email)) return reply({ error: "invalid_email", field: "email" }, 400);
+    const replyTo = normalizeEmail(data.email);
+    if (!replyTo) return reply({ error: "invalid_email", field: "email" }, 400);
     if (data.phone && !/^[0-9 +()\-]{1,15}$/.test(data.phone)) return reply({ error: "invalid_fields", field: "phone" }, 400);
     if (body.requestId !== undefined && (typeof body.requestId !== "string" || !UUID_RE.test(body.requestId))) return reply({ error: "invalid_fields", field: "requestId" }, 400);
     const token = body["cf-turnstile-response"];
@@ -126,7 +146,7 @@ export function createContactHandler(deps: ContactDependencies) {
     const mail: ContactMail = {
       from: "Dawah Norway Website <noreply@dawahnorway.com>",
       to: ["info@dawahnorway.com"],
-      replyTo: data.email,
+      replyTo,
       subject: `${copy.subject} — ${copy.topics[data.topic]} — ${data.name}`,
       text: [
         `${copy.topic}: ${copy.topics[data.topic]}`,
@@ -140,7 +160,7 @@ export function createContactHandler(deps: ContactDependencies) {
     try {
       const result = await deadline((signal) => deps.sendEmail(mail, { idempotencyKey, signal }), deps.timeoutMs ?? 12000);
       if (result.error || typeof result.data?.id !== "string" || !result.data.id.trim()) {
-        deps.log("contact_provider_rejected");
+        deps.log("contact_provider_rejected", result.error ? `${result.error.name ?? "error"} (${result.error.statusCode ?? "?"}): ${result.error.message ?? ""}` : "no message id returned");
         return reply({ error: "send_failed" }, 502);
       }
       return reply({ success: true }, 200);

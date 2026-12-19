@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getMessages, getTranslations } from "next-intl/server";
-import { Lora, Poppins, Source_Sans_3 } from "next/font/google";
+import { Amiri, Hanken_Grotesk, Newsreader } from "next/font/google";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ScrollToTop from "@/components/ScrollToTop";
@@ -9,7 +9,8 @@ import ReadingProgress from "@/components/ReadingProgress";
 import CookieConsent from "@/components/CookieConsent";
 import NavigationProgress from "@/components/NavigationProgress";
 import ServiceWorker from "@/components/ServiceWorker";
-import SectionReveal from "@/components/SectionReveal";
+import ScrollReveal from "@/components/ScrollReveal";
+import WelcomeSheet from "@/components/WelcomeSheet";
 import {
   organizationJsonLd,
   webSiteJsonLd,
@@ -22,19 +23,30 @@ import "./globals.css";
 
 const BASE_URL = siteConfig.url;
 
-const lora = Lora({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-display", display: "swap" });
-
-const poppins = Poppins({
+// Newsreader: an editorial serif with optical sizes, full Norwegian
+// coverage (æ ø å) and a calm, bookish voice for headings.
+const newsreader = Newsreader({
   subsets: ["latin"],
-  weight: ["400", "600", "700"],
-  variable: "--font-heading",
+  weight: ["400", "500", "600"],
+  style: ["normal", "italic"],
+  variable: "--font-serif-src",
   display: "swap",
 });
 
-const sourceSans = Source_Sans_3({
+// Hanken Grotesk: a clear, warm grotesque for reading text and interface.
+// Amiri: a classical Naskh face for Quranic Arabic (verses, the Shahada).
+const amiri = Amiri({
+  subsets: ["arabic"],
+  weight: ["400", "700"],
+  variable: "--font-arabic-src",
+  display: "swap",
+  preload: false,
+});
+
+const hanken = Hanken_Grotesk({
   subsets: ["latin"],
-  weight: ["400", "600"],
-  variable: "--font-body",
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-sans-src",
   display: "swap",
 });
 
@@ -85,7 +97,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export const viewport = {
-  themeColor: "#183d35",
+  themeColor: "#0b2621",
 };
 
 export default async function RootLayout({
@@ -100,7 +112,7 @@ export default async function RootLayout({
   return (
     <html
       lang={htmlLang(locale)}
-      className={`${poppins.variable} ${sourceSans.variable} ${lora.variable}`}
+      className={`${newsreader.variable} ${hanken.variable} ${amiri.variable}`}
     >
       <head>
         <meta name="color-scheme" content="light" />
@@ -143,10 +155,11 @@ export default async function RootLayout({
           <ReadingProgress />
           <Header />
           <main id="main-content">{children}</main>
-          <SectionReveal />
+          <ScrollReveal />
           <Footer />
           <ScrollToTop />
           <CookieConsent />
+          <WelcomeSheet />
           <ServiceWorker />
         </NextIntlClientProvider>
       </body>

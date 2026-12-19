@@ -17,9 +17,9 @@ interface SectionTitleProps {
 }
 
 const sizeByLevel: Record<NonNullable<SectionTitleProps["as"]>, string> = {
-  h1: "text-4xl md:text-5xl lg:text-6xl tracking-tight",
-  h2: "text-3xl md:text-4xl",
-  h3: "text-2xl md:text-3xl",
+  h1: "text-[clamp(2.5rem,5.5vw,4.25rem)] leading-[1.04]",
+  h2: "text-[clamp(2rem,3.6vw,2.75rem)] leading-[1.1]",
+  h3: "text-2xl md:text-3xl leading-tight",
 };
 
 /**
@@ -44,17 +44,17 @@ export default function SectionTitle({
     <FadeIn>
       <div className={`${alignment} ${containerWidth} ${className}`.trim()}>
         {eyebrow && (
-          <p className="text-[var(--color-gold-text)] font-semibold uppercase tracking-[0.18em] text-xs md:text-sm mb-3">
+          <p className="eyebrow mb-4">
             {eyebrow}
           </p>
         )}
         <Heading
-          className={`font-[family-name:var(--font-heading)] font-semibold text-[var(--color-dark)] ${sizeByLevel[as]}`}
+          className={`font-[family-name:var(--font-heading)] font-normal text-[var(--color-primary)] ${sizeByLevel[as]}`}
         >
           {title}
         </Heading>
         {description && (
-          <p className="text-[var(--color-gray)] text-base md:text-lg leading-relaxed mt-4">
+          <p className="text-[var(--color-gray)] text-base md:text-lg leading-relaxed mt-4 max-w-[40rem] [.text-center_&]:mx-auto">
             {description}
           </p>
         )}

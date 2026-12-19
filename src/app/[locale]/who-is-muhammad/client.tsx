@@ -8,34 +8,24 @@ import StaggerChildren, {
 } from "@/components/animations/StaggerChildren";
 import HoverCard from "@/components/ui/HoverCard";
 import SectionTitle from "@/components/ui/SectionTitle";
-import IconBadge from "@/components/ui/IconBadge";
 import Breadcrumb from "@/components/Breadcrumb";
 import ArticleMeta from "@/components/ArticleMeta";
 import { CONTENT_LAST_UPDATED } from "@/config/content-dates";
 import PageIntro from "@/components/ui/PageIntro";
 import QuranRef from "@/components/QuranRef";
-import {
-  FaHeart,
-  FaHandshake,
-  FaUsers,
-  FaPeace,
-  FaFeatherAlt,
-  FaSeedling,
-  FaHome,
-} from "react-icons/fa";
 
 export default function WhoIsMuhammadPage() {
   const t = useTranslations("muhammad");
   const nav = useTranslations("nav");
 
   const virtues = [
-    { icon: FaHeart, title: t("missionTitle"), text: t("missionText"), quote: t("missionQuote"), ref: t("missionRef") },
-    { icon: FaHandshake, title: t("forgivenessTitle"), text: t("forgivenessText"), quote: t("forgivenessQuote"), ref: t("forgivenessRef") },
-    { icon: FaUsers, title: t("equalityTitle"), text: t("equalityText"), quote: t("equalityQuote"), ref: t("equalityRef") },
-    { icon: FaPeace, title: t("toleranceTitle"), text: t("toleranceText"), quote: t("toleranceQuote"), ref: t("toleranceRef") },
-    { icon: FaFeatherAlt, title: t("gentlenessTitle"), text: t("gentlenessText") },
-    { icon: FaSeedling, title: t("humblenessTitle"), text: t("humblenessText") },
-    { icon: FaHome, title: t("husbandTitle"), text: t("husbandText") },
+    { title: t("missionTitle"), text: t("missionText"), quote: t("missionQuote"), ref: t("missionRef") },
+    { title: t("forgivenessTitle"), text: t("forgivenessText"), quote: t("forgivenessQuote"), ref: t("forgivenessRef") },
+    { title: t("equalityTitle"), text: t("equalityText"), quote: t("equalityQuote"), ref: t("equalityRef") },
+    { title: t("toleranceTitle"), text: t("toleranceText"), quote: t("toleranceQuote"), ref: t("toleranceRef") },
+    { title: t("gentlenessTitle"), text: t("gentlenessText") },
+    { title: t("humblenessTitle"), text: t("humblenessText") },
+    { title: t("husbandTitle"), text: t("husbandText") },
   ];
 
   const faqs = [
@@ -61,7 +51,7 @@ export default function WhoIsMuhammadPage() {
             <blockquote className="text-2xl md:text-3xl italic text-[var(--color-dark)] font-[family-name:var(--font-heading)] leading-relaxed">
               &ldquo;{t("aishaQuote")}&rdquo;
             </blockquote>
-            <cite className="block mt-4 text-[var(--color-gold-text)] text-xs md:text-sm not-italic tracking-[0.18em] uppercase">
+            <cite className="block mt-4 text-[var(--color-gold-text)] text-xs md:text-sm not-italic">
               — {t("aishaRef")}
             </cite>
           </FadeIn>
@@ -70,15 +60,14 @@ export default function WhoIsMuhammadPage() {
 
       {/* Virtues */}
       <section className="section-py">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <StaggerChildren className="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div className="site-container">
+          <StaggerChildren className="grid grid-cols-1 gap-x-12 md:grid-cols-2">
             {virtues.map((v) => (
               <StaggerItem key={v.title}>
                 <HoverCard
-                  className="bg-white rounded-2xl p-6 sm:p-8 shadow-sm h-full border border-gray-100 flex flex-col"
+                  hover={false} className="flex h-full flex-col border-t border-[var(--color-primary)]/15 py-8"
                 >
-                  <IconBadge icon={v.icon} size="md" className="mb-5" />
-                  <h2 className="text-xl md:text-2xl font-[family-name:var(--font-heading)] font-semibold mb-4 text-[var(--color-dark)]">
+                  <h2 className="mb-3 text-[1.75rem] leading-tight text-[var(--color-primary)]">
                     {v.title}
                   </h2>
                   <p className="text-[var(--color-gray)] leading-relaxed mb-5 flex-grow">
@@ -87,7 +76,7 @@ export default function WhoIsMuhammadPage() {
                   {v.quote && (
                     <blockquote className="border-l-4 border-[var(--color-gold)] pl-4 italic text-[var(--color-gray)] text-sm">
                       &ldquo;{v.quote}&rdquo;
-                      <cite className="block mt-2 not-italic text-[var(--color-gold-text)] text-xs tracking-[0.18em] uppercase">
+                      <cite className="block mt-2 not-italic text-[var(--color-gold-text)] text-xs">
                         — <QuranRef>{v.ref}</QuranRef>
                       </cite>
                     </blockquote>
@@ -109,7 +98,7 @@ export default function WhoIsMuhammadPage() {
                 <blockquote className="text-[var(--color-gray)] italic leading-relaxed mb-4">
                   &ldquo;{t("gandhiQuote")}&rdquo;
                 </blockquote>
-                <cite className="block text-[var(--color-gold-text)] font-[family-name:var(--font-heading)] font-semibold not-italic">
+                <cite className="block text-[var(--color-gold-text)] font-[family-name:var(--font-heading)] font-medium not-italic">
                   — {t("gandhiRef")}
                 </cite>
               </HoverCard>
@@ -119,7 +108,7 @@ export default function WhoIsMuhammadPage() {
                 <blockquote className="text-[var(--color-gray)] italic leading-relaxed mb-4">
                   &ldquo;{t("shawQuote")}&rdquo;
                 </blockquote>
-                <cite className="block text-[var(--color-gold-text)] font-[family-name:var(--font-heading)] font-semibold not-italic">
+                <cite className="block text-[var(--color-gold-text)] font-[family-name:var(--font-heading)] font-medium not-italic">
                   — {t("shawRef")}
                 </cite>
               </HoverCard>
@@ -139,7 +128,7 @@ export default function WhoIsMuhammadPage() {
                 open={i === 0}
                 className="motion-card bg-white rounded-2xl p-5 sm:p-6 border border-[var(--color-primary)]/10 group"
               >
-                <summary className="flex items-center justify-between gap-4 cursor-pointer list-none font-[family-name:var(--font-heading)] font-semibold text-[var(--color-dark)]">
+                <summary className="flex items-center justify-between gap-4 cursor-pointer list-none font-[family-name:var(--font-heading)] font-medium text-[var(--color-dark)]">
                   {f.q}
                   <span
                     className="text-[var(--color-gold-text)] text-xl leading-none shrink-0 group-open:rotate-45"
@@ -161,7 +150,7 @@ export default function WhoIsMuhammadPage() {
       <section className="section-py-sm">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <FadeIn>
-            <h2 className="text-2xl md:text-3xl font-[family-name:var(--font-heading)] font-semibold text-[var(--color-dark)] mb-8 text-center">
+            <h2 className="text-2xl md:text-3xl font-[family-name:var(--font-heading)] font-medium text-[var(--color-dark)] mb-8 text-center">
               {t("exploreMoreTitle")}
             </h2>
           </FadeIn>
@@ -191,7 +180,7 @@ export default function WhoIsMuhammadPage() {
               <StaggerItem key={card.href}>
                 <Link href={card.href} data-press className="block h-full">
                   <HoverCard className="bg-white border border-gray-100 rounded-2xl p-6 h-full">
-                    <h3 className="text-lg font-[family-name:var(--font-heading)] font-semibold mb-2 text-[var(--color-dark)]">
+                    <h3 className="text-lg font-[family-name:var(--font-heading)] font-medium mb-2 text-[var(--color-dark)]">
                       {card.title}
                     </h3>
                     <p className="text-[var(--color-gray)] text-sm leading-relaxed mb-4">

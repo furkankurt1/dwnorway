@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { FaVolumeMute } from "react-icons/fa";
+import { HiVolumeOff } from "react-icons/hi";
 
 // Hero-only TikTok variant: autoplays muted (browsers permit muted autoplay
 // without user gesture), then reloads with `mute=0` on click. We change
@@ -46,7 +46,7 @@ export default function HeroTikTok({ id, unmuteLabel }: Props) {
             transition={{ duration: 0.4, delay: 0.6 }}
             className="flex items-center gap-2 px-3 py-2 rounded-full bg-black/60 backdrop-blur-sm text-white text-xs font-semibold shadow-lg group-hover:bg-black/75 transition-colors duration-150"
           >
-            <FaVolumeMute size={14} aria-hidden="true" />
+            <HiVolumeOff size={14} aria-hidden="true" />
             {unmuteLabel}
           </motion.span>
         </button>
