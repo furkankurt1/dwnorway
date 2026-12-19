@@ -14,6 +14,7 @@ import { siteConfig } from "@/config/site";
 import { dawahMedia } from "@/config/media";
 import { FaFacebookF, FaInstagram, FaYoutube, FaTiktok } from "react-icons/fa";
 import { HiCheck } from "react-icons/hi";
+import { CONTACT_LIMITS, CONTACT_MIN, MAX_LINKS, validateContact, type ContactField } from "@/lib/contact-rules";
 
 const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
 const TOPICS = ["general", "quran", "mentor", "prayer-mat", "volunteer"] as const;
@@ -66,6 +67,20 @@ export default function ContactUsPage() {
   const t = useTranslations("contact");
   const nav = useTranslations("nav");
   const r = useTranslations("refreshFlows.contact");
+  const v = useTranslations("refreshFlows.contact.validation");
+  const fieldLabel = (field: string) => ({ name: t("name"), email: t("email"), message: t("message"), language: r("language"), address: r("deliveryAddress"), phone: t("phoneLabel"), country: t("country"), city: r("city") } as Record<string, string>)[field] ?? field;
+  /** One clear, field-specific message for each rule in contact-rules.ts. */
+  const issueMessage = (field: string, reason: string) => {
+    const label = fieldLabel(field);
+    if (reason === "required") return r("requiredField", { label });
+    if (reason === "too_short") return v("tooShort", { label, min: CONTACT_MIN[field as keyof typeof CONTACT_MIN] ?? 0 });
+    if (reason === "too_long") return v("tooLong", { label, max: CONTACT_LIMITS[field as ContactField] ?? 0 });
+    if (reason === "too_many_links") return v("tooManyLinks", { max: MAX_LINKS });
+    if (field === "email") return t("errorInvalidEmail");
+    if (field === "name") return v("nameInvalid");
+    if (field === "phone") return v("phoneInvalid");
+    return v("textInvalid");
+  };
   const media = useTranslations("refreshMedia");
   const locale = useLocale();
   const [topic, setTopic] = useState<Topic>("general");
@@ -159,13 +174,11 @@ export default function ContactUsPage() {
     const fd = new FormData(form);
     const value = (name: string) => String(fd.get(name) ?? "").trim();
     const errors: FieldErrors = {};
-    const labels: Record<string, string> = { name: t("name"), email: t("email"), message: t("message"), language: r("language"), address: r("deliveryAddress") };
-    const required = topic === "quran" ? ["name", "email", "language", "address", "message"] : ["name", "email", "message"];
-    required.forEach((name) => { if (!value(name)) errors[name] = r("requiredField", { label: labels[name] }); });
-    // Same rule as the server: ASCII before "@" (mail providers reject anything else).
-    if (value("email") && (!/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]{2,}$/.test(value("email")) || !/^[\x21-\x7E]+@/.test(value("email")))) errors.email = t("errorInvalidEmail");
-    if (value("phone") && !/^[0-9 +()\-]{1,15}$/.test(value("phone"))) errors.phone = r("invalidPhone");
-    if (value("message").length > 1500) errors.message = r("messageTooLong");
+    const issues = validateContact({
+      name: value("name"), email: value("email"), country: value("country"), phone: value("phone"),
+      message: value("message"), language: value("language"), address: value("address"), city: value("city"),
+    }, topic);
+    for (const [field, reason] of Object.entries(issues)) errors[field] = issueMessage(field, reason);
     setFieldErrors(errors);
     if (Object.keys(errors).length) {
       focusErrorRef.current = true;
@@ -193,13 +206,14 @@ export default function ContactUsPage() {
     try {
       if (!requestRef.current || requestRef.current.fingerprint !== fingerprint) requestRef.current = { fingerprint, requestId: crypto.randomUUID() };
       const response = await fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/json" }, signal: AbortSignal.timeout(30000), body: JSON.stringify({ ...data, requestId: requestRef.current.requestId, "cf-turnstile-response": turnstileToken }) });
-      const body = (await response.json().catch(() => null)) as { error?: string; field?: string; success?: boolean } | null;
+      const body = (await response.json().catch(() => null)) as { error?: string; field?: string; reason?: string; success?: boolean } | null;
       if (!response.ok || body?.success !== true || body.error) {
         if (body?.field) {
           const field = form.elements.namedItem(body.field);
           if (field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement) {
             focusFieldRef.current = body.field;
-            setFieldErrors({ [body.field]: body.error === "invalid_email" ? t("errorInvalidEmail") : r("checkField") });
+            const reason = body.reason ?? (body.error === "missing_fields" ? "required" : body.error === "too_long" ? "too_long" : body.error === "invalid_email" ? "invalid" : "");
+            setFieldErrors({ [body.field]: reason ? issueMessage(body.field, reason) : r("checkField") });
           }
         }
         throw new Error(body?.error || "send_failed");
@@ -235,6 +249,7 @@ export default function ContactUsPage() {
 
   const errorMessage = () => {
     if (errorCode === "validation") return r("checkFields");
+    if (errorCode === "invalid_field") return r("checkFields");
     const codeMap: Record<string, string> = { too_long: "errorTooLong", invalid_email: "errorInvalidEmail", missing_fields: "errorMissingFields", rate_limited: "errorRateLimited", turnstile_failed: "errorTurnstile", turnstile_missing: "errorTurnstile", mail_unavailable: "errorMailUnavailable" };
     return t(codeMap[errorCode] ?? "error");
   };
@@ -296,17 +311,17 @@ export default function ContactUsPage() {
               </div>
               <div className="grid sm:grid-cols-2 gap-5">
                 {[
-                  { id: "name", type: "text", maxLength: 80, autoComplete: "name" },
-                  { id: "email", type: "email", maxLength: 100, autoComplete: "email" },
+                  { id: "name", type: "text", maxLength: CONTACT_LIMITS.name, autoComplete: "name" },
+                  { id: "email", type: "email", maxLength: CONTACT_LIMITS.email, autoComplete: "email", inputMode: "email" as const, autoCapitalize: "none", spellCheck: false },
                 ].map((field) => <div key={field.id}><label htmlFor={field.id} className="block text-sm font-semibold text-[var(--color-dark)] mb-2">{t(field.id)} *</label><input {...field} name={field.id} required aria-required="true" aria-invalid={Boolean(fieldErrors[field.id])} aria-describedby={fieldErrors[field.id] ? `${field.id}-error` : undefined} className={inputClass} />{fieldError(field.id)}</div>)}
               </div>
-              {(topic === "quran" || topic === "mentor") && <div><label htmlFor="language" className="block text-sm font-semibold text-[var(--color-dark)] mb-2">{r("language")} {topic === "quran" ? "*" : r("optional")}</label><input id="language" name="language" type="text" maxLength={50} required={topic === "quran"} aria-invalid={Boolean(fieldErrors.language)} aria-describedby={fieldErrors.language ? "language-error language-help" : "language-help"} className={inputClass} /><p id="language-help" className="text-sm text-[var(--color-gray)] mt-2">{r("languageHelp")}</p>{fieldError("language")}</div>}
-              {topic === "quran" && <div><label htmlFor="address" className="block text-sm font-semibold text-[var(--color-dark)] mb-2">{r("deliveryAddress")} *</label><textarea id="address" name="address" rows={3} maxLength={300} autoComplete="street-address" required aria-required="true" aria-invalid={Boolean(fieldErrors.address)} aria-describedby={fieldErrors.address ? "address-error address-help" : "address-help"} className={inputClass} /><p id="address-help" className="text-sm text-[var(--color-gray)] mt-2">{r("addressHelp")}</p>{fieldError("address")}</div>}
-              {(topic === "mentor" || topic === "prayer-mat" || topic === "volunteer") && <div><label htmlFor="city" className="block text-sm font-semibold text-[var(--color-dark)] mb-2">{r("city")} {r("optional")}</label><input id="city" name="city" type="text" autoComplete="address-level2" maxLength={80} className={inputClass} /></div>}
-              <div><label htmlFor="message" className="block text-sm font-semibold text-[var(--color-dark)] mb-2">{t("message")} *</label><textarea id="message" name="message" rows={5} required aria-required="true" value={message} onChange={(event) => setMessage(event.target.value)} maxLength={1500} aria-invalid={Boolean(fieldErrors.message)} aria-describedby={fieldErrors.message ? "message-error" : undefined} className={inputClass} />{fieldError("message")}</div>
+              {(topic === "quran" || topic === "mentor") && <div><label htmlFor="language" className="block text-sm font-semibold text-[var(--color-dark)] mb-2">{r("language")} {topic === "quran" ? "*" : r("optional")}</label><input id="language" name="language" type="text" maxLength={CONTACT_LIMITS.language} required={topic === "quran"} aria-invalid={Boolean(fieldErrors.language)} aria-describedby={fieldErrors.language ? "language-error language-help" : "language-help"} className={inputClass} /><p id="language-help" className="text-sm text-[var(--color-gray)] mt-2">{r("languageHelp")}</p>{fieldError("language")}</div>}
+              {topic === "quran" && <div><label htmlFor="address" className="block text-sm font-semibold text-[var(--color-dark)] mb-2">{r("deliveryAddress")} *</label><textarea id="address" name="address" rows={3} maxLength={CONTACT_LIMITS.address} autoComplete="street-address" required aria-required="true" aria-invalid={Boolean(fieldErrors.address)} aria-describedby={fieldErrors.address ? "address-error address-help" : "address-help"} className={inputClass} /><p id="address-help" className="text-sm text-[var(--color-gray)] mt-2">{r("addressHelp")}</p>{fieldError("address")}</div>}
+              {(topic === "mentor" || topic === "prayer-mat" || topic === "volunteer") && <div><label htmlFor="city" className="block text-sm font-semibold text-[var(--color-dark)] mb-2">{r("city")} {r("optional")}</label><input id="city" name="city" type="text" autoComplete="address-level2" maxLength={CONTACT_LIMITS.city} aria-invalid={Boolean(fieldErrors.city)} aria-describedby={fieldErrors.city ? "city-error" : undefined} className={inputClass} />{fieldError("city")}</div>}
+              <div><label htmlFor="message" className="block text-sm font-semibold text-[var(--color-dark)] mb-2">{t("message")} *</label><textarea id="message" name="message" rows={5} required aria-required="true" value={message} onChange={(event) => setMessage(event.target.value)} maxLength={CONTACT_LIMITS.message} aria-invalid={Boolean(fieldErrors.message)} aria-describedby={fieldErrors.message ? "message-error message-count" : "message-count"} className={inputClass} /><p id="message-count" className={`mt-1.5 text-right text-xs tabular-nums ${Array.from(message).length > CONTACT_LIMITS.message * 0.9 ? "text-[var(--color-gold-text)]" : "text-[var(--color-gray)]"}`}>{v("counter", { count: Array.from(message).length, max: CONTACT_LIMITS.message })}</p>{fieldError("message")}</div>
               <div className="grid sm:grid-cols-2 gap-5">
-                <div><label htmlFor="country" className="block text-sm font-semibold text-[var(--color-dark)] mb-2">{t("country")} {r("optional")}</label><input type="text" id="country" name="country" maxLength={50} autoComplete="country-name" className={inputClass} /></div>
-                <div><label htmlFor="phone" className="block text-sm font-semibold text-[var(--color-dark)] mb-2">{t("phone")}</label><input type="tel" id="phone" name="phone" autoComplete="tel" inputMode="tel" maxLength={15} aria-invalid={Boolean(fieldErrors.phone)} aria-describedby={fieldErrors.phone ? "phone-error" : undefined} className={inputClass} />{fieldError("phone")}</div>
+                <div><label htmlFor="country" className="block text-sm font-semibold text-[var(--color-dark)] mb-2">{t("country")} {r("optional")}</label><input type="text" id="country" name="country" maxLength={CONTACT_LIMITS.country} autoComplete="country-name" aria-invalid={Boolean(fieldErrors.country)} aria-describedby={fieldErrors.country ? "country-error" : undefined} className={inputClass} />{fieldError("country")}</div>
+                <div><label htmlFor="phone" className="block text-sm font-semibold text-[var(--color-dark)] mb-2">{t("phone")}</label><input type="tel" id="phone" name="phone" autoComplete="tel" inputMode="tel" maxLength={CONTACT_LIMITS.phone} aria-invalid={Boolean(fieldErrors.phone)} aria-describedby={fieldErrors.phone ? "phone-error" : undefined} className={inputClass} />{fieldError("phone")}</div>
               </div>
               {availability?.available && availability.captchaRequired && TURNSTILE_SITE_KEY && <div ref={turnstileContainerRef} tabIndex={-1} className="min-h-[140px] min-w-0" />}
               {securityFailed && <p role="alert" className="text-sm text-red-800">{r("securityUnavailable")} <a href={`mailto:${siteConfig.email}`} className="underline underline-offset-4">{r("emailInstead")}</a></p>}

@@ -1,28 +1,9 @@
 export const CONTACT_TOPICS = ["general", "quran", "mentor", "prayer-mat", "volunteer"] as const;
 export type ContactTopic = (typeof CONTACT_TOPICS)[number];
-export const CONTACT_LIMITS = { name: 80, email: 100, country: 50, phone: 15, message: 1500, language: 50, address: 300, city: 80 } as const;
+import { CONTACT_LIMITS, normalizeEmail, validateContact, type ContactField } from "./contact-rules.ts";
+export { CONTACT_LIMITS, normalizeEmail } from "./contact-rules.ts";
 const MAX_BODY_BYTES = 16_384;
-const EMAIL_RE = /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]{2,}$/;
-
-/**
- * Mail providers (Resend) reject non-ASCII addresses. The local part must be
- * ASCII; an internationalised domain (e.g. blåbær.no) is converted to its
- * punycode form, which every provider accepts. Returns null when unusable.
- */
-export function normalizeEmail(email: string): string | null {
-  if (!EMAIL_RE.test(email)) return null;
-  const at = email.lastIndexOf("@");
-  const local = email.slice(0, at), domain = email.slice(at + 1);
-  if (!/^[\x21-\x7E]+$/.test(local)) return null;
-  try {
-    const ascii = new URL(`http://${domain}`).hostname;
-    return /^[\x21-\x7E]+$/.test(ascii) && ascii.includes(".") ? `${local}@${ascii}` : null;
-  } catch {
-    return null;
-  }
-}
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
-type ContactField = keyof typeof CONTACT_LIMITS;
 type ContactData = Record<ContactField, string> & { topic: ContactTopic; locale: "en" | "no" };
 type MailCopy = Record<"subject" | "name" | "email" | "country" | "phone" | "message" | "language" | "address" | "city" | "topic", string> & { topics: Record<ContactTopic, string> };
 export type ContactMail = { from: string; to: string[]; replyTo: string; subject: string; text: string };
@@ -114,12 +95,15 @@ export function createContactHandler(deps: ContactDependencies) {
     if (body.locale !== undefined && body.locale !== "en" && body.locale !== "no") return reply({ error: "invalid_fields", field: "locale" }, 400);
     data.topic = (body.topic ?? "general") as ContactTopic;
     data.locale = (body.locale ?? "en") as "en" | "no";
-    for (const field of ["name", "email", "message", ...(data.topic === "quran" ? ["language", "address"] : [])]) {
-      if (!data[field as ContactField]) return reply({ error: "missing_fields", field }, 400);
+    // Same rules as the browser form (contact-rules.ts); the first problem is reported.
+    const [issueField, reason] = (Object.entries(validateContact(data, data.topic))[0] ?? []) as [ContactField?, string?];
+    if (issueField) {
+      if (reason === "required") return reply({ error: "missing_fields", field: issueField }, 400);
+      if (reason === "too_long") return reply({ error: "too_long", field: issueField }, 413);
+      if (issueField === "email") return reply({ error: "invalid_email", field: "email" }, 400);
+      return reply({ error: "invalid_field", field: issueField, reason }, 400);
     }
-    const replyTo = normalizeEmail(data.email);
-    if (!replyTo) return reply({ error: "invalid_email", field: "email" }, 400);
-    if (data.phone && !/^[0-9 +()\-]{1,15}$/.test(data.phone)) return reply({ error: "invalid_fields", field: "phone" }, 400);
+    const replyTo = normalizeEmail(data.email) as string;
     if (body.requestId !== undefined && (typeof body.requestId !== "string" || !UUID_RE.test(body.requestId))) return reply({ error: "invalid_fields", field: "requestId" }, 400);
     const token = body["cf-turnstile-response"];
     if (token !== undefined && (typeof token !== "string" || token.length > 2048)) return reply({ error: "turnstile_failed" }, 403);

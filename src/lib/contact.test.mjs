@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { Resend } from "resend";
 import { createContactHandler, contactRateLimit } from "./contact.ts";
+import { validateContact, normalizeEmail } from "./contact-rules.ts";
 
 const requestId = "2a39a9ae-c6db-4f06-8f33-c908a9274677";
 const valid = { name: "Ada Example", email: "ada@example.test", message: "A question about the local activities.", topic: "general", locale: "en", requestId, "cf-turnstile-response": "test-token" };
@@ -124,4 +125,33 @@ test("rejects an email whose local part is not ASCII (mail providers refuse it)"
 test("converts an internationalised domain to punycode for reply-to", async () => {
   const { handle, sent } = setup(); const response = await handle(request({ ...valid, email: "ola@blåbær.no" }));
   assert.equal(response.status, 200); assert.equal(sent[0].mail.replyTo, `ola@${new URL("http://blåbær.no").hostname}`); assert.match(sent[0].mail.replyTo, /^ola@xn--[a-z0-9-]+\.no$/);
+});
+
+test("shared rules: lengths, names, phones, links and Quran fields", () => {
+  const ok = { name: "Ola Nordmann", email: "ola@example.no", message: "Jeg har et spørsmål om islam." };
+  assert.deepEqual(validateContact(ok, "general"), {});
+  assert.deepEqual(validateContact({ ...ok, name: "Å" }, "general"), { name: "too_short" });
+  assert.deepEqual(validateContact({ ...ok, name: "Ola 123" }, "general"), { name: "invalid" });
+  assert.deepEqual(validateContact({ ...ok, name: "Ærlig Øyvind-Åse O'Neil" }, "general"), {});
+  assert.deepEqual(validateContact({ ...ok, message: "Hei" }, "general"), { message: "too_short" });
+  assert.deepEqual(validateContact({ ...ok, message: "x".repeat(1501) }, "general"), { message: "too_long" });
+  assert.deepEqual(validateContact({ ...ok, message: "a http://a.no b http://b.no c www.c.no d https://d.no" }, "general"), { message: "too_many_links" });
+  assert.deepEqual(validateContact({ ...ok, phone: "+47 489 20 006" }, "general"), {});
+  assert.deepEqual(validateContact({ ...ok, phone: "12345" }, "general"), { phone: "invalid" });
+  assert.deepEqual(validateContact({ ...ok, phone: "call me" }, "general"), { phone: "invalid" });
+  assert.deepEqual(validateContact({ ...ok, country: "Norge" }, "general"), {});
+  assert.deepEqual(validateContact({ ...ok, country: "<script>" }, "general"), { country: "invalid" });
+  assert.deepEqual(validateContact(ok, "quran"), { language: "required", address: "required" });
+  assert.deepEqual(validateContact({ ...ok, language: "Norsk", address: "Kort" }, "quran"), { address: "too_short" });
+});
+
+test("shared rules: email shape matches what mail providers accept", () => {
+  for (const good of ["ola@example.no", "ola.nordmann+koran@post.example.com", "ola@blåbær.no"]) assert.ok(normalizeEmail(good), good);
+  for (const bad of ["ola", "ola@", "@example.no", "ola@example", "ola..n@example.no", ".ola@example.no", "ola.@example.no", "ola@-example.no", "ola@example..no", "ola@example.c", "aaşb@example.com", `${"a".repeat(65)}@example.no`, `ola@${"a".repeat(95)}.no`, "ola nordmann@example.no"]) assert.equal(normalizeEmail(bad), null, bad);
+});
+
+test("server reports the failing field and reason from the shared rules", async () => {
+  const { handle, sent } = setup();
+  const response = await handle(request({ ...valid, message: "Hei" }));
+  assert.equal(response.status, 400); assert.deepEqual(await response.json(), { error: "invalid_field", field: "message", reason: "too_short" }); assert.equal(sent.length, 0);
 });

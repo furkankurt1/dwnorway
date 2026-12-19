@@ -198,7 +198,7 @@
     "sending": "Sender...",
     "sent": "Meldingen din er sendt til teamet vårt.",
     "error": "Noe gikk galt. Vennligst prøv igjen eller send oss e-post direkte.",
-    "errorTooLong": "Et av feltene er for langt. Maks: navn 80, e-post 100, land 50, telefon 15, melding 1500 tegn.",
+    "errorTooLong": "Et av feltene er for langt. Maks: navn 80, e-post 100, land 50, telefon 20, melding 1500 tegn.",
     "errorInvalidEmail": "E-postadressen ser ikke gyldig ut. Vennligst sjekk og prøv igjen.",
     "errorMissingFields": "Vennligst fyll ut navn, e-post og melding.",
     "errorRateLimited": "Du har sendt for mange meldinger fra denne IP-en. Prøv igjen om en time, eller send oss e-post direkte.",
@@ -1239,7 +1239,7 @@
       "optional": "(valgfritt)",
       "requiredNote": "Felter merket med * må fylles ut.",
       "requiredField": "Vennligst fyll ut {label}.",
-      "invalidPhone": "Bruk tall, mellomrom, +, bindestrek eller parenteser, maksimalt 15 tegn.",
+      "invalidPhone": "Skriv et gyldig telefonnummer med 6–15 sifre, gjerne med landskode (+47).",
       "messageTooLong": "Forespørselen er for lang. Forkort meldingen eller adressen.",
       "checkFields": "Kontroller de markerte feltene før du sender.",
       "website": "Nettsted (la feltet stå tomt)",
@@ -1257,7 +1257,16 @@
       "successText": "Meldingen din er på vei til teamet vårt. Du trenger ikke å sende den på nytt.",
       "successReplyTitle": "Hva skjer videre?",
       "successReplyText": "Teamet vårt svarer til e-postadressen du oppga:",
-      "newMessage": "Skriv en ny melding"
+      "newMessage": "Skriv en ny melding",
+      "validation": {
+        "tooShort": "{label} må ha minst {min} tegn.",
+        "tooLong": "{label} kan ha maks {max} tegn.",
+        "nameInvalid": "Bruk bare bokstaver, mellomrom, bindestrek eller apostrof.",
+        "phoneInvalid": "Skriv et gyldig telefonnummer med 6–15 sifre, gjerne med landskode (+47).",
+        "textInvalid": "Bruk bare bokstaver i dette feltet.",
+        "tooManyLinks": "Meldingen kan inneholde maks {max} lenker.",
+        "counter": "{count} / {max} tegn"
+      }
     }
   },
   "articleMeta": {

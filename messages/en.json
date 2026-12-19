@@ -198,7 +198,7 @@
     "sending": "Sending...",
     "sent": "Your message has been sent to our team.",
     "error": "Something went wrong. Please try again or email us directly.",
-    "errorTooLong": "One of the fields is too long. Max: name 80, email 100, country 50, phone 15, message 1500 characters.",
+    "errorTooLong": "One of the fields is too long. Max: name 80, email 100, country 50, phone 20, message 1500 characters.",
     "errorInvalidEmail": "That email address doesn't look valid. Please check and try again.",
     "errorMissingFields": "Please fill in name, email, and message.",
     "errorRateLimited": "You've sent too many messages from this IP. Try again in an hour, or email us directly.",
@@ -1239,7 +1239,7 @@
       "optional": "(optional)",
       "requiredNote": "Fields marked * are required.",
       "requiredField": "Please fill in {label}.",
-      "invalidPhone": "Use numbers, spaces, +, hyphens or parentheses, up to 15 characters.",
+      "invalidPhone": "Enter a valid phone number with 6–15 digits, ideally with the country code (+47).",
       "messageTooLong": "Your request is too long. Please shorten your message or address.",
       "checkFields": "Please check the highlighted fields before sending.",
       "website": "Website (leave blank)",
@@ -1257,7 +1257,16 @@
       "successText": "Your message is on its way to our team. You do not need to send it again.",
       "successReplyTitle": "What happens next?",
       "successReplyText": "Our team will reply to the email address you provided:",
-      "newMessage": "Write another message"
+      "newMessage": "Write another message",
+      "validation": {
+        "tooShort": "{label} must be at least {min} characters.",
+        "tooLong": "{label} can be at most {max} characters.",
+        "nameInvalid": "Use only letters, spaces, hyphens or apostrophes.",
+        "phoneInvalid": "Enter a valid phone number with 6–15 digits, ideally with the country code (+47).",
+        "textInvalid": "Use only letters in this field.",
+        "tooManyLinks": "Your message can contain at most {max} links.",
+        "counter": "{count} / {max} characters"
+      }
     }
   },
   "articleMeta": {
