@@ -136,11 +136,11 @@ export default function WelcomeSheet() {
           // and screen readers start from the top of the message.
           tabIndex={-1}
           autoFocus
-          className="welcome-sheet relative outline-none max-h-[92dvh] w-full overflow-y-auto overscroll-contain rounded-t-[1.75rem] bg-[var(--color-surface)] pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-[0_-24px_60px_-30px_rgb(0_0_0/.55)] sm:max-w-[30rem] sm:rounded-3xl sm:pb-0 md:grid md:max-w-[58rem] md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:overflow-hidden"
+          className="welcome-sheet relative outline-none max-h-[92dvh] w-full overflow-y-auto overscroll-contain rounded-t-[1.75rem] bg-[var(--color-deep)] shadow-[0_-24px_60px_-30px_rgb(0_0_0/.55)] sm:max-w-[30rem] sm:rounded-3xl md:grid md:max-w-[58rem] md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:overflow-hidden"
         >
           {/* The verse the message rests on (Ash-Shu'ara 26:109), arriving word by word. */}
           <div
-            className="band-night lattice relative flex touch-none flex-col justify-center overflow-hidden rounded-t-[1.75rem] px-6 pb-7 pt-11 text-center sm:rounded-t-3xl md:rounded-none md:px-10 md:py-14"
+            className="band-night lattice relative flex touch-none flex-col justify-center overflow-hidden px-6 pb-7 pt-11 text-center md:px-10 md:py-14"
             onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerEnd} onPointerCancel={onPointerEnd}
           >
             <span aria-hidden="true" className="absolute left-1/2 top-2.5 h-1.5 w-11 -translate-x-1/2 rounded-full bg-white/35 sm:hidden" />
@@ -156,7 +156,7 @@ export default function WelcomeSheet() {
             <HiX size={20} aria-hidden="true" />
           </button>
 
-          <div className="px-6 pb-2 pt-6 sm:px-8 sm:pb-8 md:flex md:flex-col md:justify-center md:px-10 md:py-12">
+          <div className="bg-[var(--color-surface)] px-6 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-6 sm:px-8 sm:pb-8 md:flex md:flex-col md:justify-center md:px-10 md:py-12">
             <p className="eyebrow welcome-fade" style={fade(250)}>{t("eyebrow")}</p>
             <h2 id="welcome-title" className="mt-3 text-[clamp(1.75rem,7vw,2.25rem)] leading-[1.08] text-[var(--color-primary)]">
               <Words text={t("title")} start={400} step={90} />
